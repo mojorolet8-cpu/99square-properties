@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ project.name }} | Layout Showcase | 99SquareProperties{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 30px; padding-bottom: 70px;">
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs">
+        <a href="{% url 'home' %}">Home</a> &gt;
+        <a href="{% url 'projects_list' %}">Projects</a> &gt;
+        <span style="color: #0B3D2E; font-weight: 600;">{{ project.name }}</span>
+    </div>
+
+    <!-- Project Header Banner -->
+    <div style="background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; margin-bottom: 40px; box-shadow: var(--card-shadow);">
+        <img src="{{ project.cover_image_url }}" alt="{{ project.name }}" style="width: 100%; height: 350px; object-fit: cover;">
+        <div style="padding: 30px;">
+            <span class="project-badge">{{ project.approvals }}</span>
+            <h1 style="font-size: 32px; color: #0B3D2E; margin: 8px 0;">{{ project.name }}</h1>
+            <p style="color: #64748b; font-size: 15px; margin-bottom: 16px;">{{ project.location }}</p>
+            <p style="color: #334155; font-size: 15px; line-height: 1.8;">{{ project.description }}</p>
+
+            <div style="display: flex; gap: 24px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+                <div><strong>Total Plots:</strong> {{ project.total_plots }}</div>
+                <div><strong>Available:</strong> <span style="color: #1E7247; font-weight: 700;">{{ project.available_plots }} Units</span></div>
+                <div><strong>Status:</strong> <span style="text-transform: capitalize;">{{ project.get_status_display }}</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Plots in this Project -->
+    <div>
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Plots in {{ project.name }}</h2>
+                <p class="section-subtitle">Browse individual verified plots available within this layout</p>
+            </div>
+        </div>
+
+        <div class="property-grid">
+            {% for property in plots %}
+                {% include 'components/property_card.html' with property=property %}
+            {% empty %}
+            <div style="grid-column: 1 / -1; background: #ffffff; padding: 40px; text-align: center; border-radius: 8px; border: 1px solid #e2e8f0;">
+                <p style="color: #64748b;">All plots in this layout are currently committed or undergoing final registration. Please register your interest for upcoming releases.</p>
+                <button type="button" class="btn btn-secondary btn-sm" data-open-enquiry data-prop-title="{{ project.name }}">Join Waitlist for {{ project.name }}</button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

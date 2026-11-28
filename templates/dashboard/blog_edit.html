@@ -1,0 +1,67 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Edit Article: {{ post.title }} | 99SquareProperties Admin{% endblock %}
+{% block header_title %}Edit Article: {{ post.title }}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+    <a href="{% url 'dashboard_blog' %}" class="btn-adm btn-adm-outline btn-adm-sm">&larr; Back to Articles</a>
+    <a href="{{ post.get_absolute_url }}" target="_blank" class="btn-adm btn-adm-outline btn-adm-sm">View Live &rarr;</a>
+</div>
+
+<div class="admin-card" style="max-width: 850px; padding: 32px;">
+    <form method="POST">
+        {% csrf_token %}
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Article Title *</label>
+            <input type="text" name="title" class="adm-input" value="{{ post.title }}" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Category</label>
+                <input type="text" name="category" class="adm-input" value="{{ post.category }}">
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Author</label>
+                <input type="text" name="author" class="adm-input" value="{{ post.author }}">
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Read Time</label>
+                <input type="text" name="read_time" class="adm-input" value="{{ post.read_time }}">
+            </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Summary Excerpt *</label>
+            <textarea name="summary" class="adm-textarea" rows="2" required>{{ post.summary }}</textarea>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Cover Photo Image URL</label>
+            <input type="url" name="cover_image_url" class="adm-input" value="{{ post.cover_image_url }}">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Full Article Content *</label>
+            <textarea name="content" class="adm-textarea" rows="8" required>{{ post.content }}</textarea>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 28px;">
+            <input type="checkbox" name="is_published" id="isPubCheckbox" class="adm-checkbox" {% if post.is_published %}checked{% endif %}>
+            <label for="isPubCheckbox" style="font-size: 13px; font-weight: 600; cursor: pointer;">Published on Public Website</label>
+        </div>
+
+        <div style="border-top: 1px solid var(--border-color); padding-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; gap: 10px;">
+                <button type="submit" class="btn-adm btn-adm-primary">Save Changes</button>
+                <a href="{% url 'dashboard_blog' %}" class="btn-adm btn-adm-outline">Cancel</a>
+            </div>
+            <button type="submit" name="action" value="delete" class="btn-adm btn-adm-danger" onclick="return confirm('⚠️ Permanently delete this article?');">
+                🗑️ Delete Article
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

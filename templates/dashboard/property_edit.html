@@ -1,0 +1,166 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Edit Property: {{ prop.title }} | 99SquareProperties Admin{% endblock %}
+{% block header_title %}Edit Property: {{ prop.title }}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+    <a href="{% url 'dashboard_properties' %}" class="btn-adm btn-adm-outline btn-adm-sm">
+        &larr; Back to Properties
+    </a>
+    <a href="{{ prop.get_absolute_url }}" target="_blank" class="btn-adm btn-adm-outline btn-adm-sm">
+        View on Live Site &rarr;
+    </a>
+</div>
+
+<div class="admin-card" style="max-width: 900px; padding: 32px;">
+    <form method="POST" id="editPropertyForm">
+        {% csrf_token %}
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Listing Title *</label>
+            <input type="text" name="title" class="adm-input" value="{{ prop.title }}" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Associated Project / Layout</label>
+                <select name="project" class="adm-select">
+                    <option value="">-- Independent Plot (No Project) --</option>
+                    {% for proj in projects %}
+                    <option value="{{ proj.id }}" {% if prop.project and prop.project.id == proj.id %}selected{% endif %}>
+                        {{ proj.name }} ({{ proj.location }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Locality Filter *</label>
+                <input type="text" name="locality" class="adm-input" value="{{ prop.locality }}" placeholder="e.g. Manipal, Brahmavar" required>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Location Display *</label>
+                <input type="text" name="location" class="adm-input" value="{{ prop.location }}" required>
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">District</label>
+                <input type="text" name="district" class="adm-input" value="{{ prop.district }}">
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Plot Area *</label>
+                <input type="number" step="0.01" name="area" class="adm-input" value="{{ prop.area }}" required>
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Area Unit</label>
+                <select name="area_unit" class="adm-select">
+                    {% for key, val in area_unit_choices %}
+                    <option value="{{ key }}" {% if prop.area_unit == key %}selected{% endif %}>{{ val }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Total Price (INR) *</label>
+                <input type="number" step="1" name="price_inr" class="adm-input" value="{{ prop.price_inr|floatformat:0 }}" required>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Property Type</label>
+                <select name="property_type" class="adm-select">
+                    {% for key, val in type_choices %}
+                    <option value="{{ key }}" {% if prop.property_type == key %}selected{% endif %}>{{ val }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Facing Direction</label>
+                <select name="facing" class="adm-select">
+                    {% for key, val in facing_choices %}
+                    <option value="{{ key }}" {% if prop.facing == key %}selected{% endif %}>{{ val }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Road Access Width</label>
+                <input type="text" name="road_width" class="adm-input" value="{{ prop.road_width }}">
+            </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Cover Photo Image URL</label>
+            <input type="url" name="cover_image_url" class="adm-input" value="{{ prop.cover_image_url }}">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Description *</label>
+            <textarea name="description" class="adm-textarea" rows="4" required>{{ prop.description }}</textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Approvals &amp; Title Verification *</label>
+                <input type="text" name="approval_status" class="adm-input" value="{{ prop.approval_status }}">
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">RERA Registration No.</label>
+                <input type="text" name="rera_number" class="adm-input" value="{{ prop.rera_number }}" placeholder="e.g. PRM/KA/RERA/1257/...">
+            </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Clear Title Legal Evidence</label>
+            <input type="text" name="clear_title_evidence" class="adm-input" value="{{ prop.clear_title_evidence }}">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px;">
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Listing Publication Status *</label>
+                <select name="status" class="adm-select">
+                    {% for key, val in status_choices %}
+                    <option value="{{ key }}" {% if prop.status == key %}selected{% endif %}>{{ val }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-top: 24px;">
+                <input type="checkbox" name="featured" id="featuredCheckbox" class="adm-checkbox" {% if prop.featured %}checked{% endif %}>
+                <label for="featuredCheckbox" style="font-size: 13px; font-weight: 600; cursor: pointer;">
+                    Featured Property (Show prominently on Homepage)
+                </label>
+            </div>
+        </div>
+
+        <!-- Form Actions Bar -->
+        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 24px;">
+            <div style="display: flex; gap: 10px;">
+                <button type="submit" class="btn-adm btn-adm-primary">Save Changes</button>
+                <button type="submit" name="save_and_continue" value="1" class="btn-adm btn-adm-outline">Save and Continue Editing</button>
+            </div>
+
+            <!-- Delete Button in Danger Zone -->
+            <button type="button" class="btn-adm btn-adm-danger" onclick="confirmDelete();">
+                🗑️ Delete Listing
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Hidden Delete Form -->
+<form id="deleteForm" method="POST" action="{% url 'dashboard_property_delete' prop.id %}" style="display: none;">
+    {% csrf_token %}
+</form>
+
+<script>
+    function confirmDelete() {
+        if (confirm("⚠️ PERMANENT DELETION WARNING:\n\nAre you sure you want to permanently delete this listing:\n\"{{ prop.title|escapejs }}\"?\n\nThis will remove the property and all its associations from the database.")) {
+            document.getElementById('deleteForm').submit();
+        }
+    }
+</script>
+{% endblock %}

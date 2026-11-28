@@ -1,0 +1,145 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Subscribers &amp; Email Campaigns | 99SquareProperties Admin{% endblock %}
+{% block header_title %}Email Subscribers &amp; New Plot Broadcasts{% endblock %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px;">
+    <!-- Left: Subscribers List with Bulk Actions -->
+    <div>
+        <!-- Search & Filter Bar -->
+        <div class="action-toolbar" style="margin-bottom: 16px;">
+            <form method="GET" action="{% url 'dashboard_subscribers' %}" class="filter-row" style="flex-grow: 1;">
+                <input type="text" name="q" value="{{ q }}" placeholder="Search subscriber email..." class="adm-input" style="width: 220px;">
+                <select name="status" class="adm-select" style="width: 140px;">
+                    <option value="">All Statuses</option>
+                    <option value="active" {% if current_status == 'active' %}selected{% endif %}>Active</option>
+                    <option value="pending" {% if current_status == 'pending' %}selected{% endif %}>Pending</option>
+                    <option value="unsubscribed" {% if current_status == 'unsubscribed' %}selected{% endif %}>Unsubscribed</option>
+                </select>
+                <button type="submit" class="btn-adm btn-adm-secondary btn-adm-sm">Filter</button>
+            </form>
+        </div>
+
+        <form method="POST" action="{% url 'dashboard_subscribers' %}">
+            {% csrf_token %}
+            
+            <div class="bulk-bar" style="margin-bottom: 16px;">
+                <label style="font-size: 13px; font-weight: 600; color: #334155;">Action:</label>
+                <select name="bulk_action" class="adm-select" style="width: 200px;" required>
+                    <option value="">-- Bulk Action --</option>
+                    <option value="bulk_activate">Mark Active</option>
+                    <option value="bulk_export">Export to CSV</option>
+                    <option value="bulk_delete" style="color: #dc2626;">🗑️ Delete Selected</option>
+                </select>
+                <button type="submit" class="btn-adm btn-adm-secondary btn-adm-sm">Apply</button>
+            </div>
+
+            <div class="admin-card">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px; text-align: center;">
+                                <input type="checkbox" id="selectAllCheckbox" class="adm-checkbox">
+                            </th>
+                            <th>Subscriber Email</th>
+                            <th>Status</th>
+                            <th>Verified Date</th>
+                            <th style="text-align: right;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sub in subscribers %}
+                        <tr>
+                            <td style="text-align: center;">
+                                <input type="checkbox" name="selected_subscribers" value="{{ sub.id }}" class="adm-checkbox row-checkbox">
+                            </td>
+                            <td><strong>{{ sub.email }}</strong></td>
+                            <td>
+                                <span class="status-pill status-{{ sub.status }}">
+                                    {{ sub.get_status_display }}
+                                </span>
+                            </td>
+                            <td style="font-size: 12px; color: #64748b;">{{ sub.verified_at|date:"M d, Y"|default:"Pending" }}</td>
+                            <td style="text-align: right;">
+                                <button type="button" class="btn-adm btn-adm-danger btn-adm-sm" onclick="confirmDeleteSubscriber('{{ sub.id }}', '{{ sub.email|escapejs }}');">
+                                    🗑️
+                                </button>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 30px; color: #64748b;">No subscribers found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </form>
+    </div>
+
+    <!-- Right: Campaign Broadcast Desk -->
+    <div>
+        <div class="admin-card" style="padding: 24px; margin-bottom: 24px;">
+            <h4 style="font-size: 16px; color: #0B3D2E; margin-bottom: 8px;">📢 Broadcast New Plot Alert</h4>
+            <p style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
+                Campaigns are dispatched exclusively to <strong>ACTIVE verified</strong> subscribers with single-click unsubscribe links and individual batch delivery.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="broadcast_property">
+
+                <div style="margin-bottom: 16px;">
+                    <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Select Property to Feature *</label>
+                    <select name="property_id" class="adm-select" required>
+                        <option value="">-- Choose Available Property --</option>
+                        {% for p in properties %}
+                        <option value="{{ p.id }}">{{ p.title }} ({{ p.formatted_price }} &bull; {{ p.location }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div style="background: #fdf9ee; border: 1px solid rgba(197, 160, 89, 0.4); border-radius: 6px; padding: 12px; margin-bottom: 20px; font-size: 12px; color: #785a1a;">
+                    ⚡ <strong>Automated Delivery:</strong> Subscribers who previously opted out will automatically be filtered out.
+                </div>
+
+                <button type="submit" class="btn-adm btn-adm-primary" style="width: 100%; justify-content: center;" onclick="return confirm('Broadcast email alert to all active verified subscribers?');">
+                    🚀 Dispatch Email Campaign Now
+                </button>
+            </form>
+        </div>
+
+        <!-- Recent Campaigns Log -->
+        <div class="admin-card" style="padding: 24px;">
+            <h4 style="font-size: 16px; color: #0B3D2E; margin-bottom: 16px;">Dispatched Campaigns History</h4>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                {% for camp in campaigns %}
+                <div style="border-bottom: 1px solid #e2e8f0; padding-bottom: 12px;">
+                    <div style="font-weight: 600; font-size: 13px; color: #0B3D2E;">{{ camp.subject }}</div>
+                    <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
+                        Sent to <strong>{{ camp.recipient_count }}</strong> verified emails &bull; {{ camp.sent_at|date:"M d, Y H:i" }}
+                    </div>
+                </div>
+                {% empty %}
+                <div style="font-size: 13px; color: #64748b; text-align: center; padding: 20px;">No campaigns sent yet.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<form id="subscriberDeleteForm" method="POST" style="display: none;">
+    {% csrf_token %}
+</form>
+
+<script>
+    function confirmDeleteSubscriber(subId, email) {
+        if (confirm(`Remove subscriber "${email}"?`)) {
+            const form = document.getElementById('subscriberDeleteForm');
+            form.action = `/dashboard/subscribers/${subId}/delete/`;
+            form.submit();
+        }
+    }
+</script>
+{% endblock %}

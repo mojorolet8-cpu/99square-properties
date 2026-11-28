@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: ninetynine-square-properties
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn config.wsgi:application --bind 0.0.0.0:$PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: 2
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_EMAIL
+        value: nischaymk9225@gmail.com
+      - key: EMAIL_BACKEND
+        value: django.core.mail.backends.console.EmailBackend

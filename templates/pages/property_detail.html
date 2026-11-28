@@ -1,0 +1,341 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ property.title }} | 99SquareProperties{% endblock %}
+{% block meta_description %}{{ property.description|truncatewords:25 }}{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 30px; padding-bottom: 70px;">
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs">
+        <a href="{% url 'home' %}">Home</a> &gt;
+        <a href="{% url 'plots_list' %}">Plots & Sites</a> &gt;
+        <span style="color: #0B3D2E; font-weight: 600;">{{ property.title }}</span>
+    </div>
+
+    <!-- Title & Price Header Row -->
+    <div class="detail-title-row" style="margin-bottom: 24px;">
+        <div>
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+                <span class="badge-tag" style="position: static; font-size: 12px;">{{ property.get_property_type_display }}</span>
+                {% if property.status == 'sold' %}
+                <span class="badge-tag badge-sold" style="position: static;">Sold Out</span>
+                {% else %}
+                <span style="font-size: 12px; background: #dcfce7; color: #15803d; padding: 4px 10px; border-radius: 4px; font-weight: 700;">&check; Ready to Register</span>
+                {% endif %}
+            </div>
+            <h1 style="font-size: 32px; color: #0B3D2E; margin-bottom: 4px;">{{ property.title }}</h1>
+            <div style="display: flex; align-items: center; gap: 6px; color: #64748b; font-size: 14px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>{{ property.location }} &bull; PIN: {{ property.pin_code }}</span>
+            </div>
+        </div>
+
+        <div style="text-align: right;">
+            <div style="font-size: 32px; font-weight: 800; color: #1E7247; font-family: var(--font-heading);">{{ property.formatted_price_full }}</div>
+            <div style="font-size: 14px; color: #64748b;">{{ property.formatted_price }} ({{ property.formatted_area }})</div>
+            {% if property.price_per_unit %}
+            <div style="font-size: 12px; color: #94a3b8;">Approx. ₹ {{ property.price_per_unit|floatformat:0 }} / cent</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <div class="gallery-container">
+        <div style="position: relative;">
+            <img id="mainGalleryImg" src="{{ property.cover_image_url|default:'/static/images/layout_road.jpg' }}" alt="{{ property.title }}" class="main-gallery-img">
+            <span style="position: absolute; bottom: 16px; left: 16px; background: rgba(0,0,0,0.65); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 12px;">Verified Ground Photo</span>
+        </div>
+        <div class="sub-gallery-grid">
+            {% for img in images|slice:"1:3" %}
+            <img src="{{ img.get_url }}" alt="{{ img.alt_text }}" class="sub-gallery-img" onclick="changeMainImg('{{ img.get_url }}')" style="cursor: pointer;" loading="lazy">
+            {% empty %}
+            <img src="/static/images/coconut_plot.jpg" class="sub-gallery-img" alt="Layout aerial" onclick="changeMainImg(this.src)" style="cursor: pointer;">
+            <img src="/static/images/layout_road.jpg" class="sub-gallery-img" alt="Layout road" onclick="changeMainImg(this.src)" style="cursor: pointer;">
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Quick Specs Bar -->
+    <div class="quick-specs-bar">
+        <div class="spec-block">
+            <span>Plot Area</span>
+            <strong>{{ property.formatted_area }}</strong>
+        </div>
+        <div class="spec-block">
+            <span>Facing Direction</span>
+            <strong>{{ property.facing }}</strong>
+        </div>
+        <div class="spec-block">
+            <span>Road Access</span>
+            <strong>{{ property.road_width|default:"30 ft Road" }}</strong>
+        </div>
+        <div class="spec-block">
+            <span>Legal Approvals</span>
+            <strong>{{ property.approval_status|truncatewords:4 }}</strong>
+        </div>
+    </div>
+
+    <!-- Two Column Detail Layout -->
+    <div class="detail-layout">
+        <!-- Left Content -->
+        <div>
+            <!-- Overview & Description -->
+            <div class="detail-section">
+                <h3>Property Overview</h3>
+                <p style="color: #334155; line-height: 1.8; font-size: 15px; margin-bottom: 24px;">
+                    {{ property.description }}
+                </p>
+
+                <!-- Key Highlights -->
+                <h4 style="font-size: 16px; margin-bottom: 14px; color: #0B3D2E;">Key Highlights</h4>
+                <ul class="highlights-list">
+                    {% for hl in property.highlights %}
+                    <li><span class="check">&check;</span> {{ hl }}</li>
+                    {% empty %}
+                    <li><span class="check">&check;</span> Clear & Marketable Title with 30-year Search</li>
+                    <li><span class="check">&check;</span> Excellent Road Connectivity</li>
+                    <li><span class="check">&check;</span> Water & Electricity Lines Available</li>
+                    <li><span class="check">&check;</span> Ready for Immediate Construction</li>
+                    <li><span class="check">&check;</span> Vastu Compliant Plot Orientation</li>
+                    <li><span class="check">&check;</span> High Appreciation Residential Zone</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Infrastructure & Amenities -->
+            <div class="detail-section">
+                <h3>Developed Infrastructure & Utilities</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px;">
+                    {% for feat in property.features %}
+                    <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #334155; background: #f8faf8; padding: 10px 14px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                        <span style="color: #1E7247; font-weight: bold;">&bull;</span> {{ feat }}
+                    </div>
+                    {% empty %}
+                    <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #334155; background: #f8faf8; padding: 10px 14px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                        <span style="color: #1E7247; font-weight: bold;">&bull;</span> 30 ft Wide Asphalt Roads
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #334155; background: #f8faf8; padding: 10px 14px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                        <span style="color: #1E7247; font-weight: bold;">&bull;</span> Piped Drinking Water Line
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #334155; background: #f8faf8; padding: 10px 14px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                        <span style="color: #1E7247; font-weight: bold;">&bull;</span> Electricity Transformer & Street Lights
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #334155; background: #f8faf8; padding: 10px 14px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                        <span style="color: #1E7247; font-weight: bold;">&bull;</span> Underground Stormwater Drainage
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Title & Legal Verification Evidence -->
+            <div class="detail-section">
+                <h3>Legal &amp; Title Verification Desk</h3>
+                <div style="background: #f4fbf7; border: 1px solid #bbf7d0; border-radius: 8px; padding: 22px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
+                        <div style="width: 38px; height: 38px; border-radius: 50%; background: #1E7247; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px;">&check;</div>
+                        <div>
+                            <strong style="color: #0B3D2E; font-size: 16px;">30-Year Title Search Verified &amp; Clear</strong>
+                            <div style="font-size: 12px; color: #166534;">Verified by: <strong>{{ property.legal_reviewer }}</strong> (Empanelled High Court Counsel)</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; font-size: 13px; color: #334155;">
+                        <div style="background: #ffffff; padding: 10px 14px; border-radius: 6px; border: 1px solid #dcfce7;">
+                            <span style="color: #64748b; font-size: 11px; display: block; text-transform: uppercase; font-weight: 700;">Revenue Title Search</span>
+                            <strong>30-Year Form 15 Nil Encumbrance</strong>
+                        </div>
+                        <div style="background: #ffffff; padding: 10px 14px; border-radius: 6px; border: 1px solid #dcfce7;">
+                            <span style="color: #64748b; font-size: 11px; display: block; text-transform: uppercase; font-weight: 700;">Survey Verification</span>
+                            <strong>11E Electronic Sketch &amp; Corner Stones</strong>
+                        </div>
+                        <div style="background: #ffffff; padding: 10px 14px; border-radius: 6px; border: 1px solid #dcfce7;">
+                            <span style="color: #64748b; font-size: 11px; display: block; text-transform: uppercase; font-weight: 700;">Conversion Status</span>
+                            <strong>Section 95 DC Residential Converted</strong>
+                        </div>
+                        <div style="background: #ffffff; padding: 10px 14px; border-radius: 6px; border: 1px solid #dcfce7;">
+                            <span style="color: #64748b; font-size: 11px; display: block; text-transform: uppercase; font-weight: 700;">Sub-Registrar Office</span>
+                            <strong>Udupi / Brahmavar Taluk Jurisdiction</strong>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 13px; color: #334155; margin-bottom: 8px;">
+                        <strong>Title Evidence:</strong> {{ property.clear_title_evidence }}
+                    </p>
+                    {% if property.rera_number %}
+                    <p style="font-size: 13px; color: #334155; margin-bottom: 0;">
+                        <strong>RERA Project ID:</strong> {{ property.rera_number }}
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Location & Connectivity Map Representation -->
+            <div class="detail-section">
+                <h3>Location & Connectivity</h3>
+                <p style="color: #64748b; font-size: 14px; margin-bottom: 16px;">
+                    Strategically situated at <strong>{{ property.location }}</strong> with rapid access to national highways, schools, and hospitals.
+                </p>
+                
+                <!-- Real Interactive Location Map -->
+                <div style="position: relative; height: 280px; background: #e2e8f0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);">
+                    <iframe src="https://maps.google.com/maps?q={{ property.map_latitude }},{{ property.map_longitude }}&t=&z=14&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Sticky Sidebar: Dedicated Property Enquiry Form -->
+        <div>
+            <div style="position: sticky; top: 100px;">
+                <div class="form-card">
+                    <h3 style="font-size: 20px; color: #0B3D2E; margin-bottom: 4px;">Interested in this Plot?</h3>
+                    <p style="font-size: 13px; color: #64748b; margin-bottom: 20px;">Book a free site visit or request complete title documentation pack.</p>
+
+                    <form id="propertyEnquiryForm">
+                        <input type="hidden" name="property_id" value="{{ property.id }}">
+                        <input type="hidden" name="preferred_location" value="{{ property.location }}">
+                        <input type="hidden" name="budget" value="{{ property.formatted_price }}">
+                        
+                        <div class="form-group">
+                            <label class="form-label">Full Name <span class="req">*</span></label>
+                            <input type="text" name="full_name" class="form-control" placeholder="Your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address <span class="req">*</span></label>
+                            <input type="email" name="email" class="form-control" placeholder="name@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Phone Number <span class="req">*</span></label>
+                            <input type="tel" name="phone" class="form-control" placeholder="+91 98765 43210" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Message / Preferred Visit Date</label>
+                            <textarea name="message" class="form-control" rows="3" placeholder="I would like to visit this plot this weekend..."></textarea>
+                        </div>
+
+                        <div class="form-group form-checkbox">
+                            <input type="checkbox" id="propMarketingConsent" name="consent_marketing">
+                            <label for="propMarketingConsent">Email me new plot listings and property updates (optional)</label>
+                        </div>
+
+                        <div id="propFormError" style="display: none; padding: 10px; border-radius: 4px; background: #fee2e2; color: #dc2626; font-size: 12px; margin-bottom: 12px;"></div>
+
+                        <button type="submit" id="propSubmitBtn" class="btn btn-secondary btn-block">Enquire Now & Book Visit</button>
+                    </form>
+
+                    <div style="margin-top: 20px; text-align: center; font-size: 13px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 14px;">
+                        <div>Need instant support?</div>
+                        <a href="tel:{{ COMPANY_PHONE }}" style="font-weight: 700; color: #0B3D2E; font-size: 15px;">{{ COMPANY_PHONE }}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Similar Plots Section -->
+    {% if similar_plots %}
+    <div style="margin-top: 60px; border-top: 1px solid #e2e8f0; padding-top: 40px;">
+        <h2 style="font-size: 24px; color: #0B3D2E; margin-bottom: 24px;">Similar Plots You May Like</h2>
+        <div class="property-grid">
+            {% for sim in similar_plots %}
+                {% include 'components/property_card.html' with property=sim %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function changeMainImg(src) {
+    document.getElementById('mainGalleryImg').src = src;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('propertyEnquiryForm');
+    const errBox = document.getElementById('propFormError');
+    const submitBtn = document.getElementById('propSubmitBtn');
+
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            errBox.style.display = 'none';
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            const payload = {
+                property_id: '{{ property.id }}',
+                full_name: form.full_name.value.trim(),
+                email: form.email.value.trim(),
+                phone: form.phone.value.trim(),
+                preferred_location: '{{ property.location }}',
+                budget: '{{ property.formatted_price }}',
+                message: form.message.value.trim(),
+                consent_marketing: document.getElementById('propMarketingConsent').checked
+            };
+
+            fetch('/api/enquiries/buyer/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+            .then(res => res.json())
+            .then(data => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Enquire Now & Book Visit';
+                if (data.ok) {
+                    window.showToast("Thank you! Your enquiry has been received. Our advisor will reach out shortly.");
+                    form.reset();
+                } else {
+                    errBox.textContent = data.error;
+                    errBox.style.display = 'block';
+                }
+            })
+            .catch(() => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Enquire Now & Book Visit';
+                errBox.textContent = 'Network error. Please call +91 98765 43210.';
+                errBox.style.display = 'block';
+            });
+        });
+    }
+});
+
+document.body.classList.add('has-mobile-action-bar');
+function scrollToEnquiry() {
+    const el = document.getElementById('propertyEnquiryForm');
+    if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const nameInput = el.querySelector('input[name="full_name"]');
+        if (nameInput) setTimeout(() => nameInput.focus(), 500);
+    }
+}
+</script>
+
+<!-- Mobile Sticky Bottom Action Bar -->
+<div class="mobile-action-bar">
+    <a href="tel:{{ COMPANY_PHONE }}" class="btn btn-call" aria-label="Call Company">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+        Call
+    </a>
+    <a href="https://wa.me/919876543210?text=Hello%2099SquareProperties,%20I%20am%20interested%20in%20{{ property.title|urlencode }}%20({{ property.location|urlencode }})" target="_blank" rel="noopener" class="btn btn-whatsapp" aria-label="WhatsApp Enquiry">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 6.46 17.5 2 12.04 2M12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.8 7.37 7.5 3.67 12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15Z"/>
+        </svg>
+        WhatsApp
+    </a>
+    <button type="button" class="btn btn-enquire" onclick="scrollToEnquiry()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+        Enquire
+    </button>
+</div>
+{% endblock %}

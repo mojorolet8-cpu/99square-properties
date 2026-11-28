@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Property Manager | 99SquareProperties{% endblock %}</title>
+    
+    <!-- Typography: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=4.0">
+    
+    <style>
+        :root {
+            --admin-bg: #0B3D2E;
+            --admin-sidebar-hover: #12543F;
+            --admin-accent: #1E7247;
+            --admin-gold: #C5A059;
+            --body-bg: #F8FAF9;
+            --text-dark: #0F172A;
+            --border-color: #E2E8F0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--body-bg);
+            color: var(--text-dark);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .admin-sidebar {
+            width: 260px;
+            background-color: var(--admin-bg);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            box-shadow: 2px 0 12px rgba(0,0,0,0.06);
+        }
+
+        .admin-brand {
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-brand-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #1E7247, #12543F);
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            color: #C5A059;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .admin-brand h2 {
+            font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif !important;
+            font-size: 19px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+            letter-spacing: -0.3px;
+        }
+
+        .admin-brand span { 
+            color: #86efac; 
+            font-size: 11px; 
+            display: block; 
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 1px;
+        }
+
+        .admin-menu {
+            list-style: none;
+            padding: 16px 0;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .admin-menu-header {
+            padding: 10px 24px 4px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #6ee7b7;
+            font-weight: 700;
+        }
+
+        .admin-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 24px;
+            color: #c4d7ce;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .admin-menu li a:hover {
+            background-color: var(--admin-sidebar-hover);
+            color: #ffffff;
+        }
+
+        .admin-menu li a.active {
+            background-color: rgba(30, 114, 71, 0.35);
+            color: #ffffff;
+            border-left: 3px solid var(--admin-gold);
+            font-weight: 600;
+        }
+
+        .admin-user-info {
+            padding: 18px 20px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            font-size: 13px;
+            color: #a7c0b4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.15);
+        }
+
+        /* Main Content Layout */
+        .admin-main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            background: #F8FAF9;
+        }
+
+        .admin-topbar {
+            height: 70px;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .admin-topbar h3 {
+            font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif !important;
+            font-size: 20px;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .admin-container {
+            padding: 32px;
+            flex-grow: 1;
+        }
+
+        /* Metric Cards */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .metric-card {
+            background: #ffffff;
+            padding: 22px 24px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(11, 61, 46, 0.08);
+        }
+
+        .metric-title {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .metric-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #0B3D2E;
+            font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif !important;
+            line-height: 1.1;
+        }
+
+        /* Action Toolbar & Filters (Django Admin style) */
+        .action-toolbar {
+            background: #ffffff;
+            padding: 16px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .bulk-bar {
+            background: #f1f5f9;
+            padding: 12px 18px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Admin Table Styles */
+        .admin-card {
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .admin-card-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+        }
+
+        .admin-card-header h4 {
+            font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif !important;
+            font-size: 16px;
+            color: var(--primary);
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .admin-table th {
+            background-color: #f8fafc;
+            text-align: left;
+            padding: 12px 18px;
+            color: #334155;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-table td {
+            padding: 13px 18px;
+            border-bottom: 1px solid var(--border-color);
+            color: #1e293b;
+            vertical-align: middle;
+        }
+
+        .admin-table tr:hover {
+            background-color: #fbfdfc;
+        }
+
+        /* Status Pills */
+        .status-pill {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: capitalize;
+            letter-spacing: 0.2px;
+        }
+        .status-new { background: #e0f2fe; color: #0369a1; }
+        .status-contacted { background: #fef3c7; color: #b45309; }
+        .status-qualified { background: #ede9fe; color: #6d28d9; }
+        .status-site_visit { background: #dcfce7; color: #15803d; }
+        .status-negotiation { background: #ffedd5; color: #c2410c; }
+        .status-converted { background: #22c55e; color: #ffffff; }
+        .status-not_proceeding { background: #f1f5f9; color: #64748b; }
+        .status-available { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+        .status-sold { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+        .status-draft { background: #f1f5f9; color: #475569; }
+        .status-on_hold { background: #fef3c7; color: #b45309; }
+        .status-active { background: #dcfce7; color: #15803d; }
+        .status-pending { background: #fef3c7; color: #b45309; }
+
+        /* Buttons */
+        .btn-adm {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .btn-adm-primary { background: #0B3D2E; color: #fff; }
+        .btn-adm-primary:hover { background: #12543F; }
+        .btn-adm-secondary { background: #1E7247; color: #fff; }
+        .btn-adm-secondary:hover { background: #165c38; }
+        .btn-adm-gold { background: #C5A059; color: #fff; }
+        .btn-adm-gold:hover { background: #b8933d; }
+        .btn-adm-danger { background: #dc2626; color: #fff; }
+        .btn-adm-danger:hover { background: #b91c1c; }
+        .btn-adm-outline { background: #ffffff; border: 1px solid #cbd5e1; color: #334155; }
+        .btn-adm-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+        .btn-adm-sm { padding: 4px 10px; font-size: 12px; }
+
+        /* Form Controls */
+        .adm-input, .adm-select, .adm-textarea {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 13px;
+            outline: none;
+            font-family: inherit;
+            background: #ffffff;
+            transition: border-color 0.2s;
+        }
+        .adm-input:focus, .adm-select:focus, .adm-textarea:focus {
+            border-color: var(--admin-accent);
+            box-shadow: 0 0 0 3px rgba(30, 114, 71, 0.12);
+        }
+
+        /* Checkboxes */
+        input[type="checkbox"].adm-checkbox {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--admin-accent);
+            cursor: pointer;
+        }
+
+        @media (max-width: 1024px) {
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .admin-sidebar { width: 100%; }
+            .admin-menu { display: none; }
+            .admin-menu.mobile-open { display: block; }
+            .admin-brand { justify-content: space-between; }
+            .mobile-sidebar-toggle {
+                display: inline-flex !important;
+                background: rgba(255, 255, 255, 0.12);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                color: #ffffff;
+                padding: 6px 12px;
+                border-radius: 6px;
+                font-size: 13px;
+                cursor: pointer;
+            }
+            .metrics-grid { grid-template-columns: 1fr; }
+            .admin-container { padding: 16px 12px; }
+            .admin-topbar { padding: 0 12px; font-size: 13px; }
+            .data-table-wrapper {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                margin-bottom: 16px;
+            }
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <!-- Sidebar: Complete Model Roster -->
+    <aside class="admin-sidebar">
+        <div class="admin-brand">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="admin-brand-icon">99</div>
+                <div>
+                    <h2>99Square</h2>
+                    <span>Property Manager</span>
+                </div>
+            </div>
+            <button type="button" class="mobile-sidebar-toggle" style="display: none;" onclick="document.querySelector('.admin-menu').classList.toggle('mobile-open')">
+                Menu &#9776;
+            </button>
+        </div>
+
+        <ul class="admin-menu">
+            <div class="admin-menu-header">Dashboard</div>
+            <li>
+                <a href="{% url 'dashboard_home' %}" class="{% if request.resolver_match.url_name == 'dashboard_home' %}active{% endif %}">
+                    <span>📊</span> Overview
+                </a>
+            </li>
+
+            <div class="admin-menu-header">Real Estate Inventory</div>
+            <li>
+                <a href="{% url 'dashboard_properties' %}" class="{% if request.resolver_match.url_name in 'dashboard_properties,dashboard_property_create,dashboard_property_edit' %}active{% endif %}">
+                    <span>🏠</span> Plots &amp; Properties
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'dashboard_projects' %}" class="{% if request.resolver_match.url_name in 'dashboard_projects,dashboard_project_create,dashboard_project_edit' %}active{% endif %}">
+                    <span>🏗️</span> Projects &amp; Layouts
+                </a>
+            </li>
+
+            <div class="admin-menu-header">Leads &amp; CRM</div>
+            <li>
+                <a href="{% url 'dashboard_enquiries' %}" class="{% if request.resolver_match.url_name in 'dashboard_enquiries,dashboard_enquiry_detail' %}active{% endif %}">
+                    <span>📩</span> Enquiries &amp; Pipeline
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'dashboard_subscribers' %}" class="{% if request.resolver_match.url_name == 'dashboard_subscribers' %}active{% endif %}">
+                    <span>✉️</span> Subscribers &amp; Email
+                </a>
+            </li>
+
+            <div class="admin-menu-header">Content &amp; Knowledge</div>
+            <li>
+                <a href="{% url 'dashboard_blog' %}" class="{% if request.resolver_match.url_name in 'dashboard_blog,dashboard_blog_create,dashboard_blog_edit' %}active{% endif %}">
+                    <span>📰</span> Blog &amp; Insights
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'dashboard_faqs' %}" class="{% if request.resolver_match.url_name == 'dashboard_faqs' %}active{% endif %}">
+                    <span>💬</span> Chatbot &amp; FAQs
+                </a>
+            </li>
+
+            <div class="admin-menu-header">System &amp; Security</div>
+            <li>
+                <a href="{% url 'dashboard_activity' %}" class="{% if request.resolver_match.url_name == 'dashboard_activity' %}active{% endif %}">
+                    <span>📜</span> Activity Logs
+                </a>
+            </li>
+            <li>
+                <a href="/admin/" target="_blank">
+                    <span>⚙️</span> Django Core Admin &rarr;
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'home' %}" target="_blank">
+                    <span>🌐</span> View Live Website &rarr;
+                </a>
+            </li>
+        </ul>
+
+        <div class="admin-user-info">
+            <div>
+                <strong>{{ request.user.username }}</strong>
+                <div style="font-size: 11px; color: #86efac;">Verified Staff</div>
+            </div>
+            <a href="/admin/logout/" style="color: #fca5a5; text-decoration: none; font-size: 12px; font-weight: 600;">Sign Out</a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="admin-main">
+        <header class="admin-topbar">
+            <div>
+                <h3>{% block header_title %}Property Manager Portal{% endblock %}</h3>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <a href="{% url 'dashboard_property_create' %}" class="btn-adm btn-adm-secondary btn-adm-sm">
+                    <span>+</span> Add Property
+                </a>
+                <a href="{% url 'dashboard_project_create' %}" class="btn-adm btn-adm-outline btn-adm-sm">
+                    <span>+</span> Add Project
+                </a>
+                <a href="{% url 'dashboard_enquiries' %}" class="btn-adm btn-adm-outline btn-adm-sm">
+                    View Leads
+                </a>
+            </div>
+        </header>
+
+        {% if messages %}
+        <div style="padding: 16px 32px 0;">
+            {% for msg in messages %}
+            <div style="padding: 12px 18px; border-radius: 6px; font-size: 13.5px; font-weight: 500; background: {% if msg.tags == 'error' %}#fee2e2; color: #b91c1c; border: 1px solid #fca5a5;{% elif msg.tags == 'warning' %}#fef3c7; color: #b45309; border: 1px solid #fcd34d;{% else %}#dcfce7; color: #15803d; border: 1px solid #86efac;{% endif %} margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;">
+                <div>{{ msg }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="admin-container">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <!-- Reusable Select All Checkbox Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectAll = document.getElementById('selectAllCheckbox');
+            if (selectAll) {
+                const rowCheckboxes = document.querySelectorAll('.row-checkbox');
+                selectAll.addEventListener('change', function() {
+                    rowCheckboxes.forEach(cb => cb.checked = selectAll.checked);
+                    updateBulkButtonState();
+                });
+                rowCheckboxes.forEach(cb => {
+                    cb.addEventListener('change', function() {
+                        updateBulkButtonState();
+                    });
+                });
+
+                function updateBulkButtonState() {
+                    const checkedCount = document.querySelectorAll('.row-checkbox:checked').length;
+                    const countBadge = document.getElementById('selectedCountBadge');
+                    if (countBadge) {
+                        countBadge.textContent = checkedCount;
+                    }
+                }
+            }
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

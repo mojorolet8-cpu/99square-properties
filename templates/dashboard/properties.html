@@ -1,0 +1,200 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% load humanize %}
+
+{% block title %}Property Listings Management | 99SquareProperties Admin{% endblock %}
+{% block header_title %}Property Listings &amp; Inventory{% endblock %}
+
+{% block content %}
+<!-- Search & Filter Toolbar -->
+<div class="action-toolbar">
+    <form method="GET" action="{% url 'dashboard_properties' %}" class="filter-row" style="flex-grow: 1;">
+        <input type="text" name="q" value="{{ q }}" placeholder="Search by title, location, RERA no..." class="adm-input" style="width: 260px;">
+        
+        <select name="status" class="adm-select" style="width: 160px;">
+            <option value="">All Statuses</option>
+            {% for key, val in status_choices %}
+            <option value="{{ key }}" {% if current_status == key %}selected{% endif %}>{{ val }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="locality" class="adm-select" style="width: 160px;">
+            <option value="">All Localities</option>
+            {% for loc in localities %}
+            <option value="{{ loc }}" {% if current_locality == loc %}selected{% endif %}>{{ loc }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="type" class="adm-select" style="width: 160px;">
+            <option value="">All Types</option>
+            {% for key, val in type_choices %}
+            <option value="{{ key }}" {% if current_type == key %}selected{% endif %}>{{ val }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn-adm btn-adm-secondary btn-adm-sm">Filter</button>
+        {% if q or current_status or current_locality or current_type %}
+        <a href="{% url 'dashboard_properties' %}" class="btn-adm btn-adm-outline btn-adm-sm">Clear</a>
+        {% endif %}
+    </form>
+
+    <div style="display: flex; gap: 8px;">
+        <a href="{% url 'dashboard_property_create' %}" class="btn-adm btn-adm-primary btn-adm-sm">
+            <span>+</span> Add Property
+        </a>
+    </div>
+</div>
+
+<!-- Bulk Actions Form & Data Table -->
+<form method="POST" action="{% url 'dashboard_properties' %}" id="bulkPropertiesForm">
+    {% csrf_token %}
+    
+    <!-- Bulk Operations Bar -->
+    <div class="bulk-bar">
+        <label style="font-size: 13px; font-weight: 600; color: #334155; display: flex; align-items: center; gap: 6px;">
+            Action:
+        </label>
+        <select name="bulk_action" class="adm-select" style="width: 250px;" required>
+            <option value="">--- Select Bulk Action ---</option>
+            <option value="bulk_available">Mark as Available (Publish)</option>
+            <option value="bulk_on_hold">Mark as On Hold</option>
+            <option value="bulk_sold">Mark as Sold</option>
+            <option value="bulk_export">Export Selected to CSV</option>
+            <option value="bulk_delete" style="color: #dc2626; font-weight: bold;">🗑️ Delete Selected Properties</option>
+        </select>
+        
+        <button type="submit" class="btn-adm btn-adm-secondary btn-adm-sm" onclick="return confirmBulkAction();">
+            Apply
+        </button>
+        
+        <span style="font-size: 12px; color: #64748b; margin-left: auto;">
+            Selected: <strong id="selectedCountBadge" style="color: #0B3D2E;">0</strong> of {{ properties|length }} listings
+        </span>
+    </div>
+
+    <!-- Properties Table -->
+    <div class="admin-card">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th style="width: 40px; text-align: center;">
+                        <input type="checkbox" id="selectAllCheckbox" class="adm-checkbox" title="Select All">
+                    </th>
+                    <th>Property Title &amp; Location</th>
+                    <th>Layout / Project</th>
+                    <th>Area &amp; Facing</th>
+                    <th>Price</th>
+                    <th>Legal Approvals</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for prop in properties %}
+                <tr>
+                    <td style="text-align: center;">
+                        <input type="checkbox" name="selected_properties" value="{{ prop.id }}" class="adm-checkbox row-checkbox">
+                    </td>
+                    <td>
+                        <div style="font-weight: 600; color: #0B3D2E; font-size: 14px;">
+                            <a href="{% url 'dashboard_property_edit' prop.id %}" style="color: inherit; text-decoration: underline;">
+                                {{ prop.title }}
+                            </a>
+                        </div>
+                        <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
+                            📍 {{ prop.location }} &bull; <span style="font-family: monospace; font-size: 11px;">{{ prop.property_type }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        {% if prop.project %}
+                        <span style="font-weight: 500; color: #1E7247;">{{ prop.project.name }}</span>
+                        {% else %}
+                        <span style="color: #94a3b8; font-style: italic;">Independent Plot</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div style="font-weight: 600;">{{ prop.formatted_area }}</div>
+                        <div style="font-size: 11px; color: #64748b;">Facing: {{ prop.facing }}</div>
+                    </td>
+                    <td>
+                        <div style="font-weight: 700; color: #0B3D2E; font-size: 14px; font-family: var(--font-heading);">
+                            {{ prop.formatted_price }}
+                        </div>
+                        {% if prop.price_per_cent %}
+                        <div style="font-size: 11px; color: #64748b;">₹ {{ prop.price_per_cent|floatformat:1 }}L / Cent</div>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div style="font-size: 12px; color: #1e293b; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ prop.approval_status }}">
+                            {{ prop.approval_status }}
+                        </div>
+                        {% if prop.rera_number %}
+                        <div style="font-size: 11px; color: #15803d; font-family: monospace;">RERA: {{ prop.rera_number }}</div>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="status-pill status-{{ prop.status }}">
+                            {{ prop.get_status_display }}
+                        </span>
+                    </td>
+                    <td style="text-align: right;">
+                        <div style="display: inline-flex; align-items: center; gap: 6px;">
+                            <!-- Edit Button -->
+                            <a href="{% url 'dashboard_property_edit' prop.id %}" class="btn-adm btn-adm-outline btn-adm-sm" title="Edit Full Details">
+                                ✏️ Edit
+                            </a>
+
+                            <!-- View Live Link -->
+                            <a href="{{ prop.get_absolute_url }}" target="_blank" class="btn-adm btn-adm-outline btn-adm-sm" title="View Public Page">
+                                ↗️
+                            </a>
+
+                            <!-- Quick Delete Form with Modal Confirmation -->
+                            <button type="button" class="btn-adm btn-adm-danger btn-adm-sm" onclick="confirmSingleDelete('{{ prop.id }}', '{{ prop.title|escapejs }}');">
+                                🗑️
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" style="text-align: center; padding: 48px; color: #64748b;">
+                        <p style="font-size: 16px; margin-bottom: 12px;">No properties match the selected filters.</p>
+                        <a href="{% url 'dashboard_property_create' %}" class="btn-adm btn-adm-primary btn-adm-sm">+ Create New Listing</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</form>
+
+<!-- Hidden Single Delete Form -->
+<form id="singleDeleteForm" method="POST" style="display: none;">
+    {% csrf_token %}
+</form>
+
+<script>
+    function confirmBulkAction() {
+        const select = document.querySelector('select[name="bulk_action"]');
+        const checkedCount = document.querySelectorAll('.row-checkbox:checked').length;
+        
+        if (checkedCount === 0) {
+            alert('Please select at least one property using the checkboxes.');
+            return false;
+        }
+
+        if (select.value === 'bulk_delete') {
+            return confirm(`⚠️ PERMANENT DELETION WARNING:\n\nYou are about to permanently delete ${checkedCount} property listing(s).\nThis action cannot be undone. Are you sure you want to proceed?`);
+        }
+        return true;
+    }
+
+    function confirmSingleDelete(propId, title) {
+        if (confirm(`Are you sure you want to permanently delete the listing:\n\n"${title}"?\n\nThis action cannot be undone.`)) {
+            const form = document.getElementById('singleDeleteForm');
+            form.action = `/dashboard/properties/${propId}/delete/`;
+            form.submit();
+        }
+    }
+</script>
+{% endblock %}

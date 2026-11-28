@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}99SquareProperties | Premium Residential Plots & Land Investment in Udupi & Manipal{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Explore verified residential plots, layout parcels, and investment land across Udupi, Manipal, Brahmavar, Saligrama, and coastal Karnataka with 100% clear titles and DTCP/RERA approvals.{% endblock %}">
+    
+    <!-- Typography: Plus Jakarta Sans & Poppins for Headings + Inter for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Main CSS with Cache Buster -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=4.0">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    {% include 'components/header.html' %}
+
+    <!-- Django Messages Toast -->
+    {% if messages %}
+    <div class="container" style="margin-top: 15px;">
+        {% for message in messages %}
+        <div style="padding: 12px 18px; border-radius: 6px; margin-bottom: 10px; font-size: 14px; font-weight: 500; background-color: {% if message.tags == 'error' %}#fee2e2; color: #b91c1c; border: 1px solid #f87171;{% else %}#dcfce7; color: #15803d; border: 1px solid #86efac;{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Page Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Global Enquiry Modal -->
+    {% include 'components/enquiry_modal.html' %}
+
+    <!-- Floating FAQ Chatbot Widget -->
+    {% include 'components/chatbot.html' %}
+
+    <!-- Footer -->
+    {% include 'components/footer.html' %}
+
+    <!-- Main JavaScript with Cache Buster -->
+    <script src="{% static 'js/main.js' %}?v=4.0"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

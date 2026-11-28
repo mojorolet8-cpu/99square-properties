@@ -1,0 +1,73 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Edit Project: {{ proj.name }} | 99SquareProperties Admin{% endblock %}
+{% block header_title %}Edit Layout Project: {{ proj.name }}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+    <a href="{% url 'dashboard_projects' %}" class="btn-adm btn-adm-outline btn-adm-sm">&larr; Back to Projects</a>
+    <a href="{{ proj.get_absolute_url }}" target="_blank" class="btn-adm btn-adm-outline btn-adm-sm">View on Live Site &rarr;</a>
+</div>
+
+<div class="admin-card" style="max-width: 800px; padding: 32px;">
+    <form method="POST">
+        {% csrf_token %}
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Layout Project Name *</label>
+            <input type="text" name="name" class="adm-input" value="{{ proj.name }}" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Location Display *</label>
+                <input type="text" name="location" class="adm-input" value="{{ proj.location }}" required>
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Development Status</label>
+                <select name="status" class="adm-select">
+                    {% for key, val in status_choices %}
+                    <option value="{{ key }}" {% if proj.status == key %}selected{% endif %}>{{ val }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Total Layout Plots</label>
+                <input type="number" name="total_plots" class="adm-input" value="{{ proj.total_plots }}" required>
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Available Plots</label>
+                <input type="number" name="available_plots" class="adm-input" value="{{ proj.available_plots }}" required>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Statutory Approvals &amp; Clearances</label>
+            <input type="text" name="approvals" class="adm-input" value="{{ proj.approvals }}">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Cover Photo Image URL</label>
+            <input type="url" name="cover_image_url" class="adm-input" value="{{ proj.cover_image_url }}">
+        </div>
+
+        <div style="margin-bottom: 28px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Project Overview &amp; Specifications *</label>
+            <textarea name="description" class="adm-textarea" rows="4" required>{{ proj.description }}</textarea>
+        </div>
+
+        <div style="border-top: 1px solid var(--border-color); padding-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; gap: 10px;">
+                <button type="submit" class="btn-adm btn-adm-primary">Save Changes</button>
+                <a href="{% url 'dashboard_projects' %}" class="btn-adm btn-adm-outline">Cancel</a>
+            </div>
+            <button type="submit" name="action" value="delete" class="btn-adm btn-adm-danger" onclick="return confirm('⚠️ Permanently delete this project?');">
+                🗑️ Delete Project
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

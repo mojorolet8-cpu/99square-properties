@@ -1,0 +1,27 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+<div style="background: linear-gradient(135deg, #0B3D2E, #1E7247); color: #ffffff; padding: 22px 26px; border-radius: 8px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(11, 61, 46, 0.15);">
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+        <div>
+            <h2 style="color: #ffffff; font-size: 20px; margin: 0 0 6px;">99Square Admin &bull; Property Manager</h2>
+            <p style="color: #d1fae5; font-size: 13px; margin: 0;">Access the dedicated visual dashboard to review lead pipelines, manage property statuses, and broadcast email alerts.</p>
+        </div>
+        <a href="/dashboard/" style="background-color: #D4AF37; color: #1a1a1a; font-weight: 700; padding: 10px 18px; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+            <span>🏢 Launch Property Manager Dashboard &rarr;</span>
+        </a>
+    </div>
+
+    <div style="display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 14px; font-size: 13px;">
+        <a href="/dashboard/enquiries/" style="color: #ffffff; text-decoration: underline;">📩 Inbound Enquiries Pipeline</a>
+        <span style="color: rgba(255,255,255,0.4);">&bull;</span>
+        <a href="/dashboard/properties/" style="color: #ffffff; text-decoration: underline;">🏠 Properties Inventory &amp; Status</a>
+        <span style="color: rgba(255,255,255,0.4);">&bull;</span>
+        <a href="/dashboard/subscribers/" style="color: #ffffff; text-decoration: underline;">✉️ Email Broadcast Desk</a>
+        <span style="color: rgba(255,255,255,0.4);">&bull;</span>
+        <a href="/dashboard/faqs/" style="color: #ffffff; text-decoration: underline;">💬 Chatbot FAQs &amp; Knowledge Base</a>
+    </div>
+</div>
+
+{{ block.super }}
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Chatbot FAQs &amp; Approved Answers | 99SquareProperties Admin{% endblock %}
+{% block header_title %}Chatbot Intelligence &amp; Approved Knowledge Base{% endblock %}
+
+{% block content %}
+<!-- Search & Category Filter Toolbar -->
+<div class="action-toolbar">
+    <form method="GET" action="{% url 'dashboard_faqs' %}" class="filter-row" style="flex-grow: 1;">
+        <input type="text" name="q" value="{{ q }}" placeholder="Search questions, answers, keywords..." class="adm-input" style="width: 280px;">
+        
+        <select name="category" class="adm-select" style="width: 170px;">
+            <option value="">All Categories</option>
+            <option value="general" {% if current_category == 'general' %}selected{% endif %}>General</option>
+            <option value="plots" {% if current_category == 'plots' %}selected{% endif %}>Plots &amp; Land</option>
+            <option value="legal" {% if current_category == 'legal' %}selected{% endif %}>Legal &amp; Approvals</option>
+            <option value="pricing" {% if current_category == 'pricing' %}selected{% endif %}>Pricing &amp; Payment</option>
+        </select>
+
+        <button type="submit" class="btn-adm btn-adm-secondary btn-adm-sm">Filter</button>
+        {% if q or current_category %}
+        <a href="{% url 'dashboard_faqs' %}" class="btn-adm btn-adm-outline btn-adm-sm">Clear</a>
+        {% endif %}
+    </form>
+</div>
+
+<div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px;">
+    <!-- Left: Existing FAQs List -->
+    <div>
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <div>
+                    <h4 style="font-size: 16px; color: #0B3D2E;">Approved Knowledge Base ({{ faqs|length }})</h4>
+                    <span style="font-size: 12px; color: #64748b;">The AI chatbot strictly responds using these verified ground-truth entries</span>
+                </div>
+            </div>
+
+            <div style="padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+                {% for faq in faqs %}
+                <div style="background: #ffffff; border-radius: 8px; border: 1px solid #e2e8f0; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.02);">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                        <strong style="color: #0B3D2E; font-size: 14px;">Q: {{ faq.question }}</strong>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <button type="button" class="btn-adm btn-adm-outline btn-adm-sm" onclick="populateEditModal('{{ faq.id }}', '{{ faq.question|escapejs }}', '{{ faq.answer|escapejs }}', '{{ faq.category|escapejs }}', '{{ faq.keywords|escapejs }}');">
+                                ✏️ Edit
+                            </button>
+                            <form method="POST" onsubmit="return confirm('Delete this FAQ?')">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="delete_faq">
+                                <input type="hidden" name="faq_id" value="{{ faq.id }}">
+                                <button type="submit" class="btn-adm btn-adm-danger btn-adm-sm">🗑️</button>
+                            </form>
+                        </div>
+                    </div>
+                    <p style="color: #475569; font-size: 13px; line-height: 1.6; margin-bottom: 8px;">{{ faq.answer }}</p>
+                    <div style="display: flex; gap: 10px; font-size: 11px; color: #64748b; align-items: center;">
+                        <span style="background: #eef2ff; color: #4338ca; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; font-weight: 600;">
+                            {{ faq.category }}
+                        </span>
+                        {% if faq.keywords %}
+                        <span><strong>Keywords:</strong> {{ faq.keywords }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% empty %}
+                <p style="text-align: center; color: #64748b; padding: 30px;">No FAQs match your search.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: Add / Edit FAQ Panel -->
+    <div>
+        <div class="admin-card" style="padding: 24px;">
+            <h4 style="font-size: 16px; color: #0B3D2E; margin-bottom: 16px;" id="formHeaderTitle">+ Add Approved FAQ Answer</h4>
+            <form method="POST" id="faqForm">
+                {% csrf_token %}
+                <input type="hidden" name="action" id="faqAction" value="add_faq">
+                <input type="hidden" name="faq_id" id="faqId" value="">
+
+                <div style="margin-bottom: 16px;">
+                    <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Category</label>
+                    <select name="category" id="faqCategory" class="adm-select">
+                        <option value="general">General Advisory</option>
+                        <option value="plots">Plots &amp; Sites</option>
+                        <option value="legal">Legal, Bhoomi RTC &amp; RERA</option>
+                        <option value="pricing">Pricing &amp; Payment</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Customer Question *</label>
+                    <input type="text" name="question" id="faqQuestion" class="adm-input" placeholder="e.g. Can I arrange a site visit on Sundays?" required>
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Approved Answer *</label>
+                    <textarea name="answer" id="faqAnswer" class="adm-textarea" rows="4" placeholder="Enter verified business answer..." required></textarea>
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                    <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Trigger Keywords (comma separated)</label>
+                    <input type="text" name="keywords" id="faqKeywords" class="adm-input" placeholder="e.g. sunday, visit, timing, inspect">
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn-adm btn-adm-primary" id="faqSubmitBtn">Save FAQ to Knowledge Base</button>
+                    <button type="button" class="btn-adm btn-adm-outline" id="faqCancelBtn" style="display: none;" onclick="resetFaqForm();">Cancel Edit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function populateEditModal(id, question, answer, category, keywords) {
+        document.getElementById('formHeaderTitle').textContent = '✏️ Edit FAQ Entry';
+        document.getElementById('faqAction').value = 'edit_faq';
+        document.getElementById('faqId').value = id;
+        document.getElementById('faqQuestion').value = question;
+        document.getElementById('faqAnswer').value = answer;
+        document.getElementById('faqCategory').value = category;
+        document.getElementById('faqKeywords').value = keywords;
+        document.getElementById('faqSubmitBtn').textContent = 'Update FAQ';
+        document.getElementById('faqCancelBtn').style.display = 'inline-flex';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetFaqForm() {
+        document.getElementById('formHeaderTitle').textContent = '+ Add Approved FAQ Answer';
+        document.getElementById('faqAction').value = 'add_faq';
+        document.getElementById('faqId').value = '';
+        document.getElementById('faqQuestion').value = '';
+        document.getElementById('faqAnswer').value = '';
+        document.getElementById('faqKeywords').value = '';
+        document.getElementById('faqSubmitBtn').textContent = 'Save FAQ to Knowledge Base';
+        document.getElementById('faqCancelBtn').style.display = 'none';
+    }
+</script>
+{% endblock %}

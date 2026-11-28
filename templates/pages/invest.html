@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}Invest in Land | High Appreciation Plotted Real Estate | 99SquareProperties{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 40px; padding-bottom: 70px;">
+    <!-- Hero Banner for Invest -->
+    <div style="background: linear-gradient(rgba(11, 61, 46, 0.85), rgba(11, 61, 46, 0.90)), url('/static/images/hero_landscape.jpg') center/cover; border-radius: 16px; padding: 60px 40px; color: #ffffff; text-align: center; margin-bottom: 50px;">
+        <span style="background: rgba(255,255,255,0.15); color: #86efac; font-size: 13px; font-weight: 700; padding: 4px 14px; border-radius: 20px; text-transform: uppercase;">Strategic Wealth Generation</span>
+        <h1 style="font-size: 40px; color: #ffffff; margin: 16px 0 12px;">Invest in Land &mdash; A Secure &amp; Growing Asset</h1>
+        <p style="font-size: 18px; color: #dcfce7; max-width: 720px; margin: 0 auto 30px;">
+            Land has consistently delivered inflation-beating capital appreciation with zero maintenance depreciation. Explore verified plotted layouts in coastal Karnataka's fastest growing corridors.
+        </p>
+        <button type="button" class="btn btn-accent btn-lg" data-open-enquiry data-prop-title="Investor Advisory Consultation">Request Investor Portfolio &rarr;</button>
+    </div>
+
+    <!-- 4 Key Pillars -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-bottom: 60px;">
+        <div class="feature-card">
+            <div class="feature-icon-circle">&uarr;</div>
+            <h3 style="font-size: 18px; margin-bottom: 8px;">High Capital Appreciation</h3>
+            <p style="color: #64748b; font-size: 13px;">Prime corridors along NH-66 and Manipal have exhibited 12-16% compound annual land value appreciation over the past decade.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon-circle">&#128737;</div>
+            <h3 style="font-size: 18px; margin-bottom: 8px;">Low Risk &amp; High Security</h3>
+            <p style="color: #64748b; font-size: 13px;">Unlike constructed buildings, land does not depreciate, age, or incur high maintenance costs, offering rock-solid tangible ownership.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon-circle">&#128178;</div>
+            <h3 style="font-size: 18px; margin-bottom: 8px;">Long-Term Value Creation</h3>
+            <p style="color: #64748b; font-size: 13px;">Limited geographic supply of clear title converted land ensures consistent long-term upward pressure on market prices.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon-circle">&#127757;</div>
+            <h3 style="font-size: 18px; margin-bottom: 8px;">Multiple Location Options</h3>
+            <p style="color: #64748b; font-size: 13px;">From student rental hubs in Manipal to serene coastal vacation villa sites in Saligrama and Kaup.</p>
+        </div>
+    </div>
+
+    <!-- Asset Class Comparison Table -->
+    <div style="background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; padding: 35px; margin-bottom: 60px; box-shadow: var(--card-shadow);">
+        <h2 style="font-size: 24px; color: #0B3D2E; margin-bottom: 8px; text-align: center;">Asset Class Comparison</h2>
+        <p style="color: #64748b; font-size: 14px; text-align: center; margin-bottom: 28px;">How plotted residential land compares against traditional investments in India.</p>
+
+        <div style="overflow-x: auto;">
+            <table width="100%" cellpadding="12" cellspacing="0" style="font-size: 14px; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1;">
+                        <th style="padding: 12px;">Investment Parameter</th>
+                        <th style="color: #0B3D2E; font-weight: 800;">Plotted Land (99Square)</th>
+                        <th>Built Apartment</th>
+                        <th>Fixed Deposit / Gold</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #e2e8f0;">
+                        <td><strong>Historical Annual ROI</strong></td>
+                        <td style="color: #1E7247; font-weight: bold;">12% &ndash; 16% p.a.</td>
+                        <td>4% &ndash; 7% p.a.</td>
+                        <td>6% &ndash; 8% p.a.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e2e8f0; background: #fafafa;">
+                        <td><strong>Physical Depreciation</strong></td>
+                        <td style="color: #1E7247; font-weight: bold;">Zero (Appreciates continuously)</td>
+                        <td>High (Aging structure, painting, repairs)</td>
+                        <td>N/A</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e2e8f0;">
+                        <td><strong>Ownership Freedom</strong></td>
+                        <td style="color: #1E7247; font-weight: bold;">Complete Freehold (Land title)</td>
+                        <td>Undivided Share of Land (UDS)</td>
+                        <td>Paper / Digital asset</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e2e8f0; background: #fafafa;">
+                        <td><strong>Holding / Maintenance Cost</strong></td>
+                        <td style="color: #1E7247; font-weight: bold;">Negligible (Only property tax)</td>
+                        <td>High Monthly Society Maintenance</td>
+                        <td>Locker fees / Tax deductions</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Free Consultation CTA -->
+    <div class="cta-banner">
+        <div class="cta-text">
+            <h2>Ready to Build a High-Yield Land Portfolio?</h2>
+            <p>Speak with our senior land acquisition advisors to review projected appreciation models and title verification reports.</p>
+        </div>
+        <div class="cta-buttons">
+            <button type="button" class="btn btn-accent btn-lg" data-open-enquiry data-prop-title="Land Investment Consultation">Schedule Consultation &rarr;</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

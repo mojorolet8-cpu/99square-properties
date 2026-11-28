@@ -1,0 +1,148 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Enquiry Details | 99SquareProperties Admin{% endblock %}
+{% block header_title %}Enquiry #{{ enquiry.id|stringformat:".8s"|upper }} &bull; {{ enquiry.name }}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+    <a href="{% url 'dashboard_enquiries' %}" style="color: #64748b; font-size: 13px; text-decoration: none;">&larr; Back to Pipeline</a>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 30px;">
+    <!-- Left: Lead Profile & Details -->
+    <div>
+        <div class="admin-card" style="padding: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                <div>
+                    <h3 style="font-size: 20px; color: #0B3D2E;">{{ enquiry.name }}</h3>
+                    <div style="font-size: 13px; color: #64748b;">Submitted {{ enquiry.created_at|date:"F d, Y at H:i" }}</div>
+                </div>
+                <span class="status-pill status-{{ enquiry.status }}" style="font-size: 13px; padding: 6px 14px;">{{ enquiry.get_status_display }}</span>
+            </div>
+
+            <table width="100%" cellpadding="8" style="font-size: 14px; border-top: 1px solid #e2e8f0;">
+                <tr>
+                    <td width="35%" style="color: #64748b;">Enquiry Type:</td>
+                    <td><strong>{{ enquiry.get_enquiry_type_display }}</strong></td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b;">Phone:</td>
+                    <td><a href="tel:{{ enquiry.phone }}" style="color: #1E7247; font-weight: bold;">{{ enquiry.phone }}</a></td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b;">Email:</td>
+                    <td><a href="mailto:{{ enquiry.email }}" style="color: #1E7247;">{{ enquiry.email }}</a></td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b;">Location / Locality:</td>
+                    <td>{{ enquiry.location|default:"Not specified" }}</td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b;">Budget / Price:</td>
+                    <td>{{ enquiry.budget|default:"Not specified" }}</td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b;">Plot Area:</td>
+                    <td>{{ enquiry.plot_size|default:"Not specified" }}</td>
+                </tr>
+                {% if enquiry.property %}
+                <tr>
+                    <td style="color: #64748b;">Listing Reference:</td>
+                    <td><a href="{{ enquiry.property.get_absolute_url }}" target="_blank" style="color: #0B3D2E; font-weight: bold;">{{ enquiry.property.title }} &rarr;</a></td>
+                </tr>
+                {% endif %}
+                <tr>
+                    <td style="color: #64748b;">Marketing Consent:</td>
+                    <td>{{ enquiry.consent_marketing|yesno:"Opted in (Verified alerts enabled),No consent" }}</td>
+                </tr>
+                <tr>
+                    <td style="color: #64748b;">Client Message:</td>
+                    <td><em>{{ enquiry.message|default:"No message entered." }}</em></td>
+                </tr>
+            </table>
+
+            {% if enquiry.seller and enquiry.seller.document_file %}
+            <div style="margin-top: 20px; padding: 14px; background: #fefce8; border-radius: 6px; border: 1px solid #fde047;">
+                <strong>Attached Seller Document:</strong><br>
+                <a href="{{ enquiry.seller.document_file.url }}" target="_blank" style="color: #854d0e; text-decoration: underline;">View Uploaded Document &rarr;</a>
+            </div>
+            {% endif %}
+
+            <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end;">
+                <form method="POST" onsubmit="return confirm('⚠️ Permanently delete this enquiry from {{ enquiry.name|escapejs }}?');">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="delete_enquiry">
+                    <button type="submit" class="btn-adm btn-adm-danger btn-adm-sm">
+                        🗑️ Delete Enquiry
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: Update Status Pipeline & Add Follow-up Notes -->
+    <div>
+        <!-- Update Pipeline Card -->
+        <div class="admin-card" style="padding: 24px; margin-bottom: 24px;">
+            <h4 style="font-size: 16px; color: #0B3D2E; margin-bottom: 16px;">Update Pipeline Stage</h4>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="update_status">
+
+                <div style="margin-bottom: 16px;">
+                    <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">New Status</label>
+                    <select name="status" class="adm-select">
+                        {% for val, label in status_choices %}
+                        <option value="{{ val }}" {% if enquiry.status == val %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Internal Notes</label>
+                    <textarea name="admin_notes" class="adm-textarea" rows="3" placeholder="Notes on conversation, site visit timing, budget discussion...">{{ enquiry.admin_notes }}</textarea>
+                </div>
+
+                <button type="submit" class="btn-adm btn-adm-secondary">Save Status Update</button>
+            </form>
+        </div>
+
+        <!-- Follow-Ups History Card -->
+        <div class="admin-card" style="padding: 24px;">
+            <h4 style="font-size: 16px; color: #0B3D2E; margin-bottom: 16px;">Follow-Up Schedule &amp; Activity Log</h4>
+
+            <form method="POST" style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid #e2e8f0;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add_follow_up">
+
+                <div style="margin-bottom: 12px;">
+                    <label style="font-size: 12px; font-weight: 600; display: block; margin-bottom: 4px;">Log Activity / Follow-Up Note</label>
+                    <input type="text" name="private_note" class="adm-input" placeholder="e.g. Spoke to client, arranged site visit for Manipal plot on Saturday 11am" required>
+                </div>
+
+                <div style="display: flex; gap: 12px; align-items: flex-end;">
+                    <div style="flex-grow: 1;">
+                        <label style="font-size: 12px; font-weight: 600; display: block; margin-bottom: 4px;">Due Date / Visit Time</label>
+                        <input type="datetime-local" name="due_at" class="adm-input">
+                    </div>
+                    <button type="submit" class="btn-adm btn-adm-primary" style="height: 38px;">+ Add Follow-Up</button>
+                </div>
+            </form>
+
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                {% for f in follow_ups %}
+                <div style="padding: 12px 14px; background: #f8faf8; border-radius: 6px; border: 1px solid #e2e8f0; font-size: 13px;">
+                    <div style="display: flex; justify-content: space-between; color: #64748b; font-size: 11px; margin-bottom: 4px;">
+                        <span>By <strong>{{ f.admin_user.username|default:"Admin" }}</strong> on {{ f.created_at|date:"M d, H:i" }}</span>
+                        <span>Due: {{ f.due_at|date:"M d, H:i" }}</span>
+                    </div>
+                    <div>{{ f.private_note }}</div>
+                </div>
+                {% empty %}
+                <p style="color: #94a3b8; font-size: 13px; text-align: center; margin: 10px 0;">No follow-ups recorded yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

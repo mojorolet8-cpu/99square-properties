@@ -1,0 +1,67 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Add New Layout Project | 99SquareProperties Admin{% endblock %}
+{% block header_title %}Create Plotted Layout Project{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+    <a href="{% url 'dashboard_projects' %}" class="btn-adm btn-adm-outline btn-adm-sm">&larr; Back to Projects</a>
+</div>
+
+<div class="admin-card" style="max-width: 800px; padding: 32px;">
+    <form method="POST">
+        {% csrf_token %}
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Layout Project Name *</label>
+            <input type="text" name="name" class="adm-input" placeholder="e.g. Green Valley Valley Plotted Layout" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Location Display *</label>
+                <input type="text" name="location" class="adm-input" placeholder="e.g. Manipal, Udupi" required>
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Development Status</label>
+                <select name="status" class="adm-select">
+                    {% for key, val in status_choices %}
+                    <option value="{{ key }}">{{ val }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Total Layout Plots</label>
+                <input type="number" name="total_plots" class="adm-input" value="40" required>
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Available Plots</label>
+                <input type="number" name="available_plots" class="adm-input" value="20" required>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Statutory Approvals &amp; Clearances</label>
+            <input type="text" name="approvals" class="adm-input" value="DTCP Approved, RERA Registered, Bhoomi RTC Clear">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Cover Photo Image URL</label>
+            <input type="url" name="cover_image_url" class="adm-input" placeholder="https://images.unsplash.com/photo-...">
+        </div>
+
+        <div style="margin-bottom: 28px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Project Overview &amp; Specifications *</label>
+            <textarea name="description" class="adm-textarea" rows="4" placeholder="Detailed master plan description, internal road widths, rainwater harvesting..." required></textarea>
+        </div>
+
+        <div style="border-top: 1px solid var(--border-color); padding-top: 20px; display: flex; gap: 10px;">
+            <button type="submit" class="btn-adm btn-adm-primary">Save Project</button>
+            <a href="{% url 'dashboard_projects' %}" class="btn-adm btn-adm-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

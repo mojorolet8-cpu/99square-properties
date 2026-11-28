@@ -1,0 +1,35 @@
+{% extends "admin/base.html" %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+    #header, #header h1, #header a, .module h2, .module caption, div.breadcrumbs {
+        font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif !important;
+    }
+    #site-name a {
+        font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif !important;
+        letter-spacing: -0.3px;
+        font-size: 19px;
+    }
+</style>
+{% endblock %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | 99SquareProperties Admin{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+    <a href="{% url 'admin:index' %}">
+        <span style="color: #86efac; font-weight: 800;">99Square</span>Properties Admin
+    </a>
+</div>
+{% endblock %}
+
+{% block userlinks %}
+<a href="/dashboard/" style="background-color: #1E7247; color: #ffffff; padding: 5px 12px; border-radius: 4px; font-weight: 700; text-decoration: none; margin-right: 12px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;">
+    <span>🏢</span> Property Manager Dashboard &rarr;
+</a>
+{{ block.super }}
+{% endblock %}

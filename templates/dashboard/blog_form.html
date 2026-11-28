@@ -1,0 +1,61 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Write New Article | 99SquareProperties Admin{% endblock %}
+{% block header_title %}Compose Market Insight Article{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+    <a href="{% url 'dashboard_blog' %}" class="btn-adm btn-adm-outline btn-adm-sm">&larr; Back to Articles</a>
+</div>
+
+<div class="admin-card" style="max-width: 850px; padding: 32px;">
+    <form method="POST">
+        {% csrf_token %}
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Article Title *</label>
+            <input type="text" name="title" class="adm-input" placeholder="e.g. 5 Crucial Legal Documents for Buying Plots in Udupi &amp; Manipal" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Category</label>
+                <input type="text" name="category" class="adm-input" value="Buying Guide">
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Author</label>
+                <input type="text" name="author" class="adm-input" value="99Square Legal &amp; Land Advisory">
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Read Time</label>
+                <input type="text" name="read_time" class="adm-input" value="4 min read">
+            </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Summary Excerpt (Shown on cards) *</label>
+            <textarea name="summary" class="adm-textarea" rows="2" placeholder="Brief summary of the article..." required></textarea>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Cover Photo Image URL</label>
+            <input type="url" name="cover_image_url" class="adm-input" placeholder="https://images.unsplash.com/photo-...">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Full Article Content (HTML / Text) *</label>
+            <textarea name="content" class="adm-textarea" rows="8" placeholder="Full body content..." required></textarea>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 28px;">
+            <input type="checkbox" name="is_published" id="isPubCheckbox" class="adm-checkbox" checked>
+            <label for="isPubCheckbox" style="font-size: 13px; font-weight: 600; cursor: pointer;">Publish Immediately</label>
+        </div>
+
+        <div style="border-top: 1px solid var(--border-color); padding-top: 20px; display: flex; gap: 10px;">
+            <button type="submit" class="btn-adm btn-adm-primary">Publish Article</button>
+            <a href="{% url 'dashboard_blog' %}" class="btn-adm btn-adm-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

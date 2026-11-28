@@ -1,0 +1,134 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Add Property | 99SquareProperties Admin{% endblock %}
+{% block header_title %}Create New Property Listing{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+    <a href="{% url 'dashboard_properties' %}" style="color: #64748b; font-size: 13px; text-decoration: none;">&larr; Back to Properties</a>
+</div>
+
+<div class="admin-card" style="max-width: 800px; padding: 32px;">
+    <form method="POST">
+        {% csrf_token %}
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Listing Title *</label>
+            <input type="text" name="title" class="adm-input" placeholder="e.g. Premium Plots at Manipal (Tiger Circle Road)" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Associated Project / Layout</label>
+                <select name="project" class="adm-select">
+                    <option value="">-- Independent Plot (No Project) --</option>
+                    {% for proj in projects %}
+                    <option value="{{ proj.id }}">{{ proj.name }} ({{ proj.location }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Locality Filter *</label>
+                <select name="locality" class="adm-select" required>
+                    <option value="Manipal">Manipal</option>
+                    <option value="Udupi">Udupi</option>
+                    <option value="Brahmavar">Brahmavar</option>
+                    <option value="Saligrama">Saligrama</option>
+                    <option value="Karkala">Karkala</option>
+                    <option value="Kaup">Kaup</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Location Display *</label>
+                <input type="text" name="location" class="adm-input" placeholder="e.g. Vidyaratna Nagar, Manipal" required>
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">District</label>
+                <input type="text" name="district" class="adm-input" value="Udupi">
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Plot Area *</label>
+                <input type="number" step="0.01" name="area" class="adm-input" placeholder="e.g. 6.00" required>
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Area Unit</label>
+                <select name="area_unit" class="adm-select">
+                    <option value="cents" selected>Cents</option>
+                    <option value="sq.ft">Sq.Ft</option>
+                    <option value="acres">Acres</option>
+                </select>
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Total Price (INR) *</label>
+                <input type="number" step="1" name="price_inr" class="adm-input" placeholder="e.g. 4200000" required>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Property Type</label>
+                <select name="property_type" class="adm-select">
+                    <option value="residential" selected>Residential Plot</option>
+                    <option value="commercial">Commercial Plot</option>
+                    <option value="investment">Investment Land</option>
+                    <option value="agricultural">Agricultural Land</option>
+                    <option value="corner_plot">Corner Plot</option>
+                </select>
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Facing Direction</label>
+                <select name="facing" class="adm-select">
+                    <option value="East" selected>East</option>
+                    <option value="West">West</option>
+                    <option value="North">North</option>
+                    <option value="South">South</option>
+                    <option value="North-East">North-East</option>
+                </select>
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Road Access Width</label>
+                <input type="text" name="road_width" class="adm-input" placeholder="e.g. 30 ft Asphalt Road">
+            </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Cover Photo Image URL</label>
+            <input type="url" name="cover_image_url" class="adm-input" placeholder="https://images.unsplash.com/photo-...">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Description *</label>
+            <textarea name="description" class="adm-textarea" rows="4" placeholder="Detailed property overview, proximity to schools, colleges, highway..." required></textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;">
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Approvals &amp; Title Verification *</label>
+                <input type="text" name="approval_status" class="adm-input" value="RERA Approved, DTCP Verified, Clear Title">
+            </div>
+            <div>
+                <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">RERA Reg. Number (Optional)</label>
+                <input type="text" name="rera_number" class="adm-input" placeholder="e.g. PRM/KA/RERA/1257/...">
+            </div>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Listing Publication Status</label>
+            <select name="status" class="adm-select" style="width: 250px;">
+                <option value="available">Publish Live Immediately (Available)</option>
+                <option value="draft" selected>Save as Draft (Review First)</option>
+                <option value="on_hold">On Hold</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-adm btn-adm-secondary btn-adm-lg" style="padding: 12px 24px;">Save Property Listing &rarr;</button>
+    </form>
+</div>
+{% endblock %}

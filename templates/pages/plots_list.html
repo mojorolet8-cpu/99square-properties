@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+
+{% block title %}Plots & Sites for Sale | 99SquareProperties{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 30px; padding-bottom: 60px;">
+    <!-- Page Header -->
+    <div style="margin-bottom: 24px;">
+        <h1 style="font-size: clamp(24px, 5vw, 32px); margin-bottom: 6px;">Plots &amp; Sites for Sale</h1>
+        <p style="color: #64748b; font-size: 15px;">Explore verified residential plots, layout parcels and land across top locations in coastal Karnataka.</p>
+    </div>
+
+    <!-- Mobile Filter & Sort Bar (Visible on screens <= 992px) -->
+    <div class="mobile-filter-bar">
+        <button type="button" class="mobile-filter-btn" onclick="toggleMobileFilter(true)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="1" y1="14" x2="7" y2="14"></line>
+                <line x1="9" y1="8" x2="15" y2="8"></line>
+                <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+            Filters {% if selected_locations or selected_sizes or selected_budgets %}(Active){% endif %}
+        </button>
+
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <label for="mobileSortSelector" style="font-size: 13px; color: #64748b; font-weight: 600;">Sort:</label>
+            <select id="mobileSortSelector" class="form-control" style="width: auto; padding: 6px 10px; font-size: 13px;" onchange="updateSort(this.value)">
+                <option value="latest" {% if sort == 'latest' %}selected{% endif %}>Latest</option>
+                <option value="price_low" {% if sort == 'price_low' %}selected{% endif %}>Price: Low &uarr;</option>
+                <option value="price_high" {% if sort == 'price_high' %}selected{% endif %}>Price: High &darr;</option>
+                <option value="area_low" {% if sort == 'area_low' %}selected{% endif %}>Area: Small &uarr;</option>
+                <option value="area_high" {% if sort == 'area_high' %}selected{% endif %}>Area: Large &darr;</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Filter Overlay Backdrop on Mobile -->
+    <div class="filter-overlay" id="filterOverlay" onclick="toggleMobileFilter(false)"></div>
+
+    <div class="listing-layout">
+        <!-- 1. Filters Sidebar -->
+        <aside class="filter-sidebar" id="filterSidebar">
+            <div class="filter-title" style="display: flex; align-items: center; justify-content: space-between;">
+                <span style="font-size: 18px; font-weight: 700; color: #0B3D2E;">Filters</span>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <a href="{% url 'plots_list' %}" style="font-size: 12px; font-weight: 600; color: #dc2626;">Clear All</a>
+                    <button type="button" class="filter-drawer-close" onclick="toggleMobileFilter(false)" aria-label="Close Filters">&times;</button>
+                </div>
+            </div>
+
+            <form action="{% url 'plots_list' %}" method="GET" id="filtersForm">
+                <!-- Retain sort and search keyword if present -->
+                <input type="hidden" name="sort" value="{{ sort }}">
+                {% if keyword %}<input type="hidden" name="q" value="{{ keyword }}">{% endif %}
+
+                <!-- Location Filter -->
+                <div class="filter-group">
+                    <h4>Location</h4>
+                    <label class="filter-option">
+                        <span><input type="checkbox" name="location" value="Manipal" {% if 'Manipal' in selected_locations %}checked{% endif %}> Manipal</span>
+                        <span class="count-badge">{{ loc_counts.Manipal|default:"0" }}</span>
+                    </label>
+                    <label class="filter-option">
+                        <span><input type="checkbox" name="location" value="Udupi" {% if 'Udupi' in selected_locations %}checked{% endif %}> Udupi</span>
+                        <span class="count-badge">{{ loc_counts.Udupi|default:"0" }}</span>
+                    </label>
+                    <label class="filter-option">
+                        <span><input type="checkbox" name="location" value="Brahmavar" {% if 'Brahmavar' in selected_locations %}checked{% endif %}> Brahmavar</span>
+                        <span class="count-badge">{{ loc_counts.Brahmavar|default:"0" }}</span>
+                    </label>
+                    <label class="filter-option">
+                        <span><input type="checkbox" name="location" value="Karkala" {% if 'Karkala' in selected_locations %}checked{% endif %}> Karkala</span>
+                        <span class="count-badge">{{ loc_counts.Karkala|default:"0" }}</span>
+                    </label>
+                    <label class="filter-option">
+                        <span><input type="checkbox" name="location" value="Saligrama" {% if 'Saligrama' in selected_locations %}checked{% endif %}> Saligrama</span>
+                        <span class="count-badge">{{ loc_counts.Saligrama|default:"0" }}</span>
+                    </label>
+                </div>
+
+                <!-- Plot Size Filter -->
+                <div class="filter-group">
+                    <h4>Plot Size</h4>
+                    <label class="filter-option">
+                        <span><input type="checkbox" name="size" value="under_3" {% if 'under_3' in selected_sizes %}checked{% endif %}> &lt; 3 Cents</span>
+                    </label>
+                    <label class="filter-option">
+                        <span><input type="checkbox" name="size" value="3_to_6" {% if '3_to_6' in selected_sizes %}checked{% endif %}> 3 - 6 Cents</span>
+                    </label>
+                    <label class="filter-option">
+                        <span><input type="checkbox" name="size" value="6_to_10" {% if '6_to_10' in selected_sizes %}checked{% endif %}> 6 - 10 Cents</span>
+                    </label>
+                    <label class="filter-option">
+                        <span><input type="checkbox" name="size" value="above_10" {% if 'above_10' in selected_sizes %}checked{% endif %}> &gt; 10 Cents</span>
+                    </label>
+                </div>
+
+                <!-- Budget Filter -->
+                <div class="filter-group">
+                    <h4>Budget</h4>
+                    <label class="filter-option">
+                        <span><input type="checkbox" name="budget" value="under_20" {% if 'under_20' in selected_budgets %}checked{% endif %}> &lt; ₹ 20 Lakhs</span>
+                    </label>
+                    <label class="filter-option">
+                        <span><input type="checkbox" name="budget" value="20_to_40" {% if '20_to_40' in selected_budgets %}checked{% endif %}> ₹ 20 - 40 Lakhs</span>
+                    </label>
+                    <label class="filter-option">
+                        <span><input type="checkbox" name="budget" value="40_to_60" {% if '40_to_60' in selected_budgets %}checked{% endif %}> ₹ 40 - 60 Lakhs</span>
+                    </label>
+                    <label class="filter-option">
+                        <span><input type="checkbox" name="budget" value="above_60" {% if 'above_60' in selected_budgets %}checked{% endif %}> &gt; ₹ 60 Lakhs</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-secondary btn-block">Apply Filters</button>
+            </form>
+        </aside>
+
+        <!-- 2. Main Results Content -->
+        <main>
+            <!-- Results Header & Sort Controls -->
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; background: #ffffff; padding: 14px 20px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                <div>
+                    <strong style="color: #0B3D2E; font-size: 16px;">{{ total_found }} Properties Found</strong>
+                    {% if selected_locations or selected_sizes or selected_budgets %}
+                    <span style="font-size: 12px; color: #1E7247; margin-left: 8px;">(Filtered)</span>
+                    {% endif %}
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <label for="sortSelector" style="font-size: 13px; color: #64748b;">Sort By:</label>
+                    <select id="sortSelector" class="form-control" style="width: auto; padding: 6px 12px; font-size: 13px;" onchange="updateSort(this.value)">
+                        <option value="latest" {% if sort == 'latest' %}selected{% endif %}>Latest</option>
+                        <option value="price_low" {% if sort == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+                        <option value="price_high" {% if sort == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+                        <option value="area_low" {% if sort == 'area_low' %}selected{% endif %}>Area: Small to Large</option>
+                        <option value="area_high" {% if sort == 'area_high' %}selected{% endif %}>Area: Large to Small</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Property Cards Grid -->
+            <div class="property-grid">
+                {% for property in properties %}
+                    {% include 'components/property_card.html' with property=property %}
+                {% empty %}
+                <div style="grid-column: 1 / -1; background: #ffffff; padding: 50px; text-align: center; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <h3 style="color: #0B3D2E; margin-bottom: 8px;">No matching plots found</h3>
+                    <p style="color: #64748b; margin-bottom: 20px;">Try adjusting your location, plot size, or budget filters to explore other options.</p>
+                    <a href="{% url 'plots_list' %}" class="btn btn-secondary">Clear All Filters</a>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Pagination -->
+            {% if properties.has_other_pages %}
+            <div style="display: flex; justify-content: center; gap: 8px; margin-top: 40px;">
+                {% if properties.has_previous %}
+                <a href="?page={{ properties.previous_page_number }}{% for loc in selected_locations %}&location={{ loc }}{% endfor %}{% for s in selected_sizes %}&size={{ s }}{% endfor %}{% for b in selected_budgets %}&budget={{ b }}{% endfor %}&sort={{ sort }}" class="btn btn-outline btn-sm">&larr; Previous</a>
+                {% endif %}
+
+                {% for num in properties.paginator.page_range %}
+                    {% if properties.number == num %}
+                    <span class="btn btn-primary btn-sm" style="background-color: #0B3D2E;">{{ num }}</span>
+                    {% else %}
+                    <a href="?page={{ num }}{% for loc in selected_locations %}&location={{ loc }}{% endfor %}{% for s in selected_sizes %}&size={{ s }}{% endfor %}{% for b in selected_budgets %}&budget={{ b }}{% endfor %}&sort={{ sort }}" class="btn btn-outline btn-sm">{{ num }}</a>
+                    {% endif %}
+                {% endfor %}
+
+                {% if properties.has_next %}
+                <a href="?page={{ properties.next_page_number }}{% for loc in selected_locations %}&location={{ loc }}{% endfor %}{% for s in selected_sizes %}&size={{ s }}{% endfor %}{% for b in selected_budgets %}&budget={{ b }}{% endfor %}&sort={{ sort }}" class="btn btn-outline btn-sm">Next &rarr;</a>
+                {% endif %}
+            </div>
+            {% endif %}
+        </main>
+    </div>
+</div>
+
+<script>
+function updateSort(val) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('sort', val);
+    window.location.href = url.toString();
+}
+
+function toggleMobileFilter(open) {
+    const sidebar = document.getElementById('filterSidebar');
+    const overlay = document.getElementById('filterOverlay');
+    if (!sidebar || !overlay) return;
+    if (open) {
+        sidebar.classList.add('mobile-active');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    } else {
+        sidebar.classList.remove('mobile-active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+}
+</script>
+{% endblock %}

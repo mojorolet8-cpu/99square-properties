@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Enquiry Acknowledgement - 99SquareProperties</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f8faf8; margin: 0; padding: 20px; color: #222;">
+    <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" style="background-color: #ffffff; border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+        <tr style="background-color: #0B3D2E; color: #ffffff;">
+            <td style="padding: 24px; text-align: center;">
+                <h1 style="margin: 0; font-size: 24px; font-weight: bold; letter-spacing: 0.5px;">99SquareProperties</h1>
+                <p style="margin: 4px 0 0; font-size: 13px; color: #c4d7ce;">Plots & Land Investments | Udupi & Manipal</p>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding: 30px;">
+                <h2 style="color: #0B3D2E; margin-top: 0; font-size: 20px;">We received your property enquiry!</h2>
+                <p>Dear <strong>{{ enquiry.name }}</strong>,</p>
+                <p>Thank you for reaching out to 99SquareProperties. We have successfully logged your enquiry and assigned it to one of our dedicated property advisors.</p>
+                
+                <table width="100%" cellpadding="8" cellspacing="0" style="background-color: #f4f7f5; border-radius: 6px; margin: 20px 0; font-size: 14px;">
+                    <tr>
+                        <td width="35%" style="color: #64748b; font-weight: bold;">Enquiry ID:</td>
+                        <td><strong>#{{ enquiry.id|stringformat:".8s"|upper }}</strong></td>
+                    </tr>
+                    {% if enquiry.property %}
+                    <tr>
+                        <td style="color: #64748b; font-weight: bold;">Property:</td>
+                        <td><a href="{{ site_url }}{{ enquiry.property.get_absolute_url }}" style="color: #1E7247; text-decoration: none; font-weight: bold;">{{ enquiry.property.title }}</a></td>
+                    </tr>
+                    {% endif %}
+                    <tr>
+                        <td style="color: #64748b; font-weight: bold;">Location:</td>
+                        <td>{{ enquiry.location|default:"Any Preferred Location" }}</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #64748b; font-weight: bold;">Budget:</td>
+                        <td>{{ enquiry.budget|default:"Flexible" }}</td>
+                    </tr>
+                    {% if enquiry.message %}
+                    <tr>
+                        <td style="color: #64748b; font-weight: bold;">Your Note:</td>
+                        <td>{{ enquiry.message }}</td>
+                    </tr>
+                    {% endif %}
+                </table>
+
+                <p><strong>What happens next?</strong></p>
+                <ol style="color: #475569; line-height: 1.6; padding-left: 20px;">
+                    <li>Our team reviews matching verified plots and title papers.</li>
+                    <li>An advisor will call you at <strong>{{ enquiry.phone }}</strong> within 24 business hours.</li>
+                    <li>We can schedule a free, accompanied site visit at your convenience.</li>
+                </ol>
+
+                <p style="margin-top: 25px;">Need immediate assistance? Feel free to call us directly at <a href="tel:{{ company_phone }}" style="color: #1E7247; font-weight: bold;">{{ company_phone }}</a>.</p>
+            </td>
+        </tr>
+        <tr style="background-color: #f1f5f3; border-top: 1px solid #e2e8f0; text-align: center; font-size: 12px; color: #64748b;">
+            <td style="padding: 20px;">
+                <p style="margin: 0 0 5px;"><strong>{{ company_name }}</strong></p>
+                <p style="margin: 0 0 5px;">{{ company_address }}</p>
+                <p style="margin: 0;">Email: <a href="mailto:{{ company_email }}" style="color: #1E7247;">{{ company_email }}</a> | Phone: {{ company_phone }}</p>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

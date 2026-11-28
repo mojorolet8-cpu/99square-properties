@@ -1,0 +1,78 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Activity &amp; Audit Logs | 99SquareProperties Admin{% endblock %}
+{% block header_title %}System Activity &amp; Audit Trail{% endblock %}
+
+{% block content %}
+<!-- Search & Filter Toolbar -->
+<div class="action-toolbar">
+    <form method="GET" action="{% url 'dashboard_activity' %}" class="filter-row" style="flex-grow: 1;">
+        <input type="text" name="q" value="{{ q }}" placeholder="Search action, details, entity ID..." class="adm-input" style="width: 280px;">
+        
+        <select name="entity" class="adm-select" style="width: 180px;">
+            <option value="">All Entities</option>
+            {% for ent in entities %}
+            <option value="{{ ent }}" {% if current_entity == ent %}selected{% endif %}>{{ ent }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn-adm btn-adm-secondary btn-adm-sm">Filter</button>
+        {% if q or current_entity %}
+        <a href="{% url 'dashboard_activity' %}" class="btn-adm btn-adm-outline btn-adm-sm">Clear</a>
+        {% endif %}
+    </form>
+
+    <div style="font-size: 13px; color: #64748b;">
+        Showing latest <strong>{{ logs|length }}</strong> system events
+    </div>
+</div>
+
+<!-- Audit Log Table (Replicating Django Admin Recent Actions) -->
+<div class="admin-card">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th style="width: 180px;">Timestamp</th>
+                <th style="width: 140px;">Staff User</th>
+                <th style="width: 140px;">Entity</th>
+                <th>Action &amp; Description</th>
+                <th style="width: 120px;">Entity ID</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td style="font-family: monospace; font-size: 12px; color: #64748b;">
+                    {{ log.created_at|date:"Y-m-d H:i:s" }}
+                </td>
+                <td>
+                    <div style="font-weight: 600; color: #0B3D2E;">
+                        {{ log.admin_user.username|default:"System Engine" }}
+                    </div>
+                </td>
+                <td>
+                    <span style="background: #f1f5f9; color: #334155; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">
+                        {{ log.entity_type }}
+                    </span>
+                </td>
+                <td>
+                    <div style="font-weight: 600; color: #1e293b;">{{ log.action }}</div>
+                    {% if log.details %}
+                    <div style="font-size: 12px; color: #64748b; margin-top: 2px;">{{ log.details }}</div>
+                    {% endif %}
+                </td>
+                <td style="font-family: monospace; font-size: 11px; color: #94a3b8;">
+                    {{ log.entity_id|truncatechars:12 }}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center; padding: 48px; color: #64748b;">
+                    No activity logs recorded matching criteria.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

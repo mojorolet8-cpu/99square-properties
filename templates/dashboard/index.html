@@ -1,0 +1,180 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Dashboard Overview | 99SquareProperties{% endblock %}
+{% block header_title %}Overview &amp; Lead Management Dashboard{% endblock %}
+
+{% block content %}
+<!-- Metric Cards (Matching Screen 11) -->
+<div class="metrics-grid">
+    <div class="metric-card">
+        <div>
+            <div class="metric-title">Total Properties</div>
+            <div class="metric-value">{{ total_properties }}</div>
+            <div style="font-size: 11px; color: #1E7247; margin-top: 4px;">{{ active_properties }} Published &amp; Active</div>
+        </div>
+        <div style="font-size: 26px;">🏡</div>
+    </div>
+
+    <div class="metric-card">
+        <div>
+            <div class="metric-title">New Enquiries</div>
+            <div class="metric-value" style="color: #0284c7;">{{ new_enquiries_count }}</div>
+            <div style="font-size: 11px; color: #0284c7; margin-top: 4px;">Awaiting First Contact</div>
+        </div>
+        <div style="font-size: 26px;">📩</div>
+    </div>
+
+    <div class="metric-card">
+        <div>
+            <div class="metric-title">Active Subscribers</div>
+            <div class="metric-value" style="color: #1E7247;">{{ active_subscribers }}</div>
+            <div style="font-size: 11px; color: #64748b; margin-top: 4px;">{{ total_subscribers }} Total Registered</div>
+        </div>
+        <div style="font-size: 26px;">👥</div>
+    </div>
+
+    <div class="metric-card">
+        <div>
+            <div class="metric-title">Email Campaigns</div>
+            <div class="metric-value" style="color: #ca8a04;">{{ total_campaigns }}</div>
+            <div style="font-size: 11px; color: #ca8a04; margin-top: 4px;">Plot Alerts Dispatched</div>
+        </div>
+        <div style="font-size: 26px;">📨</div>
+    </div>
+</div>
+
+<!-- 30-Day Enquiry Trend Chart Representation (Screen 11) -->
+<div class="admin-card">
+    <div class="admin-card-header">
+        <div>
+            <h4 style="font-size: 16px; color: #0B3D2E;">Enquiries Trend (Last 15 Days)</h4>
+            <span style="font-size: 12px; color: #64748b;">Buyer and seller inbound leads</span>
+        </div>
+        <a href="{% url 'dashboard_enquiries' %}" class="btn-adm btn-adm-outline btn-adm-sm">View Full Pipeline &rarr;</a>
+    </div>
+    <div style="padding: 24px;">
+        <!-- Clean SVG Trend Graph -->
+        <div style="position: relative; height: 180px; width: 100%; display: flex; align-items: flex-end; gap: 12px; padding-bottom: 25px; border-bottom: 1px solid #e2e8f0;">
+            {% for val in chart_values %}
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end;">
+                <span style="font-size: 10px; color: #64748b; margin-bottom: 4px;">{{ val }}</span>
+                <div style="width: 100%; max-width: 28px; background: linear-gradient(to top, #1E7247, #4ade80); border-radius: 4px 4px 0 0; height: {% widthratio val 10 130 %}px; min-height: 12px;"></div>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: #94a3b8;">
+            {% for label in chart_labels %}
+            <span>{{ label }}</span>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Recent Inbound Enquiries Table (Screen 11) -->
+<div class="admin-card">
+    <div class="admin-card-header">
+        <div>
+            <h4 style="font-size: 16px; color: #0B3D2E;">Recent Enquiries</h4>
+            <span style="font-size: 12px; color: #64748b;">Latest leads awaiting qualification or site visit scheduling</span>
+        </div>
+        <a href="{% url 'dashboard_enquiries' %}" class="btn-adm btn-adm-primary btn-adm-sm">Manage All Enquiries &rarr;</a>
+    </div>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Contact Name</th>
+                <th>Type</th>
+                <th>Phone / Email</th>
+                <th>Location / Interest</th>
+                <th>Status</th>
+                <th>Time</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for enquiry in recent_enquiries %}
+            <tr>
+                <td>
+                    <strong>{{ enquiry.name }}</strong>
+                    {% if enquiry.property %}
+                    <div style="font-size: 11px; color: #1E7247;">Re: {{ enquiry.property.title|truncatewords:4 }}</div>
+                    {% endif %}
+                </td>
+                <td>
+                    <span style="font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: {% if enquiry.enquiry_type == 'buyer' %}#dcfce7; color: #15803d;{% elif enquiry.enquiry_type == 'seller' %}#fef3c7; color: #b45309;{% else %}#f1f5f9; color: #475569;{% endif %}">
+                        {{ enquiry.get_enquiry_type_display }}
+                    </span>
+                </td>
+                <td>
+                    <div>{{ enquiry.phone }}</div>
+                    <div style="font-size: 11px; color: #64748b;">{{ enquiry.email }}</div>
+                </td>
+                <td>
+                    <div>{{ enquiry.location|default:"Any Location" }}</div>
+                    <div style="font-size: 11px; color: #64748b;">{{ enquiry.budget }}</div>
+                </td>
+                <td>
+                    <span class="status-pill status-{{ enquiry.status }}">{{ enquiry.get_status_display }}</span>
+                </td>
+                <td style="color: #64748b; font-size: 12px;">
+                    {{ enquiry.created_at|timesince }} ago
+                </td>
+                <td>
+                    <a href="{% url 'dashboard_enquiry_detail' enquiry.id %}" class="btn-adm btn-adm-secondary btn-adm-sm">View &amp; Update</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" style="text-align: center; padding: 30px; color: #64748b;">No enquiries received yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Recent Administrative Activity (Replicating Django Admin Recent Actions) -->
+<div class="admin-card">
+    <div class="admin-card-header">
+        <div>
+            <h4 style="font-size: 16px; color: #0B3D2E;">Recent Staff Activity &amp; Audit Trail</h4>
+            <span style="font-size: 12px; color: #64748b;">Chronological administrative record of creations, updates, broadcasts and deletions</span>
+        </div>
+        <a href="{% url 'dashboard_activity' %}" class="btn-adm btn-adm-outline btn-adm-sm">View Full Audit Log &rarr;</a>
+    </div>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th style="width: 150px;">Time</th>
+                <th style="width: 120px;">Staff User</th>
+                <th style="width: 120px;">Entity</th>
+                <th>Action &amp; Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for act in recent_actions %}
+            <tr>
+                <td style="font-size: 12px; color: #64748b;">{{ act.created_at|timesince }} ago</td>
+                <td><strong>{{ act.admin_user.username|default:"System" }}</strong></td>
+                <td>
+                    <span style="background: #f1f5f9; color: #334155; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 600;">
+                        {{ act.entity_type }}
+                    </span>
+                </td>
+                <td>
+                    <div style="font-weight: 600; color: #1e293b;">{{ act.action }}</div>
+                    {% if act.details %}
+                    <div style="font-size: 11px; color: #64748b;">{{ act.details }}</div>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="text-align: center; padding: 24px; color: #64748b;">No recent actions logged yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

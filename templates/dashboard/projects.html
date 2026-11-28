@@ -1,0 +1,146 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block title %}Layout Projects Management | 99SquareProperties Admin{% endblock %}
+{% block header_title %}Plotted Layouts &amp; Developments{% endblock %}
+
+{% block content %}
+<!-- Search & Filter Toolbar -->
+<div class="action-toolbar">
+    <form method="GET" action="{% url 'dashboard_projects' %}" class="filter-row" style="flex-grow: 1;">
+        <input type="text" name="q" value="{{ q }}" placeholder="Search layouts, location, approvals..." class="adm-input" style="width: 280px;">
+        
+        <select name="status" class="adm-select" style="width: 170px;">
+            <option value="">All Statuses</option>
+            {% for key, val in status_choices %}
+            <option value="{{ key }}" {% if current_status == key %}selected{% endif %}>{{ val }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn-adm btn-adm-secondary btn-adm-sm">Filter</button>
+        {% if q or current_status %}
+        <a href="{% url 'dashboard_projects' %}" class="btn-adm btn-adm-outline btn-adm-sm">Clear</a>
+        {% endif %}
+    </form>
+
+    <div>
+        <a href="{% url 'dashboard_project_create' %}" class="btn-adm btn-adm-primary btn-adm-sm">
+            <span>+</span> Add Project
+        </a>
+    </div>
+</div>
+
+<!-- Bulk Actions Form -->
+<form method="POST" action="{% url 'dashboard_projects' %}">
+    {% csrf_token %}
+
+    <div class="bulk-bar">
+        <label style="font-size: 13px; font-weight: 600; color: #334155;">Action:</label>
+        <select name="bulk_action" class="adm-select" style="width: 250px;" required>
+            <option value="">--- Select Bulk Action ---</option>
+            <option value="bulk_export">Export Selected to CSV</option>
+            <option value="bulk_delete" style="color: #dc2626; font-weight: bold;">🗑️ Delete Selected Projects</option>
+        </select>
+        <button type="submit" class="btn-adm btn-adm-secondary btn-adm-sm" onclick="return confirmBulkAction();">Apply</button>
+        <span style="font-size: 12px; color: #64748b; margin-left: auto;">
+            Selected: <strong id="selectedCountBadge" style="color: #0B3D2E;">0</strong> of {{ projects|length }} projects
+        </span>
+    </div>
+
+    <!-- Projects Table -->
+    <div class="admin-card">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th style="width: 40px; text-align: center;">
+                        <input type="checkbox" id="selectAllCheckbox" class="adm-checkbox">
+                    </th>
+                    <th>Project Name &amp; Location</th>
+                    <th>Status</th>
+                    <th>Total Plots</th>
+                    <th>Available Plots</th>
+                    <th>Legal Clearance</th>
+                    <th style="text-align: right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for proj in projects %}
+                <tr>
+                    <td style="text-align: center;">
+                        <input type="checkbox" name="selected_projects" value="{{ proj.id }}" class="adm-checkbox row-checkbox">
+                    </td>
+                    <td>
+                        <div style="font-weight: 600; color: #0B3D2E; font-size: 14px;">
+                            <a href="{% url 'dashboard_project_edit' proj.id %}" style="color: inherit; text-decoration: underline;">
+                                {{ proj.name }}
+                            </a>
+                        </div>
+                        <div style="font-size: 12px; color: #64748b;">📍 {{ proj.location }}</div>
+                    </td>
+                    <td>
+                        <span class="status-pill status-{{ proj.status }}">
+                            {{ proj.get_status_display }}
+                        </span>
+                    </td>
+                    <td><strong>{{ proj.total_plots }}</strong> plots</td>
+                    <td>
+                        <span style="color: {% if proj.available_plots > 0 %}#15803d; font-weight: 700;{% else %}#b91c1c;{% endif %}">
+                            {{ proj.available_plots }} left
+                        </span>
+                    </td>
+                    <td>
+                        <div style="font-size: 12px; color: #334155;">{{ proj.approvals }}</div>
+                    </td>
+                    <td style="text-align: right;">
+                        <div style="display: inline-flex; align-items: center; gap: 6px;">
+                            <a href="{% url 'dashboard_project_edit' proj.id %}" class="btn-adm btn-adm-outline btn-adm-sm">
+                                ✏️ Edit
+                            </a>
+                            <a href="{{ proj.get_absolute_url }}" target="_blank" class="btn-adm btn-adm-outline btn-adm-sm">
+                                ↗️
+                            </a>
+                            <button type="button" class="btn-adm btn-adm-danger btn-adm-sm" onclick="confirmProjectDelete('{{ proj.id }}', '{{ proj.name|escapejs }}');">
+                                🗑️
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 48px; color: #64748b;">
+                        <p style="font-size: 15px; margin-bottom: 12px;">No projects registered yet.</p>
+                        <a href="{% url 'dashboard_project_create' %}" class="btn-adm btn-adm-primary btn-adm-sm">+ Add First Project</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</form>
+
+<form id="projectDeleteForm" method="POST" style="display: none;">
+    {% csrf_token %}
+</form>
+
+<script>
+    function confirmBulkAction() {
+        const select = document.querySelector('select[name="bulk_action"]');
+        const checkedCount = document.querySelectorAll('.row-checkbox:checked').length;
+        if (checkedCount === 0) {
+            alert('Please select at least one project.');
+            return false;
+        }
+        if (select.value === 'bulk_delete') {
+            return confirm(`⚠️ Delete ${checkedCount} project(s)? This will unassign all linked properties.`);
+        }
+        return true;
+    }
+
+    function confirmProjectDelete(projId, name) {
+        if (confirm(`Permanently delete project "${name}"?`)) {
+            const form = document.getElementById('projectDeleteForm');
+            form.action = `/dashboard/projects/${projId}/delete/`;
+            form.submit();
+        }
+    }
+</script>
+{% endblock %}

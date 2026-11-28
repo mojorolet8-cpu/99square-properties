@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Layout Projects | 99SquareProperties{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 40px; padding-bottom: 70px;">
+    <!-- Page Header -->
+    <div style="text-align: center; max-width: 750px; margin: 0 auto 50px;">
+        <h1 style="font-size: 36px; color: #0B3D2E; margin-bottom: 12px;">Our Projects</h1>
+        <p style="color: #64748b; font-size: 16px;">Thoughtfully planned plotted layouts in prime locations across Udupi, Manipal, Brahmavar and Saligrama.</p>
+    </div>
+
+    <!-- Project Cards Grid -->
+    <div style="display: grid; gap: 36px;">
+        {% for project in projects %}
+        <div class="project-card" style="margin-bottom: 0;">
+            <img src="{{ project.cover_image_url|default:'/static/images/layout_road.jpg' }}" alt="{{ project.name }}" class="project-img" loading="lazy">
+            <div class="project-content">
+                <span class="project-badge">{{ project.approvals }}</span>
+                <h2 class="project-title">{{ project.name }}</h2>
+                <div class="project-location" style="display: flex; align-items: center; gap: 6px;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>{{ project.location }} &bull; <strong>{{ project.available_plots }}</strong> plots available out of {{ project.total_plots }} total</span>
+                </div>
+                
+                <p style="color: #475569; font-size: 14px; margin: 12px 0;">{{ project.description }}</p>
+
+                <h4 style="font-size: 13px; text-transform: uppercase; color: #64748b; margin-top: 8px;">Key Amenities & Utilities</h4>
+                <ul class="project-features-list">
+                    {% for feat in project.features %}
+                    <li><span style="color: #1E7247; font-weight: bold;">&check;</span> {{ feat }}</li>
+                    {% endfor %}
+                </ul>
+
+                <div style="display: flex; gap: 12px; margin-top: 16px;">
+                    <a href="{% url 'project_detail' project.slug %}" class="btn btn-secondary">View Project & Plots &rarr;</a>
+                    <button type="button" class="btn btn-outline" data-open-enquiry data-prop-title="{{ project.name }}">Enquire Project</button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
