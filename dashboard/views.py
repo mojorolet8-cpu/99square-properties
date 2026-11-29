@@ -17,6 +17,17 @@ from blog.models import BlogPost
 from dashboard.models import AuditLog
 from services.email_service import EmailAutomationService
 
+from django.contrib.auth import logout
+
+def dashboard_logout(request):
+    """
+    User-friendly sign out endpoint that supports both GET and POST.
+    Clears the session and redirects to admin login.
+    """
+    logout(request)
+    messages.success(request, "You have been logged out successfully.")
+    return redirect('/admin/login/?next=/dashboard/')
+
 def is_staff_check(user):
     return user.is_authenticated and user.is_staff
 

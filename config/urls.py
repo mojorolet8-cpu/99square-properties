@@ -43,6 +43,7 @@ urlpatterns = [
 
     # Custom Admin Dashboard (Replicating all Django Admin capabilities)
     path('dashboard/', dash_views.dashboard_home, name='dashboard_home'),
+    path('dashboard/logout/', dash_views.dashboard_logout, name='dashboard_logout'),
     path('dashboard/properties/', dash_views.dashboard_properties, name='dashboard_properties'),
     path('dashboard/properties/new/', dash_views.dashboard_property_create, name='dashboard_property_create'),
     path('dashboard/properties/<uuid:prop_id>/edit/', dash_views.dashboard_property_edit, name='dashboard_property_edit'),

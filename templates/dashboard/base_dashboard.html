@@ -716,7 +716,7 @@
                 <strong>{{ request.user.username }}</strong>
                 <div style="font-size: 11px; color: #86efac;">Verified Staff</div>
             </div>
-            <a href="/admin/logout/" style="color: #fca5a5; text-decoration: none; font-size: 12px; font-weight: 600;">Sign Out</a>
+            <a href="{% url 'dashboard_logout' %}" style="color: #fca5a5; text-decoration: none; font-size: 12px; font-weight: 600;">Sign Out</a>
         </div>
     </aside>
 
