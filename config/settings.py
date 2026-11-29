@@ -75,16 +75,36 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database: Supabase PostgreSQL via DATABASE_URL or local SQLite fallback
 DATABASE_URL = os.getenv('DATABASE_URL')
 if DATABASE_URL:
-    db_config = dj_database_url.config(
-        default=DATABASE_URL,
-        conn_max_age=600,
-        conn_health_checks=True,
-        ssl_require=True if ('supabase' in DATABASE_URL or 'postgres' in DATABASE_URL) else False,
-    )
-    if 'supabase' in DATABASE_URL:
-        db_config.setdefault('OPTIONS', {})['sslmode'] = 'require'
-        db_config['DISABLE_SERVER_SIDE_CURSORS'] = True
-    DATABASES = {'default': db_config}
+    raw_url = DATABASE_URL.strip().strip("'\"")
+    # Clean leading "DATABASE_URL=" if accidentally pasted
+    if raw_url.startswith('DATABASE_URL='):
+        raw_url = raw_url[len('DATABASE_URL='):].strip().strip("'\"")
+    # Strip any extra text after space (e.g. arrows or notes)
+    if ' ' in raw_url:
+        raw_url = raw_url.split()[0]
+    # Remove literal brackets around password if left e.g. :[password]@
+    if ':[' in raw_url and ']@' in raw_url:
+        raw_url = raw_url.replace(':[', ':').replace(']@', '@')
+    
+    try:
+        db_config = dj_database_url.parse(
+            raw_url,
+            conn_max_age=600,
+            conn_health_checks=True,
+            ssl_require=True if ('supabase' in raw_url or 'postgres' in raw_url) else False,
+        )
+        if 'supabase' in raw_url:
+            db_config.setdefault('OPTIONS', {})['sslmode'] = 'require'
+            db_config['DISABLE_SERVER_SIDE_CURSORS'] = True
+        DATABASES = {'default': db_config}
+    except Exception as exc:
+        print(f"Warning: could not parse DATABASE_URL ({exc}), falling back to SQLite")
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.sqlite3',
+                'NAME': BASE_DIR / 'db.sqlite3',
+            }
+        }
 else:
     DATABASES = {
         'default': {
