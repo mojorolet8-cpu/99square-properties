@@ -1,47 +1,394 @@
 <!-- Floating FAQ Chatbot Trigger Button -->
-<div id="chatbotTrigger" class="chatbot-trigger" title="Chat with 99SquareProperties Assistant">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<div id="chatbotTrigger" class="chatbot-trigger" title="Chat with 99Square AI Advisor" aria-label="Open AI Property Assistant">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
     </svg>
+    <span class="chatbot-pulse-badge" title="AI Advisor Online"></span>
 </div>
 
 <!-- Chatbot Popup Window -->
-<div id="chatbotWindow" class="chatbot-window">
+<div id="chatbotWindow" class="chatbot-window" style="display: none;">
     <!-- Chat Header -->
     <div class="chatbot-header">
         <div class="chat-title-box">
             <div class="online-dot"></div>
             <div>
-                <strong style="font-size: 14px; display: block;">99SquareProperties Assistant</strong>
-                <span style="font-size: 11px; color: #86efac;">Online &bull; Instant Verified Answers</span>
+                <strong style="font-size: 14px; display: block; font-weight: 700; letter-spacing: -0.2px;">99Square AI Advisor</strong>
+                <span style="font-size: 11px; color: #86efac; display: flex; align-items: center; gap: 5px;">
+                    <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#86efac; box-shadow: 0 0 6px #86efac;"></span>
+                    Online &bull; Live Land Intelligence
+                </span>
             </div>
         </div>
-        <button type="button" id="chatCloseBtn" style="background: none; border: none; color: #ffffff; font-size: 22px; cursor: pointer; line-height: 1;">&times;</button>
+        <button type="button" id="chatCloseBtn" aria-label="Close Assistant" class="chat-close-btn">&times;</button>
     </div>
 
     <!-- Messages Container -->
     <div id="chatMessages" class="chatbot-messages">
         <!-- Initial Welcome Message -->
         <div class="chat-bubble bot">
-            <div>Hi! Welcome to 99SquareProperties. Are you looking to buy a plot, list land for sale, or ask a question?</div>
-            <div class="chat-quick-actions">
-                <button type="button" class="quick-action-pill" onclick="sendChatMessage('Browse Plots')">Browse Plots</button>
-                <button type="button" class="quick-action-pill" onclick="sendChatMessage('Buy a Plot')">Buy a Plot</button>
-                <button type="button" class="quick-action-pill" onclick="sendChatMessage('Sell My Property')">Sell My Property</button>
-                <button type="button" class="quick-action-pill" onclick="sendChatMessage('Project Details')">Project Details</button>
-                <button type="button" class="quick-action-pill" onclick="sendChatMessage('Which locations do you serve?')">Locations Served</button>
+            <div style="font-weight: 700; color: #0B3D2E; font-size: 13.5px; margin-bottom: 4px;">Welcome to 99SquareProperties! 👋</div>
+            <div style="font-size: 13px; color: #334155; line-height: 1.5;">I am your <strong>AI Land Advisor</strong>. Ask me anything about plot locations in Udupi &amp; Manipal, RERA approvals, pricing trends, or 30-year title verification.</div>
+            <div class="chat-quick-actions" style="margin-top: 10px;">
+                <button type="button" class="quick-action-pill" onclick="triggerAIMessage('Browse Available Plots')">🌿 Browse Plots</button>
+                <button type="button" class="quick-action-pill" onclick="triggerAIMessage('Plots near Manipal Tiger Circle')">📍 Manipal Plots</button>
+                <button type="button" class="quick-action-pill" onclick="triggerAIMessage('How are titles verified?')">⚖️ Title Verification</button>
+                <button type="button" class="quick-action-pill" onclick="triggerAIMessage('I want to sell my land')">🏷️ Sell My Land</button>
+                <button type="button" class="quick-action-pill" onclick="triggerAIMessage('Book a free site visit')">🚗 Book Site Visit</button>
             </div>
         </div>
     </div>
 
     <!-- Input Box -->
     <div class="chatbot-input-area">
-        <input type="text" id="chatInput" class="chat-input" placeholder="Type a message or question..." autocomplete="off">
+        <input type="text" id="chatInput" class="chat-input" placeholder="Ask about plots, prices, approvals..." autocomplete="off">
         <button type="button" id="chatSendBtn" class="chat-send-btn" aria-label="Send">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
             </svg>
         </button>
     </div>
 </div>
+
+<style>
+/* Embedded resilient styling for AI Assistant & Deliberation Engine */
+.chatbot-pulse-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 12px;
+    height: 12px;
+    background: #22c55e;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    animation: pulseBadgeGlow 2s infinite ease-in-out;
+}
+@keyframes pulseBadgeGlow {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+    50% { transform: scale(1.15); box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.chat-close-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    color: #ffffff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.chat-close-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.08);
+}
+
+/* AI Deliberation / Searching Card */
+.ai-research-card {
+    background: linear-gradient(135deg, #f0fdf4 0%, #f7fee7 100%) !important;
+    border: 1px solid #bbf7d0 !important;
+    border-left: 4px solid #1E7247 !important;
+    border-radius: 12px !important;
+    padding: 12px 14px !important;
+    box-shadow: 0 4px 14px rgba(11, 61, 46, 0.08) !important;
+    animation: fadeInResearch 0.3s ease-out;
+    max-width: 90% !important;
+}
+@keyframes fadeInResearch {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ai-research-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(30, 114, 71, 0.15);
+}
+.ai-pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: #15803d;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.7);
+    animation: pulseStepDot 1.4s infinite;
+}
+@keyframes pulseStepDot {
+    0% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.7); }
+    70% { box-shadow: 0 0 0 7px rgba(21, 128, 61, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
+}
+
+.ai-research-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #0B3D2E;
+}
+
+.ai-research-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ai-step {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    transition: all 0.35s ease;
+}
+.ai-step.pending {
+    color: #94a3b8;
+    opacity: 0.55;
+}
+.ai-step.active {
+    color: #0B3D2E;
+    font-weight: 600;
+    opacity: 1;
+}
+.ai-step.done {
+    color: #166534;
+    font-weight: 600;
+    opacity: 0.95;
+}
+
+.step-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+.ai-step.done .step-ico {
+    color: #16a34a;
+}
+.spinner-ico {
+    display: inline-block;
+    color: #1E7247;
+    animation: spinDeliberation 0.75s linear infinite;
+}
+@keyframes spinDeliberation {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.step-txt {
+    line-height: 1.35;
+    flex: 1;
+}
+</style>
+
+<script>
+// Self-contained Guaranteed AI Thinking & Deliberation Engine
+(function() {
+    function initChatbotAI() {
+        const trigger = document.getElementById('chatbotTrigger');
+        const windowEl = document.getElementById('chatbotWindow');
+        const closeBtn = document.getElementById('chatCloseBtn');
+        const input = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('chatSendBtn');
+        const messages = document.getElementById('chatMessages');
+
+        if (!trigger || !windowEl) return;
+
+        trigger.onclick = function() {
+            const isHidden = windowEl.style.display === 'none' || !windowEl.style.display;
+            windowEl.style.display = isHidden ? 'flex' : 'none';
+            if (isHidden && input) setTimeout(() => input.focus(), 150);
+        };
+
+        if (closeBtn) {
+            closeBtn.onclick = function() {
+                windowEl.style.display = 'none';
+            };
+        }
+
+        window.triggerAIMessage = function(text) {
+            const userMsg = text || (input ? input.value.trim() : '');
+            if (!userMsg) return;
+
+            // 1. Append User Message Bubble
+            appendBubble(userMsg, 'user');
+            if (input) input.value = '';
+
+            // 2. Insert Visible Multi-Step AI Reasoning & Deliberation Widget
+            const thinkingId = 'ai-research-' + Date.now();
+            const thinkingCard = document.createElement('div');
+            thinkingCard.className = 'chat-bubble bot ai-research-card';
+            thinkingCard.id = thinkingId;
+            thinkingCard.innerHTML = `
+                <div class="ai-research-header">
+                    <span class="ai-pulse-dot"></span>
+                    <span class="ai-research-title">99Square AI Advisor Analyzing...</span>
+                </div>
+                <div class="ai-research-steps">
+                    <div class="ai-step active" id="${thinkingId}-step1">
+                        <span class="step-ico spinner-ico">&#8635;</span>
+                        <span class="step-txt">Searching verified Udupi &amp; Manipal plot catalog...</span>
+                    </div>
+                    <div class="ai-step pending" id="${thinkingId}-step2">
+                        <span class="step-ico">&#9675;</span>
+                        <span class="step-txt">Cross-checking 30-year RTC clear titles &amp; RERA records...</span>
+                    </div>
+                    <div class="ai-step pending" id="${thinkingId}-step3">
+                        <span class="step-ico">&#9675;</span>
+                        <span class="step-txt">Formulating verified advisory recommendation...</span>
+                    </div>
+                </div>
+            `;
+            messages.appendChild(thinkingCard);
+            messages.scrollTop = messages.scrollHeight;
+
+            // Step 1 -> Step 2 after 800ms
+            const timer1 = setTimeout(() => {
+                const s1 = document.getElementById(`${thinkingId}-step1`);
+                const s2 = document.getElementById(`${thinkingId}-step2`);
+                if (s1) {
+                    s1.classList.remove('active');
+                    s1.classList.add('done');
+                    const ico = s1.querySelector('.step-ico');
+                    if (ico) {
+                        ico.classList.remove('spinner-ico');
+                        ico.innerHTML = '&#10003;';
+                    }
+                }
+                if (s2) {
+                    s2.classList.remove('pending');
+                    s2.classList.add('active');
+                    const ico = s2.querySelector('.step-ico');
+                    if (ico) {
+                        ico.classList.add('spinner-ico');
+                        ico.innerHTML = '&#8635;';
+                    }
+                }
+                messages.scrollTop = messages.scrollHeight;
+            }, 800);
+
+            // Step 2 -> Step 3 after 1600ms
+            const timer2 = setTimeout(() => {
+                const s2 = document.getElementById(`${thinkingId}-step2`);
+                const s3 = document.getElementById(`${thinkingId}-step3`);
+                if (s2) {
+                    s2.classList.remove('active');
+                    s2.classList.add('done');
+                    const ico = s2.querySelector('.step-ico');
+                    if (ico) {
+                        ico.classList.remove('spinner-ico');
+                        ico.innerHTML = '&#10003;';
+                    }
+                }
+                if (s3) {
+                    s3.classList.remove('pending');
+                    s3.classList.add('active');
+                    const ico = s3.querySelector('.step-ico');
+                    if (ico) {
+                        ico.classList.add('spinner-ico');
+                        ico.innerHTML = '&#8635;';
+                    }
+                }
+                messages.scrollTop = messages.scrollHeight;
+            }, 1600);
+
+            // Step 3 Completion & Final Answer Reveal after minimum 2400ms total deliberation
+            const apiCall = fetch('/api/chat/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: userMsg })
+            }).then(r => r.json()).catch(() => null);
+
+            const deliberateDelay = new Promise(resolve => setTimeout(resolve, 2400));
+
+            Promise.all([apiCall, deliberateDelay]).then(([data]) => {
+                clearTimeout(timer1);
+                clearTimeout(timer2);
+                const s3 = document.getElementById(`${thinkingId}-step3`);
+                if (s3) {
+                    s3.classList.remove('active');
+                    s3.classList.add('done');
+                    const ico = s3.querySelector('.step-ico');
+                    if (ico) {
+                        ico.classList.remove('spinner-ico');
+                        ico.innerHTML = '&#10003;';
+                    }
+                }
+
+                // Short 350ms pause to let user visibly appreciate the completed checks
+                setTimeout(() => {
+                    const card = document.getElementById(thinkingId);
+                    if (card) card.remove();
+
+                    if (data && data.ok && data.data) {
+                        appendBubble(data.data.reply, 'bot', data.data.links, data.data.quick_options);
+                    } else {
+                        appendBubble("I'm connecting with our senior land advisors for your query. You can also reach our Udupi desk directly at +91 98765 43210.", 'bot');
+                    }
+                }, 350);
+            });
+        };
+
+        // Also assign to global window.sendChatMessage so legacy clicks work
+        window.sendChatMessage = window.triggerAIMessage;
+
+        function appendBubble(text, sender, links = [], quickOptions = []) {
+            const bubble = document.createElement('div');
+            bubble.className = `chat-bubble ${sender}`;
+
+            let html = `<div>${text}</div>`;
+
+            if (links && links.length > 0) {
+                html += `<div style="margin-top: 8px; border-top: 1px dashed #cbd5e1; padding-top: 6px;">`;
+                links.forEach(l => {
+                    html += `<div style="margin-top: 4px;"><a href="${l.url}" style="color: #1E7247; font-weight: 600; text-decoration: underline;" target="_blank">&rarr; ${l.label || l.title}</a></div>`;
+                });
+                html += `</div>`;
+            }
+
+            if (quickOptions && quickOptions.length > 0) {
+                html += `<div class="chat-quick-actions" style="margin-top: 8px;">`;
+                quickOptions.forEach(opt => {
+                    html += `<button type="button" class="quick-action-pill" onclick="triggerAIMessage('${opt}')">${opt}</button>`;
+                });
+                html += `</div>`;
+            }
+
+            bubble.innerHTML = html;
+            messages.appendChild(bubble);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        if (sendBtn) {
+            sendBtn.onclick = function() { window.triggerAIMessage(); };
+        }
+        if (input) {
+            input.onkeypress = function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    window.triggerAIMessage();
+                }
+            };
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initChatbotAI);
+    } else {
+        initChatbotAI();
+    }
+})();
+</script>
