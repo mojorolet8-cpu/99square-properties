@@ -79,6 +79,7 @@ urlpatterns = [
     path('healthz', api_views.api_healthz, name='healthz'),
     path('healthz/', api_views.api_healthz),
     path('api/health/', api_views.api_healthz, name='api_health'),
+    path('api/diagnostics/', api_views.api_diagnostics, name='api_diagnostics'),
 ]
 
 if settings.DEBUG:
@@ -87,11 +88,17 @@ if settings.DEBUG:
 
 def custom_500(request):
     import sys, traceback
-    from django.shortcuts import render
+    from django.template import loader
+    from django.http import HttpResponseServerError
     exc_type, exc_val, tb = sys.exc_info()
     error_msg = f"{exc_type.__name__ if exc_type else 'Error'}: {exc_val}" if exc_type else "Unexpected Server Exception"
     print(f"[500 ERROR DETECTED] {error_msg}")
     traceback.print_exc()
-    return render(request, '500.html', {'error_detail': error_msg}, status=500)
+    try:
+        template = loader.get_template('500.html')
+        content = template.render({'error_detail': error_msg})
+        return HttpResponseServerError(content)
+    except Exception as render_err:
+        return HttpResponseServerError(f"Server Error (500): {error_msg}")
 
 handler500 = 'config.urls.custom_500'

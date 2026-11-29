@@ -99,33 +99,7 @@ if DATABASE_URL:
             db_config.setdefault('OPTIONS', {})['sslmode'] = 'require'
             db_config.setdefault('OPTIONS', {})['connect_timeout'] = 10
             db_config['DISABLE_SERVER_SIDE_CURSORS'] = True
-
-        # Pre-flight host reachability check to avoid unhandled runtime 500 crashes
-        db_host = db_config.get('HOST')
-        db_port = int(db_config.get('PORT') or 5432)
-        can_connect = True
-
-        if db_host and db_host not in ('localhost', '127.0.0.1'):
-            import socket
-            try:
-                addr_info = socket.getaddrinfo(db_host, db_port, socket.AF_INET, socket.SOCK_STREAM)
-                test_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-                test_sock.settimeout(2.5)
-                test_sock.connect(addr_info[0][4])
-                test_sock.close()
-            except Exception as net_err:
-                print(f"[DATABASE NOTICE] Cannot connect to PostgreSQL at {db_host}:{db_port} ({net_err}). Falling back safely to local database.")
-                can_connect = False
-
-        if can_connect:
-            DATABASES = {'default': db_config}
-        else:
-            DATABASES = {
-                'default': {
-                    'ENGINE': 'django.db.backends.sqlite3',
-                    'NAME': BASE_DIR / 'db.sqlite3',
-                }
-            }
+        DATABASES = {'default': db_config}
     except Exception as exc:
         print(f"Warning: could not parse DATABASE_URL ({exc}), falling back to SQLite")
         DATABASES = {

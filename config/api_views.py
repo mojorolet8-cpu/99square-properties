@@ -532,3 +532,50 @@ def api_healthz(request):
         "timestamp": timezone.now().isoformat()
     }, status=200)
 
+
+def api_diagnostics(request):
+    """
+    GET /api/diagnostics/
+    Safe runtime diagnostics endpoint to verify database connectivity,
+    table existence, and admin account readiness without exposing secrets.
+    """
+    from django.db import connection
+    from django.contrib.auth import get_user_model
+    User = get_user_model()
+
+    db_status = "unknown"
+    db_error = None
+    admin_exists = False
+    active_props = 0
+
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+            row = cursor.fetchone()
+            db_status = "connected" if row and row[0] == 1 else "unexpected_result"
+    except Exception as e:
+        db_status = "failed"
+        db_error = f"{type(e).__name__}: {str(e)}"
+
+    try:
+        admin_user = User.objects.filter(username='admin').first()
+        admin_exists = admin_user is not None and admin_user.is_active and admin_user.is_staff
+    except Exception as e:
+        admin_exists = False
+
+    try:
+        active_props = Property.objects.count()
+    except Exception:
+        active_props = -1
+
+    return JsonResponse({
+        "status": "ok" if db_status == "connected" else "database_issue",
+        "database_engine": connection.settings_dict.get('ENGINE', 'unknown').split('.')[-1],
+        "database_host": connection.settings_dict.get('HOST', 'local'),
+        "database_connected": db_status == "connected",
+        "database_error": db_error,
+        "admin_user_ready": admin_exists,
+        "properties_count": active_props,
+        "timestamp": timezone.now().isoformat(),
+    }, status=200 if db_status == "connected" else 500)
+

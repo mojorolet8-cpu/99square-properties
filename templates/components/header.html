@@ -101,20 +101,49 @@
             </a>
         </nav>
 
-        <div class="mobile-drawer-footer">
-            <a href="tel:{{ COMPANY_PHONE }}" class="btn btn-secondary btn-block mobile-drawer-call-btn">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                </svg>
-                <span>Call: {{ COMPANY_PHONE }}</span>
-            </a>
-            <a href="{{ COMPANY_MAPS_URL }}" target="_blank" rel="noopener" class="btn btn-outline btn-block mobile-drawer-maps-btn">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <span>View Office on Maps</span>
-            </a>
+        <!-- Portal Access Section for Admin & Property Manager -->
+        <div class="mobile-portal-section">
+            <div class="mobile-portal-heading">Staff &amp; Management</div>
+            <div class="mobile-portal-links">
+                <a href="/dashboard/" class="mobile-portal-item" onclick="closeMobileDrawer()">
+                    <span class="mobile-portal-icon">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </span>
+                    <span class="mobile-portal-title">Property Manager</span>
+                    <span class="mobile-portal-badge">Dashboard</span>
+                </a>
+                <a href="/admin/" class="mobile-portal-item" onclick="closeMobileDrawer()">
+                    <span class="mobile-portal-icon">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </span>
+                    <span class="mobile-portal-title">Admin Portal</span>
+                    <span class="mobile-portal-badge">Django</span>
+                </a>
+            </div>
         </div>
+    </div>
+
+    <!-- Pinned Sticky Footer so action buttons never clip or cut off -->
+    <div class="mobile-drawer-footer">
+        <a href="tel:{{ COMPANY_PHONE }}" class="btn btn-secondary btn-block mobile-drawer-call-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>Call: {{ COMPANY_PHONE }}</span>
+        </a>
+        <a href="{{ COMPANY_MAPS_URL }}" target="_blank" rel="noopener" class="btn btn-outline btn-block mobile-drawer-maps-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>View Office on Maps</span>
+        </a>
     </div>
 </aside>
