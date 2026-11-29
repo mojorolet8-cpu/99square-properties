@@ -73,6 +73,11 @@ urlpatterns = [
     path('api/subscriptions/confirm/', api_views.api_subscription_confirm, name='api_subscription_confirm'),
     path('api/subscriptions/unsubscribe/', api_views.api_subscription_unsubscribe, name='api_subscription_unsubscribe'),
     path('api/chat/', api_views.api_chat, name='api_chat'),
+
+    # Health Check / Keep-Alive Monitoring (UptimeRobot, Render Health Check)
+    path('healthz', api_views.api_healthz, name='healthz'),
+    path('healthz/', api_views.api_healthz),
+    path('api/health/', api_views.api_healthz, name='api_health'),
 ]
 
 if settings.DEBUG:

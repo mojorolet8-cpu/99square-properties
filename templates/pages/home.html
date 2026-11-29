@@ -265,11 +265,11 @@
                     <a href="{{ COMPANY_MAPS_URL }}" target="_blank" rel="noopener" class="btn btn-primary">
                         Get Google Maps Directions &rarr;
                     </a>
+                    <a href="{% url 'contact' %}" class="btn btn-secondary">
+                        Schedule Office Visit &rarr;
+                    </a>
                     <a href="tel:{{ COMPANY_PHONE }}" class="btn btn-outline">
                         Call: {{ COMPANY_PHONE }}
-                    </a>
-                    <a href="{% url 'contact' %}" class="btn btn-secondary">
-                        Contact Page
                     </a>
                 </div>
             </div>
@@ -280,7 +280,7 @@
                     <div class="ground-floating-card">
                         <div class="badge-label">Ground Verified</div>
                         <div class="badge-title">99 Square Properties</div>
-                        <div class="badge-sub">Near Nayara Petrol Bunk, Byrohalli Road, Ramohalli, Bengaluru - 560074</div>
+                        <div class="badge-sub">Near Nayara Petrol Bunk, Byrohalli Road<br>Ramohalli, Bengaluru &ndash; 560074</div>
                     </div>
                 </div>
             </div>
@@ -289,7 +289,7 @@
 </section>
 
 <!-- 5. BUY / SELL CTA STRIP -->
-<section class="container" style="margin-bottom: 70px;">
+<section class="container" style="margin-bottom: 85px;">
     <div class="luxury-cta-banner">
         <div class="cta-banner-content">
             <span class="cta-badge">Have Land To Buy or Sell?</span>

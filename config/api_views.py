@@ -514,3 +514,21 @@ def api_chat(request):
 
     result = ChatbotService.process_message(message, session_id=session_id)
     return json_ok(result)
+
+# ==========================================================
+# 6. Health Check / Uptime Monitoring API
+# ==========================================================
+
+def api_healthz(request):
+    """
+    GET /healthz or /api/health/
+    Lightweight health check endpoint for UptimeRobot / external uptime monitors.
+    Returns HTTP 200 with service metadata to keep Render instances awake 24/7.
+    """
+    return JsonResponse({
+        "status": "healthy",
+        "service": "99square-properties",
+        "monitored_by": "UptimeRobot",
+        "timestamp": timezone.now().isoformat()
+    }, status=200)
+
