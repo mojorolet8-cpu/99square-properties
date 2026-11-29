@@ -127,6 +127,12 @@
         <h1>Service Temporarily Unavailable</h1>
         <p>Our server encountered a momentary interruption while processing your request. Please return to the homepage or reach our property advisory team directly.</p>
         
+        {% if error_detail %}
+        <div style="margin: 18px 0; padding: 12px 16px; background: #fee2e2; color: #991b1b; font-size: 13px; border-radius: 8px; border: 1px solid #f87171; text-align: left; font-family: monospace; word-break: break-all;">
+            <strong>Diagnosis Note:</strong> {{ error_detail }}
+        </div>
+        {% endif %}
+
         <div class="action-row">
             <a href="/" class="btn btn-primary">Return to Home &rarr;</a>
             <a href="tel:08884980222" class="btn btn-accent">Call Office: 08884980222</a>

@@ -84,3 +84,14 @@ urlpatterns = [
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+
+def custom_500(request):
+    import sys, traceback
+    from django.shortcuts import render
+    exc_type, exc_val, tb = sys.exc_info()
+    error_msg = f"{exc_type.__name__ if exc_type else 'Error'}: {exc_val}" if exc_type else "Unexpected Server Exception"
+    print(f"[500 ERROR DETECTED] {error_msg}")
+    traceback.print_exc()
+    return render(request, '500.html', {'error_detail': error_msg}, status=500)
+
+handler500 = 'config.urls.custom_500'
