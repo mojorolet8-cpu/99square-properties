@@ -102,38 +102,69 @@ document.addEventListener('DOMContentLoaded', function () {
         appendChatBubble(text, 'user');
         if (chatInput) chatInput.value = '';
 
-        // Show typing indicator
-        const typingId = 'typing-' + Date.now();
+        // Show realistic multi-stage AI thinking & searching indicator
+        const typingId = 'ai-thinking-' + Date.now();
         const typingEl = document.createElement('div');
-        typingEl.className = 'chat-bubble bot';
+        typingEl.className = 'chat-bubble bot ai-thinking-bubble';
         typingEl.id = typingId;
-        typingEl.innerHTML = '<em>Searching verified listings & FAQs...</em>';
+        typingEl.innerHTML = `
+            <div class="ai-searching-box">
+                <div class="ai-pulse-dot"></div>
+                <div class="ai-status-text" id="${typingId}-status">Searching 99Square verified properties...</div>
+            </div>
+            <div class="ai-dots-bounce">
+                <span></span><span></span><span></span>
+            </div>
+        `;
         chatMessages.appendChild(typingEl);
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
-        fetch('/api/chat/', {
+        // Multi-stage realistic AI deliberation steps
+        const statusEl = document.getElementById(`${typingId}-status`);
+        const searchStages = [
+            "Searching 99Square verified database & layouts...",
+            "Analyzing RERA approvals & Udupi-Manipal market rates...",
+            "Synthesizing verified recommendation..."
+        ];
+
+        let stageIdx = 0;
+        const stageInterval = setInterval(() => {
+            stageIdx++;
+            if (statusEl && stageIdx < searchStages.length) {
+                statusEl.textContent = searchStages[stageIdx];
+            }
+        }, 550);
+
+        // Fetch backend response
+        const apiPromise = fetch('/api/chat/', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({ message: text })
-        })
-        .then(res => res.json())
-        .then(data => {
-            const typing = document.getElementById(typingId);
-            if (typing) typing.remove();
+        }).then(res => res.json());
 
-            if (data.ok && data.data) {
-                appendChatBubble(data.data.reply, 'bot', data.data.links, data.data.quick_options);
-            } else {
-                appendChatBubble("I'm having trouble connecting right now. Please call us at +91 98765 43210.", 'bot');
-            }
-        })
-        .catch(err => {
-            const typing = document.getElementById(typingId);
-            if (typing) typing.remove();
-            appendChatBubble("Our property advisors are available at +91 98765 43210 to help you.", 'bot');
-        });
+        // Artificial AI deliberation delay (minimum 1.5s) for genuine assistant feel
+        const delayPromise = new Promise(resolve => setTimeout(resolve, 1500));
+
+        Promise.all([apiPromise, delayPromise])
+            .then(([data]) => {
+                clearInterval(stageInterval);
+                const typing = document.getElementById(typingId);
+                if (typing) typing.remove();
+
+                if (data.ok && data.data) {
+                    appendChatBubble(data.data.reply, 'bot', data.data.links, data.data.quick_options);
+                } else {
+                    appendChatBubble("I'm having trouble connecting right now. Please call us at +91 98765 43210.", 'bot');
+                }
+            })
+            .catch(err => {
+                clearInterval(stageInterval);
+                const typing = document.getElementById(typingId);
+                if (typing) typing.remove();
+                appendChatBubble("Our property advisors are available at +91 98765 43210 to help you.", 'bot');
+            });
     };
 
     function appendChatBubble(text, sender, links = [], quickOptions = []) {

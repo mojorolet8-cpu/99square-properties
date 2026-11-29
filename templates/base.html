@@ -13,7 +13,7 @@
     
     <!-- Main CSS with Cache Buster -->
     {% load static %}
-    <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=4.0">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=5.0">
     
     {% block extra_css %}{% endblock %}
 </head>
@@ -48,7 +48,7 @@
     {% include 'components/footer.html' %}
 
     <!-- Main JavaScript with Cache Buster -->
-    <script src="{% static 'js/main.js' %}?v=4.0"></script>
+    <script src="{% static 'js/main.js' %}?v=5.0"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

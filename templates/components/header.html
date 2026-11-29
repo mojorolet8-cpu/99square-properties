@@ -76,45 +76,86 @@
 </header>
 
 <!-- Responsive Mobile Navigation Drawer & Backdrop -->
-<div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+<div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" onclick="closeMobileDrawer()"></div>
 <aside class="mobile-drawer" id="mobileDrawer">
     <div class="mobile-drawer-header">
-        <a href="{% url 'home' %}" class="brand-logo">
+        <a href="{% url 'home' %}" class="brand-logo" onclick="closeMobileDrawer()">
             <div class="brand-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                     <polyline points="9 22 9 12 15 12 15 22"></polyline>
                 </svg>
             </div>
-            <div class="brand-text" style="font-size: 18px;">99Square<span>Properties</span></div>
+            <div class="brand-text">99Square<span>Properties</span></div>
         </a>
-        <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close Navigation Menu">&times;</button>
+        <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" onclick="closeMobileDrawer()" aria-label="Close Navigation Menu">&times;</button>
+    </div>
+
+    <div class="mobile-drawer-badge">
+        <span>✓ DTCP Approved &bull; 100% Clear Titles</span>
     </div>
 
     <div class="mobile-drawer-body">
         <nav class="mobile-nav-list">
-            <a href="{% url 'home' %}" class="mobile-nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
-            
-            <div class="mobile-nav-group">
-                <div class="mobile-nav-group-title">Plots &amp; Sites</div>
-                <a href="{% url 'plots_list' %}" class="mobile-nav-sublink">All Available Plots &rarr;</a>
-                <a href="{% url 'buy_enquiry' %}" class="mobile-nav-sublink">Looking to Buy a Plot &rarr;</a>
-                <a href="{% url 'sell_enquiry' %}" class="mobile-nav-sublink">Want to Sell Your Land &rarr;</a>
+            <a href="{% url 'home' %}" class="mobile-nav-item {% if request.resolver_match.url_name == 'home' %}active{% endif %}" onclick="closeMobileDrawer()">
+                <span class="nav-icon">🏡</span>
+                <span class="nav-text">Home</span>
+            </a>
+
+            <!-- Organized Section 1: Property Inventory -->
+            <div class="mobile-nav-card">
+                <div class="mobile-nav-card-header">PLOTS &amp; PROPERTIES</div>
+                <a href="{% url 'plots_list' %}" class="mobile-nav-card-link {% if request.resolver_match.url_name == 'plots_list' %}active{% endif %}" onclick="closeMobileDrawer()">
+                    <span>📍 Browse All Verified Plots</span>
+                    <span class="arrow">&rarr;</span>
+                </a>
+                <a href="{% url 'buy_enquiry' %}" class="mobile-nav-card-link {% if request.resolver_match.url_name == 'buy_enquiry' %}active{% endif %}" onclick="closeMobileDrawer()">
+                    <span>🔍 Looking to Buy (Advisor)</span>
+                    <span class="arrow">&rarr;</span>
+                </a>
+                <a href="{% url 'sell_enquiry' %}" class="mobile-nav-card-link {% if request.resolver_match.url_name == 'sell_enquiry' %}active{% endif %}" onclick="closeMobileDrawer()">
+                    <span>🏷️ Sell Your Land / Plot</span>
+                    <span class="arrow">&rarr;</span>
+                </a>
             </div>
 
-            <a href="{% url 'projects_list' %}" class="mobile-nav-link {% if request.resolver_match.url_name == 'projects_list' %}active{% endif %}">Layout Projects</a>
-            <a href="{% url 'invest' %}" class="mobile-nav-link {% if request.resolver_match.url_name == 'invest' %}active{% endif %}">Invest in Land</a>
-            <a href="{% url 'about' %}" class="mobile-nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About Us</a>
-            <a href="{% url 'contact' %}" class="mobile-nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact Us</a>
-            <a href="{% url 'blog_list' %}" class="mobile-nav-link">Insights &amp; Guides</a>
+            <!-- Organized Section 2: Projects & Advisory -->
+            <div class="mobile-nav-card">
+                <div class="mobile-nav-card-header">DEVELOPMENTS &amp; ADVISORY</div>
+                <a href="{% url 'projects_list' %}" class="mobile-nav-card-link {% if request.resolver_match.url_name in 'projects_list,project_detail' %}active{% endif %}" onclick="closeMobileDrawer()">
+                    <span>🏗️ Plotted Layout Projects</span>
+                    <span class="arrow">&rarr;</span>
+                </a>
+                <a href="{% url 'invest' %}" class="mobile-nav-card-link {% if request.resolver_match.url_name == 'invest' %}active{% endif %}" onclick="closeMobileDrawer()">
+                    <span>📈 High-Growth Land Investment</span>
+                    <span class="arrow">&rarr;</span>
+                </a>
+                <a href="{% url 'about' %}" class="mobile-nav-card-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" onclick="closeMobileDrawer()">
+                    <span>🏢 About 99Square Team</span>
+                    <span class="arrow">&rarr;</span>
+                </a>
+                <a href="{% url 'contact' %}" class="mobile-nav-card-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" onclick="closeMobileDrawer()">
+                    <span>📍 Udupi Walk-In Office</span>
+                    <span class="arrow">&rarr;</span>
+                </a>
+                <a href="{% url 'blog_list' %}" class="mobile-nav-card-link {% if request.resolver_match.url_name in 'blog_list,blog_detail' %}active{% endif %}" onclick="closeMobileDrawer()">
+                    <span>📰 Legal &amp; Buyer Guides</span>
+                    <span class="arrow">&rarr;</span>
+                </a>
+            </div>
         </nav>
 
         <div class="mobile-drawer-footer">
-            <a href="tel:{{ COMPANY_PHONE }}" class="btn btn-outline btn-block" style="margin-bottom: 10px;">
-                📞 Call {{ COMPANY_PHONE }}
-            </a>
+            <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                <a href="tel:{{ COMPANY_PHONE }}" class="btn-drawer-action btn-drawer-call">
+                    📞 Call Desk
+                </a>
+                <a href="https://wa.me/919876543210?text=Hello%2099SquareProperties,%20I%20am%20inquiring%20about%20plots." target="_blank" rel="noopener" class="btn-drawer-action btn-drawer-wa">
+                    💬 WhatsApp
+                </a>
+            </div>
             <button type="button" class="btn btn-secondary btn-block" data-open-enquiry onclick="closeMobileDrawer()">
-                Enquire Now
+                ⚡ Book Free Site Visit
             </button>
         </div>
     </div>
