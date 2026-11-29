@@ -42,13 +42,13 @@
                         <strong style="color: #0B3D2E; font-size: 14px;">Q: {{ faq.question }}</strong>
                         <div style="display: flex; gap: 8px; align-items: center;">
                             <button type="button" class="btn-adm btn-adm-outline btn-adm-sm" onclick="populateEditModal('{{ faq.id }}', '{{ faq.question|escapejs }}', '{{ faq.answer|escapejs }}', '{{ faq.category|escapejs }}', '{{ faq.keywords|escapejs }}');">
-                                ✏️ Edit
+                                Edit
                             </button>
                             <form method="POST" onsubmit="return confirm('Delete this FAQ?')">
                                 {% csrf_token %}
                                 <input type="hidden" name="action" value="delete_faq">
                                 <input type="hidden" name="faq_id" value="{{ faq.id }}">
-                                <button type="submit" class="btn-adm btn-adm-danger btn-adm-sm">🗑️</button>
+                                <button type="submit" class="btn-adm btn-adm-danger btn-adm-sm">Delete</button>
                             </form>
                         </div>
                     </div>
@@ -114,7 +114,7 @@
 
 <script>
     function populateEditModal(id, question, answer, category, keywords) {
-        document.getElementById('formHeaderTitle').textContent = '✏️ Edit FAQ Entry';
+        document.getElementById('formHeaderTitle').textContent = 'Edit FAQ Entry';
         document.getElementById('faqAction').value = 'edit_faq';
         document.getElementById('faqId').value = id;
         document.getElementById('faqQuestion').value = question;

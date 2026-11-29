@@ -69,11 +69,11 @@
             {% endif %}
 
             <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end;">
-                <form method="POST" onsubmit="return confirm('⚠️ Permanently delete this enquiry from {{ enquiry.name|escapejs }}?');">
+                <form method="POST" onsubmit="return confirm('Permanently delete this enquiry from {{ enquiry.name|escapejs }}?');">
                     {% csrf_token %}
                     <input type="hidden" name="action" value="delete_enquiry">
                     <button type="submit" class="btn-adm btn-adm-danger btn-adm-sm">
-                        🗑️ Delete Enquiry
+                        Delete Enquiry
                     </button>
                 </form>
             </div>
@@ -84,14 +84,14 @@
     <div>
         <!-- Update Pipeline Card -->
         <div class="admin-card" style="padding: 24px; margin-bottom: 24px;">
-            <h4 style="font-size: 16px; color: #0B3D2E; margin-bottom: 16px;">Update Pipeline Stage</h4>
+            <h4 style="font-size: 18px; color: #0B3D2E; margin-bottom: 16px;">Update Pipeline Stage</h4>
             <form method="POST">
                 {% csrf_token %}
                 <input type="hidden" name="action" value="update_status">
 
                 <div style="margin-bottom: 16px;">
                     <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">New Status</label>
-                    <select name="status" class="adm-select">
+                    <select name="status" class="adm-select" style="width: 100%;">
                         {% for val, label in status_choices %}
                         <option value="{{ val }}" {% if enquiry.status == val %}selected{% endif %}>{{ label }}</option>
                         {% endfor %}
@@ -100,16 +100,16 @@
 
                 <div style="margin-bottom: 16px;">
                     <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">Internal Notes</label>
-                    <textarea name="admin_notes" class="adm-textarea" rows="3" placeholder="Notes on conversation, site visit timing, budget discussion...">{{ enquiry.admin_notes }}</textarea>
+                    <textarea name="admin_notes" class="adm-textarea" style="width: 100%;" rows="3" placeholder="Notes on conversation, site visit timing, budget discussion...">{{ enquiry.admin_notes }}</textarea>
                 </div>
 
-                <button type="submit" class="btn-adm btn-adm-secondary">Save Status Update</button>
+                <button type="submit" class="btn-adm btn-adm-secondary" style="width: 100%; justify-content: center;">Save Status Update</button>
             </form>
         </div>
 
         <!-- Follow-Ups History Card -->
         <div class="admin-card" style="padding: 24px;">
-            <h4 style="font-size: 16px; color: #0B3D2E; margin-bottom: 16px;">Follow-Up Schedule &amp; Activity Log</h4>
+            <h4 style="font-size: 18px; color: #0B3D2E; margin-bottom: 16px;">Follow-Up Schedule &amp; Activity Log</h4>
 
             <form method="POST" style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid #e2e8f0;">
                 {% csrf_token %}
@@ -117,13 +117,13 @@
 
                 <div style="margin-bottom: 12px;">
                     <label style="font-size: 12px; font-weight: 600; display: block; margin-bottom: 4px;">Log Activity / Follow-Up Note</label>
-                    <input type="text" name="private_note" class="adm-input" placeholder="e.g. Spoke to client, arranged site visit for Manipal plot on Saturday 11am" required>
+                    <input type="text" name="private_note" class="adm-input" style="width: 100%;" placeholder="e.g. Spoke to client, arranged site visit for Ramohalli plot on Saturday 11am" required>
                 </div>
 
-                <div style="display: flex; gap: 12px; align-items: flex-end;">
-                    <div style="flex-grow: 1;">
+                <div style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 200px;">
                         <label style="font-size: 12px; font-weight: 600; display: block; margin-bottom: 4px;">Due Date / Visit Time</label>
-                        <input type="datetime-local" name="due_at" class="adm-input">
+                        <input type="datetime-local" name="due_at" class="adm-input" style="width: 100%;">
                     </div>
                     <button type="submit" class="btn-adm btn-adm-primary" style="height: 38px;">+ Add Follow-Up</button>
                 </div>

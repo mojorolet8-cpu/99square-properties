@@ -4,15 +4,220 @@
 {{ block.super }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 <style>
-    #header, #header h1, #header a, .module h2, .module caption, div.breadcrumbs {
-        font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif !important;
+    :root {
+        --admin-primary: #0B3D2E;
+        --admin-secondary: #1E7247;
+        --admin-gold: #C5A059;
+        --admin-bg: #FAF8F5;
+        --admin-card: #FDFBF7;
+        --admin-border: #E6E1D5;
+        --font-serif: 'EB Garamond', Garamond, Georgia, serif;
     }
+
+    /* Typography & Branding */
+    #header, #header h1, #header a, .module h2, .module caption, div.breadcrumbs, #site-name a {
+        font-family: var(--font-serif) !important;
+        letter-spacing: -0.01em;
+    }
+
+    #header {
+        background-color: var(--admin-primary) !important;
+        color: #FDFBF7 !important;
+        padding: 14px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    #branding {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
     #site-name a {
-        font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif !important;
-        letter-spacing: -0.3px;
-        font-size: 19px;
+        font-size: 21px;
+        font-weight: 700;
+        color: #FDFBF7 !important;
+        text-decoration: none;
+    }
+
+    #user-tools {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 13px;
+        margin: 0;
+        padding: 0;
+        text-align: right;
+    }
+
+    .dashboard-shortcut-btn {
+        background-color: var(--admin-secondary);
+        color: #FDFBF7 !important;
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.2s ease;
+    }
+    .dashboard-shortcut-btn:hover {
+        background-color: #165c38;
+        transform: translateY(-1px);
+    }
+
+    /* Overall Admin Page Responsiveness */
+    body {
+        background-color: var(--admin-bg) !important;
+        color: #1e293b;
+    }
+
+    #container {
+        min-width: unset !important;
+        width: 100% !important;
+    }
+
+    #content {
+        padding: 24px !important;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Responsive Changelist & Tables across devices */
+    #changelist {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    #changelist .results {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        background: var(--admin-card);
+        border: 1px solid var(--admin-border);
+        border-radius: 8px;
+        margin-bottom: 16px;
+    }
+
+    #result_list {
+        width: 100%;
+        min-width: 650px;
+    }
+
+    #changelist-filter {
+        position: static !important;
+        width: 100% !important;
+        background: var(--admin-card);
+        border: 1px solid var(--admin-border);
+        border-radius: 8px;
+        padding: 16px;
+        margin: 0 0 20px 0 !important;
+        box-sizing: border-box;
+    }
+
+    #changelist-filter h2 {
+        background: var(--admin-primary);
+        color: #FDFBF7 !important;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    /* Responsive Admin Forms */
+    .form-row {
+        padding: 12px !important;
+        border-bottom: 1px solid var(--admin-border) !important;
+    }
+
+    fieldset.module {
+        background: var(--admin-card) !important;
+        border: 1px solid var(--admin-border) !important;
+        border-radius: 8px !important;
+        overflow: hidden;
+    }
+
+    /* Mobile Adaptations */
+    @media (max-width: 768px) {
+        #header {
+            padding: 12px 14px;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        #user-tools {
+            width: 100%;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .dashboard-shortcut-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        #content {
+            padding: 14px 12px !important;
+        }
+
+        div.breadcrumbs {
+            padding: 10px 12px;
+            font-size: 12px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .object-tools {
+            float: none !important;
+            margin-bottom: 16px !important;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .object-tools li {
+            width: 100%;
+            margin: 0 !important;
+        }
+        .object-tools a {
+            display: block !important;
+            text-align: center;
+        }
+
+        .submit-row {
+            padding: 12px !important;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .submit-row input, .submit-row a {
+            width: 100% !important;
+            margin: 0 !important;
+            height: 42px;
+            text-align: center;
+        }
+
+        .form-row input[type="text"],
+        .form-row input[type="password"],
+        .form-row input[type="email"],
+        .form-row select,
+        .form-row textarea {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box;
+        }
     }
 </style>
 {% endblock %}
@@ -22,14 +227,20 @@
 {% block branding %}
 <div id="site-name">
     <a href="{% url 'admin:index' %}">
-        <span style="color: #86efac; font-weight: 800;">99Square</span>Properties Admin
+        <span style="color: #86efac; font-weight: 800;">99Square</span> Properties Admin
     </a>
 </div>
 {% endblock %}
 
 {% block userlinks %}
-<a href="/dashboard/" style="background-color: #1E7247; color: #ffffff; padding: 5px 12px; border-radius: 4px; font-weight: 700; text-decoration: none; margin-right: 12px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;">
-    <span>🏢</span> Property Manager Dashboard &rarr;
+<a href="/dashboard/" class="dashboard-shortcut-btn">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="14" y="14" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+    </svg>
+    <span>Property Manager Dashboard &rarr;</span>
 </a>
 {{ block.super }}
 {% endblock %}

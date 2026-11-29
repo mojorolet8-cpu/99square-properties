@@ -44,7 +44,7 @@
 
     <div class="bulk-bar">
         <label style="font-size: 13px; font-weight: 600; color: #334155;">Action:</label>
-        <select name="bulk_action" class="adm-select" style="width: 250px;" required>
+        <select name="bulk_action" class="adm-select" style="min-width: 220px;" required>
             <option value="">--- Select Bulk Action ---</option>
             <option value="bulk_contacted">Mark as Contacted</option>
             <option value="bulk_qualified">Mark as Qualified</option>
@@ -52,7 +52,7 @@
             <option value="bulk_converted">Mark as Converted (Deal Closed)</option>
             <option value="bulk_not_proceeding">Mark as Not Proceeding</option>
             <option value="bulk_export">Export Selected to CSV</option>
-            <option value="bulk_delete" style="color: #dc2626; font-weight: bold;">🗑️ Delete Selected Enquiries</option>
+            <option value="bulk_delete" style="color: #dc2626; font-weight: bold;">Delete Selected Enquiries</option>
         </select>
         <button type="submit" class="btn-adm btn-adm-secondary btn-adm-sm" onclick="return confirmBulkAction();">Apply</button>
         <span style="font-size: 12px; color: #64748b; margin-left: auto;">
@@ -62,7 +62,8 @@
 
     <!-- Enquiries Table -->
     <div class="admin-card">
-        <table class="admin-table">
+        <div class="table-responsive">
+            <table class="admin-table">
             <thead>
                 <tr>
                     <th style="width: 40px; text-align: center;">
@@ -88,7 +89,7 @@
                                 {{ enq.name }}
                             </a>
                         </div>
-                        <div style="font-size: 12px; color: #64748b;">📞 {{ enq.phone }} &bull; ✉️ {{ enq.email }}</div>
+                        <div style="font-size: 12px; color: #64748b;">{{ enq.phone }} &bull; {{ enq.email }}</div>
                     </td>
                     <td>
                         <span style="font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: {% if enq.enquiry_type == 'buyer' %}#dcfce7; color: #15803d;{% elif enq.enquiry_type == 'seller' %}#fef3c7; color: #b45309;{% else %}#f1f5f9; color: #475569;{% endif %}">
@@ -96,13 +97,13 @@
                         </span>
                     </td>
                     <td>
-                        <div style="font-weight: 500;">📍 {{ enq.location|default:"General Inquiry" }}</div>
+                        <div style="font-weight: 500;">{{ enq.location|default:"General Inquiry" }}</div>
                         <div style="font-size: 11px; color: #64748b;">Budget: {{ enq.budget|default:"Not specified" }} &bull; Size: {{ enq.plot_size|default:"-" }}</div>
                     </td>
                     <td>
                         <span class="status-pill status-{{ enq.status }}">{{ enq.get_status_display }}</span>
                     </td>
-                    <td style="font-size: 12px; color: #64748b;">
+                    <td style="font-size: 12px; color: #64748b; white-space: nowrap;">
                         {{ enq.created_at|date:"M d, Y H:i" }}
                     </td>
                     <td style="text-align: right;">
@@ -111,7 +112,7 @@
                                 Manage &rarr;
                             </a>
                             <button type="button" class="btn-adm btn-adm-danger btn-adm-sm" onclick="confirmDeleteEnquiry('{{ enq.id }}', '{{ enq.name|escapejs }}');">
-                                🗑️
+                                Delete
                             </button>
                         </div>
                     </td>
@@ -125,6 +126,7 @@
                 {% endfor %}
             </tbody>
         </table>
+        </div>
     </div>
 </form>
 

@@ -29,7 +29,8 @@
 
 <!-- Audit Log Table (Replicating Django Admin Recent Actions) -->
 <div class="admin-card">
-    <table class="admin-table">
+    <div class="table-responsive">
+        <table class="admin-table">
         <thead>
             <tr>
                 <th style="width: 180px;">Timestamp</th>
@@ -74,5 +75,6 @@
             {% endfor %}
         </tbody>
     </table>
+    </div>
 </div>
 {% endblock %}
