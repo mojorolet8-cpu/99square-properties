@@ -75,14 +75,16 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database: Supabase PostgreSQL via DATABASE_URL or local SQLite fallback
 DATABASE_URL = os.getenv('DATABASE_URL')
 if DATABASE_URL:
-    DATABASES = {
-        'default': dj_database_url.config(
-            default=DATABASE_URL,
-            conn_max_age=600,
-            conn_health_checks=True,
-            ssl_require=True if ('supabase' in DATABASE_URL or 'postgres' in DATABASE_URL) else False,
-        )
-    }
+    db_config = dj_database_url.config(
+        default=DATABASE_URL,
+        conn_max_age=600,
+        conn_health_checks=True,
+        ssl_require=True if ('supabase' in DATABASE_URL or 'postgres' in DATABASE_URL) else False,
+    )
+    if 'supabase' in DATABASE_URL:
+        db_config.setdefault('OPTIONS', {})['sslmode'] = 'require'
+        db_config['DISABLE_SERVER_SIDE_CURSORS'] = True
+    DATABASES = {'default': db_config}
 else:
     DATABASES = {
         'default': {
