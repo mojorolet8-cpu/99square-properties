@@ -1,5 +1,5 @@
 <!-- Floating FAQ Chatbot Trigger Button -->
-<div id="chatbotTrigger" class="chatbot-trigger" title="Chat with 99 Square Properties Advisor" aria-label="Open Property Advisor">
+<div id="chatbotTrigger" class="chatbot-trigger" title="Chat with 99 Square Properties Advisor" aria-label="Open Property Advisor" onclick="window.toggleChatbot(event)">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
     </svg>
@@ -7,28 +7,28 @@
 </div>
 
 <!-- Chatbot Popup Window -->
-<div id="chatbotWindow" class="chatbot-window" style="display: none;">
+<div id="chatbotWindow" class="chatbot-window">
     <!-- Chat Header -->
     <div class="chatbot-header">
         <div class="chat-title-box">
             <div class="online-dot"></div>
             <div>
-                <strong style="font-size: 14px; display: block; font-weight: 700; letter-spacing: -0.2px;">99 Square Advisor</strong>
-                <span style="font-size: 11px; color: #86efac; display: flex; align-items: center; gap: 5px;">
+                <strong style="font-size: 15px; display: block; font-weight: 700; letter-spacing: -0.2px; font-family: var(--font-heading);">99 Square Advisor</strong>
+                <span style="font-size: 12px; color: #86efac; display: flex; align-items: center; gap: 5px;">
                     <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#86efac; box-shadow: 0 0 6px #86efac;"></span>
                     Online &bull; Ramohalli &bull; Kengeri &bull; Bengaluru
                 </span>
             </div>
         </div>
-        <button type="button" id="chatCloseBtn" aria-label="Close Assistant" class="chat-close-btn">&times;</button>
+        <button type="button" id="chatCloseBtn" aria-label="Close Assistant" class="chat-close-btn" onclick="window.closeChatbot(event)">&times;</button>
     </div>
 
     <!-- Messages Container -->
     <div id="chatMessages" class="chatbot-messages">
         <!-- Initial Welcome Message -->
         <div class="chat-bubble bot">
-            <div style="font-weight: 700; color: #0B3D2E; font-size: 13.5px; margin-bottom: 4px;">Welcome to 99 Square Properties</div>
-            <div style="font-size: 13px; color: #334155; line-height: 1.5;">How may we assist you with residential layout projects, plot acquisition, selling land, or legal title verification in Ramohalli, Kengeri, and West Bengaluru?</div>
+            <div style="font-weight: 700; color: #0B3D2E; font-size: 14.5px; margin-bottom: 4px; font-family: var(--font-heading);">Welcome to 99 Square Properties</div>
+            <div style="font-size: 13.5px; color: #334155; line-height: 1.55; text-align: justify; text-justify: inter-word;">How may we assist you with residential layout projects, plot acquisition, selling land, or legal title verification in Ramohalli, Kengeri, and West Bengaluru?</div>
             <div class="chat-quick-actions" style="margin-top: 10px;">
                 <button type="button" class="quick-action-pill" onclick="triggerAIMessage('Explore Ongoing Projects')">Ongoing Projects</button>
                 <button type="button" class="quick-action-pill" onclick="triggerAIMessage('Submit Buyer Enquiry')">Buyer Enquiry</button>
@@ -52,7 +52,30 @@
 </div>
 
 <style>
-/* Embedded resilient styling for Property Advisor & Deliberation Engine */
+/* Chatbot Window Default & Open State */
+.chatbot-window {
+    display: none;
+    position: fixed;
+    bottom: 94px;
+    right: 24px;
+    width: 380px;
+    height: 520px;
+    background: #FDFBF7;
+    border-radius: 16px;
+    box-shadow: 0 16px 48px rgba(11, 61, 46, 0.22);
+    border: 1px solid #E6E1D5;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 10000;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.chatbot-window.is-open {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
 .chatbot-pulse-badge {
     position: absolute;
     top: 4px;
@@ -60,7 +83,7 @@
     width: 12px;
     height: 12px;
     background: #22c55e;
-    border: 2px solid #ffffff;
+    border: 2px solid #FAF8F5;
     border-radius: 50%;
     animation: pulseBadgeGlow 2s infinite ease-in-out;
 }
@@ -71,7 +94,7 @@
 }
 
 .chat-close-btn {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.16);
     border: none;
     color: #ffffff;
     width: 30px;
@@ -86,13 +109,13 @@
     transition: background 0.2s ease, transform 0.2s ease;
 }
 .chat-close-btn:hover {
-    background: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.3);
     transform: scale(1.08);
 }
 
 /* Deliberation / Searching Card */
 .ai-research-card {
-    background: linear-gradient(135deg, #f0fdf4 0%, #f7fee7 100%) !important;
+    background: linear-gradient(135deg, #f0fdf4 0%, #FAF8F5 100%) !important;
     border: 1px solid #bbf7d0 !important;
     border-left: 4px solid #1E7247 !important;
     border-radius: 12px !important;
@@ -130,11 +153,12 @@
 }
 
 .ai-research-title {
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.6px;
     color: #0B3D2E;
+    font-family: var(--font-heading);
 }
 
 .ai-research-steps {
@@ -147,7 +171,7 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    font-size: 12px;
+    font-size: 12.5px;
     transition: all 0.35s ease;
 }
 .ai-step.pending {
@@ -192,32 +216,82 @@
     line-height: 1.35;
     flex: 1;
 }
+
+/* Off-white Chat elements */
+.chatbot-messages {
+    background: #FAF8F5 !important;
+}
+.chat-bubble.bot {
+    background: #FDFBF7 !important;
+    border: 1px solid #E6E1D5 !important;
+    color: #1a202c !important;
+}
+.chatbot-input-area {
+    background: #FDFBF7 !important;
+    border-top: 1px solid #E6E1D5 !important;
+}
+.chat-input {
+    background: #FAF8F5 !important;
+    border: 1px solid #E6E1D5 !important;
+    color: #0F172A !important;
+}
+
+@media (max-width: 768px) {
+    .chatbot-window {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        height: 85vh !important;
+        max-height: 85vh !important;
+        border-radius: 20px 20px 0 0 !important;
+        z-index: 10000 !important;
+    }
+}
 </style>
 
 <script>
-// Resilient Deliberation Engine
+// Global Bulletproof Chatbot Controller
+window.openChatbot = function(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (e && e.stopPropagation) e.stopPropagation();
+    const win = document.getElementById('chatbotWindow');
+    const inp = document.getElementById('chatInput');
+    if (win) {
+        win.classList.add('is-open');
+        win.style.display = 'flex';
+        if (inp) setTimeout(() => inp.focus(), 150);
+    }
+};
+
+window.closeChatbot = function(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (e && e.stopPropagation) e.stopPropagation();
+    const win = document.getElementById('chatbotWindow');
+    if (win) {
+        win.classList.remove('is-open');
+        win.style.display = 'none';
+    }
+};
+
+window.toggleChatbot = function(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (e && e.stopPropagation) e.stopPropagation();
+    const win = document.getElementById('chatbotWindow');
+    if (!win) return;
+    if (win.classList.contains('is-open') || win.style.display === 'flex') {
+        window.closeChatbot(e);
+    } else {
+        window.openChatbot(e);
+    }
+};
+
 (function() {
     function initChatbotAI() {
-        const trigger = document.getElementById('chatbotTrigger');
-        const windowEl = document.getElementById('chatbotWindow');
-        const closeBtn = document.getElementById('chatCloseBtn');
         const input = document.getElementById('chatInput');
         const sendBtn = document.getElementById('chatSendBtn');
         const messages = document.getElementById('chatMessages');
-
-        if (!trigger || !windowEl) return;
-
-        trigger.onclick = function() {
-            const isHidden = windowEl.style.display === 'none' || !windowEl.style.display;
-            windowEl.style.display = isHidden ? 'flex' : 'none';
-            if (isHidden && input) setTimeout(() => input.focus(), 150);
-        };
-
-        if (closeBtn) {
-            closeBtn.onclick = function() {
-                windowEl.style.display = 'none';
-            };
-        }
 
         window.triggerAIMessage = function(text) {
             const userMsg = text || (input ? input.value.trim() : '');
@@ -255,7 +329,7 @@
             messages.appendChild(thinkingCard);
             messages.scrollTop = messages.scrollHeight;
 
-            // Step 1 -> Step 2 after 800ms
+            // Step 1 -> Step 2 after 750ms
             const timer1 = setTimeout(() => {
                 const s1 = document.getElementById(`${thinkingId}-step1`);
                 const s2 = document.getElementById(`${thinkingId}-step2`);
@@ -278,9 +352,9 @@
                     }
                 }
                 messages.scrollTop = messages.scrollHeight;
-            }, 800);
+            }, 750);
 
-            // Step 2 -> Step 3 after 1600ms
+            // Step 2 -> Step 3 after 1500ms
             const timer2 = setTimeout(() => {
                 const s2 = document.getElementById(`${thinkingId}-step2`);
                 const s3 = document.getElementById(`${thinkingId}-step3`);
@@ -303,16 +377,16 @@
                     }
                 }
                 messages.scrollTop = messages.scrollHeight;
-            }, 1600);
+            }, 1500);
 
-            // Step 3 Completion & Final Answer Reveal after 2400ms
+            // Step 3 Completion & Final Answer Reveal after 2200ms
             const apiCall = fetch('/api/chat/', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ message: userMsg })
             }).then(r => r.json()).catch(() => null);
 
-            const deliberateDelay = new Promise(resolve => setTimeout(resolve, 2400));
+            const deliberateDelay = new Promise(resolve => setTimeout(resolve, 2200));
 
             Promise.all([apiCall, deliberateDelay]).then(([data]) => {
                 clearTimeout(timer1);
@@ -337,7 +411,7 @@
                     } else {
                         appendBubble("Thank you for reaching out to 99 Square Properties. You can contact our advisors directly at 08884980222 or visit our office near Nayara Petrol Bunk, Byrohalli Road, Ramohalli, Bengaluru.", 'bot');
                     }
-                }, 350);
+                }, 300);
             });
         };
 

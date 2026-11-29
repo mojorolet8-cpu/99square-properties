@@ -72,27 +72,10 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // 3. Floating FAQ Chatbot Engine
-    const chatTrigger = document.getElementById('chatbotTrigger');
-    const chatWindow = document.getElementById('chatbotWindow');
-    const chatClose = document.getElementById('chatCloseBtn');
+    // 3. Floating FAQ Chatbot Engine (Controlled by Chatbot Component)
     const chatInput = document.getElementById('chatInput');
     const chatSendBtn = document.getElementById('chatSendBtn');
     const chatMessages = document.getElementById('chatMessages');
-
-    if (chatTrigger && chatWindow) {
-        chatTrigger.addEventListener('click', function () {
-            const isClosed = chatWindow.style.display === 'none' || !chatWindow.style.display;
-            chatWindow.style.display = isClosed ? 'flex' : 'none';
-            if (isClosed && chatInput) chatInput.focus();
-        });
-
-        if (chatClose) {
-            chatClose.addEventListener('click', function () {
-                chatWindow.style.display = 'none';
-            });
-        }
-    }
 
     window.sendChatMessage = function (userText) {
         const text = userText || (chatInput ? chatInput.value.trim() : '');

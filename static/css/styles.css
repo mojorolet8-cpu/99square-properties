@@ -1,6 +1,6 @@
 /* 99SquareProperties Main Design System
-   Typography: Plus Jakarta Sans (Headings & Brand) + Inter (Body)
-   Modern Luxury Real Estate Design Standards
+   Typography: EB Garamond (Headings, Body & UI)
+   Luxury Architectural Off-White Real Estate Theme
 */
 :root {
   --primary: #0B3D2E;
@@ -9,19 +9,21 @@
   --secondary-hover: #165c38;
   --accent: #C5A059;
   --accent-light: #FBF6E9;
-  --bg-cream: #F8F6F0;
-  --bg-light: #F9FAF9;
+  --bg-page: #FAF8F5;
+  --bg-card: #FDFBF7;
+  --bg-cream: #F3EFE6;
+  --bg-light: #FAF8F5;
   --text-dark: #0F172A;
-  --text-muted: #52616B;
-  --border-color: #E2E8F0;
-  --card-shadow: 0 4px 20px rgba(11, 61, 46, 0.07);
+  --text-muted: #475569;
+  --border-color: #E6E1D5;
+  --card-shadow: 0 4px 20px rgba(11, 61, 46, 0.06);
   --card-hover-shadow: 0 14px 30px rgba(11, 61, 46, 0.12);
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
   --radius-full: 9999px;
-  --font-heading: 'Plus Jakarta Sans', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'EB Garamond', Garamond, Georgia, 'Times New Roman', serif;
+  --font-body: 'EB Garamond', Garamond, Georgia, 'Times New Roman', serif;
 }
 
 *, *::before, *::after {
@@ -32,11 +34,16 @@
 
 body {
   font-family: var(--font-body);
+  font-size: 17.5px;
   color: var(--text-dark);
-  background-color: var(--bg-light);
-  line-height: 1.6;
+  background-color: var(--bg-page);
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
 }
 
 h1, h2, h3, h4, h5, h6,
@@ -55,7 +62,7 @@ h1, h2, h3, h4, h5, h6,
   color: var(--primary);
   font-weight: 700;
   line-height: 1.25;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 a {
@@ -84,57 +91,92 @@ img {
 /* Utilities */
 .text-center { text-align: center; }
 .text-right { text-align: right; }
+.text-justify,
+.content-justified,
+.hero-lead-text,
+.luxury-hero-subtitle,
+.project-card-description,
+.project-detail-description,
+.luxury-project-desc,
+.project-excerpt,
+.about-story p,
+.about-section p,
+.vision-mission-text,
+.company-overview p,
+.enquiry-info-box p,
+.enquiry-lead,
+.pillar-desc,
+.benefit-card p,
+.trust-text p,
+.step-card p,
+.faq-answer p,
+.ground-lead {
+  text-align: justify !important;
+  text-justify: inter-word !important;
+}
 .text-primary { color: var(--primary); }
 .text-secondary { color: var(--secondary); }
 .text-accent { color: var(--accent); }
 .text-muted { color: var(--text-muted); }
 .bg-cream { background-color: var(--bg-cream); }
-.bg-primary { background-color: var(--primary); color: #fff; }
-.bg-white { background-color: #fff; }
+.bg-primary { background-color: var(--primary); color: #FDFBF7; }
+.bg-white { background-color: var(--bg-card); }
 
-/* Buttons */
+/* Standardized, Organized Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 22px;
-  font-size: 14px;
+  height: 44px;
+  padding: 0 24px;
+  font-size: 15.5px;
   font-weight: 600;
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
   border-radius: var(--radius-sm);
   cursor: pointer;
-  border: none;
+  border: 1.5px solid transparent;
   transition: all 0.25s ease;
   text-decoration: none;
+  line-height: 1;
+  white-space: nowrap;
+  box-sizing: border-box;
 }
 
 .btn-primary {
   background-color: var(--primary);
-  color: #fff;
+  border-color: var(--primary);
+  color: #FDFBF7;
 }
 .btn-primary:hover {
   background-color: var(--primary-light);
-  color: #fff;
+  border-color: var(--primary-light);
+  color: #FDFBF7;
   transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(11, 61, 46, 0.22);
 }
 
 .btn-secondary {
   background-color: var(--secondary);
-  color: #fff;
+  border-color: var(--secondary);
+  color: #FDFBF7;
 }
 .btn-secondary:hover {
   background-color: var(--secondary-hover);
-  color: #fff;
+  border-color: var(--secondary-hover);
+  color: #FDFBF7;
   transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(30, 114, 71, 0.22);
 }
 
 .btn-accent {
   background-color: var(--accent);
+  border-color: var(--accent);
   color: #1a1a1a;
 }
 .btn-accent:hover {
   background-color: #c49e29;
+  border-color: #c49e29;
   color: #1a1a1a;
 }
 
@@ -145,17 +187,21 @@ img {
 }
 .btn-outline:hover {
   background: var(--primary);
-  color: #fff;
+  color: #FDFBF7;
+  transform: translateY(-1px);
 }
 
 .btn-sm {
-  padding: 6px 14px;
-  font-size: 13px;
+  height: 38px;
+  padding: 0 16px;
+  font-size: 14px;
 }
 
 .btn-lg {
-  padding: 14px 30px;
-  font-size: 16px;
+  height: 52px;
+  padding: 0 32px;
+  font-size: 17px;
+  font-weight: 600;
 }
 
 .btn-block {
@@ -167,7 +213,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   box-shadow: 0 2px 10px rgba(0,0,0,0.06);
   border-bottom: 1px solid var(--border-color);
 }
@@ -261,7 +307,7 @@ img {
   top: 100%;
   left: -20px;
   width: 280px;
-  background: #ffffff;
+  background: var(--bg-card);
   border-radius: var(--radius-md);
   box-shadow: 0 12px 35px rgba(11, 61, 46, 0.15);
   border: 1px solid var(--border-color);
@@ -332,7 +378,7 @@ img {
   width: 320px;
   max-width: 88vw;
   height: 100vh;
-  background: #ffffff;
+  background: var(--bg-card);
   z-index: 1050;
   box-shadow: -10px 0 35px rgba(0, 0, 0, 0.25);
   display: flex;
@@ -498,7 +544,7 @@ img {
 
 /* Home Search Box */
 .search-bar-wrapper {
-  background: #ffffff;
+  background: var(--bg-card);
   padding: 16px 20px;
   border-radius: var(--radius-md);
   box-shadow: 0 10px 30px rgba(0,0,0,0.2);
@@ -539,12 +585,12 @@ img {
 
 .search-select:focus, .search-input:focus {
   border-color: var(--secondary);
-  background-color: #fff;
+  background-color: var(--bg-card);
 }
 
 /* Trust Strip */
 .trust-strip {
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   border-bottom: 1px solid var(--border-color);
   padding: 24px 0;
 }
@@ -624,7 +670,7 @@ img {
 }
 
 .property-card {
-  background: #ffffff;
+  background: var(--bg-card);
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--card-shadow);
@@ -789,7 +835,7 @@ img {
 
 /* Projects Showcase */
 .project-card {
-  background: #ffffff;
+  background: var(--bg-card);
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--card-shadow);
@@ -854,7 +900,7 @@ img {
 
 /* Why Choose Us & CTA */
 .feature-card {
-  background: #ffffff;
+  background: var(--bg-card);
   padding: 30px 24px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
@@ -905,7 +951,7 @@ img {
 
 /* Forms (Buyer / Seller / Contact) */
 .form-card {
-  background: #ffffff;
+  background: var(--bg-card);
   padding: 35px;
   border-radius: var(--radius-md);
   box-shadow: var(--card-shadow);
@@ -935,7 +981,7 @@ img {
   border-radius: var(--radius-sm);
   font-size: 14px;
   color: var(--text-dark);
-  background-color: #fff;
+  background-color: var(--bg-card);
   outline: none;
   font-family: inherit;
   transition: border-color 0.2s ease;
@@ -984,7 +1030,7 @@ textarea.form-control {
 }
 
 .filter-sidebar {
-  background: #ffffff;
+  background: var(--bg-card);
   padding: 24px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
@@ -1097,7 +1143,7 @@ textarea.form-control {
 }
 
 .quick-specs-bar {
-  background: #ffffff;
+  background: var(--bg-card);
   padding: 18px 24px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
@@ -1122,7 +1168,7 @@ textarea.form-control {
 }
 
 .detail-section {
-  background: #ffffff;
+  background: var(--bg-card);
   padding: 30px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
@@ -1263,7 +1309,7 @@ textarea.form-control {
   right: 24px;
   width: 380px;
   height: 520px;
-  background: #ffffff;
+  background: var(--bg-card);
   border-radius: var(--radius-lg);
   box-shadow: 0 12px 40px rgba(0,0,0,0.2);
   border: 1px solid var(--border-color);
@@ -1321,7 +1367,7 @@ textarea.form-control {
 }
 
 .chat-bubble.bot {
-  background: #ffffff;
+  background: var(--bg-card);
   color: var(--text-dark);
   align-self: flex-start;
   border: 1px solid var(--border-color);
@@ -1359,7 +1405,7 @@ textarea.form-control {
 
 .chatbot-input-area {
   padding: 12px;
-  background: #ffffff;
+  background: var(--bg-card);
   border-top: 1px solid var(--border-color);
   display: flex;
   gap: 8px;
@@ -1403,7 +1449,7 @@ textarea.form-control {
 }
 
 .modal-card {
-  background: #ffffff;
+  background: var(--bg-card);
   border-radius: var(--radius-md);
   max-width: 550px;
   width: 100%;
@@ -1542,7 +1588,7 @@ textarea.form-control {
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 20px;
-    background: #ffffff;
+    background: var(--bg-card);
     padding: 12px 16px;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-color);
@@ -1572,7 +1618,7 @@ textarea.form-control {
     max-width: 360px;
     height: 100vh;
     z-index: 1050;
-    background: #ffffff;
+    background: var(--bg-card);
     padding: 24px 20px 80px;
     overflow-y: auto;
     box-shadow: 4px 0 25px rgba(0,0,0,0.25);
@@ -1710,7 +1756,7 @@ textarea.form-control {
     left: 0;
     right: 0;
     z-index: 999;
-    background: #ffffff;
+    background: var(--bg-card);
     box-shadow: 0 -3px 18px rgba(0, 0, 0, 0.12);
     border-top: 1px solid var(--border-color);
     padding: 10px 14px;
@@ -1903,7 +1949,7 @@ textarea.form-control {
 }
 
 .mobile-nav-card-link:hover, .mobile-nav-card-link.active {
-  background: #ffffff;
+  background: var(--bg-card);
   color: #1e7247;
   box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 }
@@ -1940,7 +1986,7 @@ textarea.form-control {
 }
 
 .btn-drawer-call {
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid #cbd5e1;
   color: #0b3d2e;
 }
@@ -2176,7 +2222,7 @@ textarea.form-control {
 
 .search-input-field:focus {
   border-color: #1E7247;
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   box-shadow: 0 0 0 3px rgba(30, 114, 71, 0.15);
 }
 
@@ -2288,7 +2334,7 @@ textarea.form-control {
 
 /* 2. Four Pillars of Assurance */
 .assurance-section {
-  background: #ffffff;
+  background: var(--bg-card);
 }
 
 .section-heading-centered {
@@ -2332,7 +2378,7 @@ textarea.form-control {
   transform: translateY(-4px);
   box-shadow: 0 12px 28px rgba(11, 61, 46, 0.08);
   border-color: #1E7247;
-  background: #ffffff;
+  background: var(--bg-card);
 }
 
 .assurance-top {
@@ -2401,7 +2447,7 @@ textarea.form-control {
   grid-template-columns: 1fr 1.3fr;
   gap: 40px;
   align-items: center;
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid #e2e8f0;
   border-radius: 20px;
   padding: 40px;
@@ -2526,7 +2572,7 @@ textarea.form-control {
 }
 
 .growth-toggle-btn {
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1.5px solid #cbd5e1;
   border-radius: 8px;
   padding: 10px 8px;
@@ -2715,7 +2761,7 @@ textarea.form-control {
 }
 
 .luxury-project-card {
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid #e8e6dc;
   border-radius: 16px;
   overflow: hidden;
@@ -2864,7 +2910,7 @@ textarea.form-control {
 
 /* 6. Authentic Ground Presence */
 .ground-presence-section {
-  background: #ffffff;
+  background: var(--bg-card);
   border-top: 1px solid #e8e6dc;
   border-bottom: 1px solid #e8e6dc;
 }
@@ -2980,7 +3026,7 @@ textarea.form-control {
 }
 
 .testimonial-card {
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid #e8e6dc;
   border-radius: 14px;
   padding: 30px;
@@ -3103,7 +3149,7 @@ textarea.form-control {
 }
 
 .btn-outline-white:hover {
-  background: #ffffff;
+  background: var(--bg-card);
   color: #0B3D2E;
 }
 
@@ -3117,7 +3163,7 @@ textarea.form-control {
 }
 
 .faq-item {
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid #e2e8f0;
   border-radius: 12px;
   overflow: hidden;

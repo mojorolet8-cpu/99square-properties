@@ -13,7 +13,7 @@
     </div>
 
     <!-- Project Header Banner -->
-    <div style="background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; margin-bottom: 40px; box-shadow: var(--card-shadow);">
+    <div style="background: #FDFBF7; border-radius: 12px; border: 1px solid #E6E1D5; overflow: hidden; margin-bottom: 40px; box-shadow: var(--card-shadow);">
         <img src="{{ project.cover_image_url|default:'/static/images/layout_road.jpg' }}" alt="{{ project.name }}" style="width: 100%; height: 350px; object-fit: cover;">
         <div style="padding: 30px;">
             <span class="project-badge">{{ project.approvals }}</span>
@@ -21,7 +21,7 @@
             <p style="color: #64748b; font-size: 15px; margin-bottom: 16px;">{{ project.location }}</p>
             <p style="color: #334155; font-size: 15px; line-height: 1.8;">{{ project.description }}</p>
 
-            <div style="display: flex; gap: 24px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #e2e8f0; flex-wrap: wrap;">
+            <div style="display: flex; gap: 24px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #E6E1D5; flex-wrap: wrap;">
                 <div><strong>Total Sites:</strong> {{ project.total_plots }}</div>
                 <div><strong>Available:</strong> <span style="color: #1E7247; font-weight: 700;">{{ project.available_plots }} Units</span></div>
                 <div><strong>Project Status:</strong> <span style="text-transform: capitalize;">{{ project.get_status_display }}</span></div>
