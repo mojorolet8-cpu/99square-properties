@@ -86,15 +86,18 @@ if DATABASE_URL:
     if ':[' in raw_url and ']@' in raw_url:
         raw_url = raw_url.replace(':[', ':').replace(']@', '@')
     
+    is_supabase_pooler = ':6543' in raw_url or 'pooler.supabase.com' in raw_url
+
     try:
         db_config = dj_database_url.parse(
             raw_url,
-            conn_max_age=600,
+            conn_max_age=0 if is_supabase_pooler else 600,
             conn_health_checks=True,
             ssl_require=True if ('supabase' in raw_url or 'postgres' in raw_url) else False,
         )
-        if 'supabase' in raw_url:
+        if 'supabase' in raw_url or is_supabase_pooler:
             db_config.setdefault('OPTIONS', {})['sslmode'] = 'require'
+            db_config.setdefault('OPTIONS', {})['connect_timeout'] = 10
             db_config['DISABLE_SERVER_SIDE_CURSORS'] = True
         DATABASES = {'default': db_config}
     except Exception as exc:
@@ -162,3 +165,37 @@ COMPANY_EMAIL = "enquiry@99squareproperties.com"
 COMPANY_ADDRESS = "Near Nayara Petrol Bunk, Byrohalli Road, Ramohalli, Kengeri Hobli, Bengaluru, Karnataka - 560074"
 COMPANY_MAPS_URL = "https://maps.app.goo.gl/hGau31pXvjp1NKp7A"
 COMPANY_RERA = "PRM/KA/RERA/1251/310/PR/241126/006421"
+
+# Production Console Logging Configuration
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'verbose': {
+            'format': '[{asctime}] {levelname} [{name}:{lineno}] {message}',
+            'style': '{',
+        },
+    },
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+            'formatter': 'verbose',
+        },
+    },
+    'root': {
+        'handlers': ['console'],
+        'level': 'INFO',
+    },
+    'loggers': {
+        'django.request': {
+            'handlers': ['console'],
+            'level': 'ERROR',
+            'propagate': False,
+        },
+        'django.security': {
+            'handlers': ['console'],
+            'level': 'WARNING',
+            'propagate': False,
+        },
+    },
+}

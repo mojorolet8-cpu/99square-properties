@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Notice | 99 Square Properties</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0B3D2E;
+            --secondary: #1E7247;
+            --accent: #C5A059;
+            --bg-base: #FAF8F5;
+            --bg-card: #FDFBF7;
+            --border-color: #E6E1D5;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'EB Garamond', serif;
+            background-color: var(--bg-base);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .error-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 0 16px 40px rgba(11, 61, 46, 0.08);
+            max-width: 580px;
+            width: 100%;
+            padding: 44px 36px;
+            text-align: center;
+        }
+        .brand-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--secondary);
+            background: #EBF7EE;
+            border: 1px solid #D1E7DD;
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: clamp(26px, 5vw, 36px);
+            color: var(--primary);
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 14px;
+        }
+        p {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin-bottom: 28px;
+        }
+        .action-row {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 22px;
+            font-size: 14.5px;
+            font-weight: 600;
+            font-family: inherit;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: #FAF8F5;
+            border: 1px solid var(--primary);
+        }
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+        }
+        .btn-accent {
+            background-color: var(--accent);
+            color: #07241B;
+            border: 1px solid var(--accent);
+        }
+        .btn-accent:hover {
+            background-color: #B38E46;
+        }
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--border-color);
+        }
+        .btn-outline:hover {
+            background-color: #F3EFE6;
+        }
+        .office-note {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+        .office-note strong {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="error-card">
+        <span class="brand-badge">99 Square Properties &bull; Advisory Support</span>
+        <h1>Service Temporarily Unavailable</h1>
+        <p>Our server encountered a momentary interruption while processing your request. Please return to the homepage or reach our property advisory team directly.</p>
+        
+        <div class="action-row">
+            <a href="/" class="btn btn-primary">Return to Home &rarr;</a>
+            <a href="tel:08884980222" class="btn btn-accent">Call Office: 08884980222</a>
+            <a href="/admin/login/" class="btn btn-outline">Admin Login</a>
+        </div>
+
+        <div class="office-note">
+            <strong>Office Location:</strong> Near Nayara Petrol Bunk, Byrohalli Road, Ramohalli, Kengeri Hobli, Bengaluru &ndash; 560074
+        </div>
+    </div>
+</body>
+</html>

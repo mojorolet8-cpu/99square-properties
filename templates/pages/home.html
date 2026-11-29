@@ -261,16 +261,18 @@
                     </div>
                 </div>
 
-                <div class="ground-actions" style="display: flex; gap: 12px; flex-wrap: wrap;">
-                    <a href="{{ COMPANY_MAPS_URL }}" target="_blank" rel="noopener" class="btn btn-primary">
+                <div class="ground-actions">
+                    <a href="{{ COMPANY_MAPS_URL }}" target="_blank" rel="noopener" class="btn btn-primary ground-map-btn">
                         Get Google Maps Directions &rarr;
                     </a>
-                    <a href="{% url 'contact' %}" class="btn btn-secondary">
-                        Schedule Office Visit &rarr;
-                    </a>
-                    <a href="tel:{{ COMPANY_PHONE }}" class="btn btn-outline">
-                        Call: {{ COMPANY_PHONE }}
-                    </a>
+                    <div class="ground-sub-actions">
+                        <a href="{% url 'contact' %}" class="btn btn-secondary">
+                            Schedule Office Visit &rarr;
+                        </a>
+                        <a href="tel:{{ COMPANY_PHONE }}" class="btn btn-outline">
+                            Call: {{ COMPANY_PHONE }}
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -289,7 +291,7 @@
 </section>
 
 <!-- 5. BUY / SELL CTA STRIP -->
-<section class="container" style="margin-bottom: 85px;">
+<section class="container cta-banner-section">
     <div class="luxury-cta-banner">
         <div class="cta-banner-content">
             <span class="cta-badge">Have Land To Buy or Sell?</span>
