@@ -27,9 +27,10 @@ def run_seed():
     admin_user.last_name = 'Admin'
     admin_user.is_staff = True
     admin_user.is_superuser = True
-    admin_user.set_password('Mohiths2026')
+    admin_user.is_active = True
+    admin_user.set_password('admin123')
     admin_user.save()
-    print("Configured Superuser: admin (password: Mohiths2026)")
+    print("Configured Superuser: admin (password: admin123)")
 
     # Secondary superuser matching admin contact email
     nischay_user, _ = User.objects.get_or_create(username='nischay')
@@ -38,9 +39,10 @@ def run_seed():
     nischay_user.last_name = 'Admin'
     nischay_user.is_staff = True
     nischay_user.is_superuser = True
-    nischay_user.set_password('Mohiths2026')
+    nischay_user.is_active = True
+    nischay_user.set_password('admin123')
     nischay_user.save()
-    print("Configured Superuser: nischay / nischaymk9225@gmail.com (password: Mohiths2026)")
+    print("Configured Superuser: nischay / nischaymk9225@gmail.com (password: admin123)")
 
     # 2. Projects
     projects_data = [
