@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 
-{% block title %}Want to Sell Your Land? | Seller Submission | 99SquareProperties{% endblock %}
+{% block title %}Want to Sell Your Land? | Seller Submission | 99 Square Properties{% endblock %}
+{% block meta_description %}List your residential plot or land in Ramohalli, Byrohalli Road, Kengeri, and West Bengaluru with 99 Square Properties for genuine buyer reach.{% endblock %}
 
 {% block content %}
 <div class="container" style="padding-top: 30px; padding-bottom: 70px;">
@@ -10,38 +11,38 @@
             <span style="background: #e6f4ea; color: #1E7247; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; text-transform: uppercase;">Landowner Advisory</span>
             <h1 style="font-size: 36px; color: #0B3D2E; margin: 12px 0 16px;">Want to Sell Your Land?</h1>
             <p style="color: #475569; font-size: 16px; line-height: 1.7; margin-bottom: 24px;">
-                List your property with 99SquareProperties and reach genuine buyers quickly. We verify title documentation, handle inquiries, and connect you with qualified buyers.
+                List your property with 99 Square Properties and connect directly with verified buyers across Ramohalli, Kengeri, and West Bengaluru without middlemen or unverified brokers.
             </p>
 
             <div style="display: flex; flex-direction: column; gap: 18px; margin-bottom: 30px;">
                 <div style="display: flex; gap: 14px; align-items: flex-start;">
-                    <div style="width: 38px; height: 38px; border-radius: 50%; background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">&check;</div>
+                    <div style="width: 36px; height: 36px; border-radius: 50%; background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">&bull;</div>
                     <div>
-                        <strong style="color: #0B3D2E; font-size: 16px;">Wide Network of Verified Buyers</strong>
-                        <p style="color: #64748b; font-size: 13px; margin-top: 2px;">Over 500+ active buyers looking for residential and investment plots across coastal Karnataka.</p>
+                        <strong style="color: #0B3D2E; font-size: 15.5px;">Network of Qualified Buyers</strong>
+                        <p style="color: #64748b; font-size: 13px; margin-top: 2px;">Direct connectivity with families and investors actively looking for residential and layout land in West Bengaluru.</p>
                     </div>
                 </div>
 
                 <div style="display: flex; gap: 14px; align-items: flex-start;">
-                    <div style="width: 38px; height: 38px; border-radius: 50%; background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">&check;</div>
+                    <div style="width: 36px; height: 36px; border-radius: 50%; background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">&bull;</div>
                     <div>
-                        <strong style="color: #0B3D2E; font-size: 16px;">Professional Legal & Document Assistance</strong>
-                        <p style="color: #64748b; font-size: 13px; margin-top: 2px;">We assist with title verification, RTC scrutiny, conversion papers, and survey demarcation.</p>
+                        <strong style="color: #0B3D2E; font-size: 15.5px;">Legal &amp; Document Review</strong>
+                        <p style="color: #64748b; font-size: 13px; margin-top: 2px;">We assist with title documentation, RTC verification, DC conversion records, and survey alignment.</p>
                     </div>
                 </div>
 
                 <div style="display: flex; gap: 14px; align-items: flex-start;">
-                    <div style="width: 38px; height: 38px; border-radius: 50%; background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">&check;</div>
+                    <div style="width: 36px; height: 36px; border-radius: 50%; background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">&bull;</div>
                     <div>
-                        <strong style="color: #0B3D2E; font-size: 16px;">Best Real Market Value</strong>
-                        <p style="color: #64748b; font-size: 13px; margin-top: 2px;">Data-backed pricing guidance ensuring your plot sells at optimum market rates without long delays.</p>
+                        <strong style="color: #0B3D2E; font-size: 15.5px;">Fair Market Value Guidance</strong>
+                        <p style="color: #64748b; font-size: 13px; margin-top: 2px;">Data-backed pricing guidance ensuring your plot sells at optimum market rates without commission cuts.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Mandatory Verification Disclaimer Box (Section 4 Rule) -->
+            <!-- Mandatory Verification Disclaimer Box -->
             <div style="background-color: #fefce8; border-left: 4px solid #ca8a04; padding: 18px; border-radius: 6px; font-size: 13px; color: #854d0e; line-height: 1.6;">
-                <strong>Mandatory Verification Note:</strong> We never auto-publish a seller submission. Admin review and legal title scrutiny are mandatory before any listing goes live. Email/phone verification does not prove legal ownership; our panel counsel checks property papers thoroughly.
+                <strong>Verification Standard:</strong> Admin review and legal title scrutiny are mandatory before any listing is finalized. Our legal panel reviews revenue records thoroughly to ensure smooth conveyance.
             </div>
         </div>
 
@@ -61,37 +62,38 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label class="form-label">Email Address <span class="req">*</span></label>
-                        <input type="email" name="email" class="form-control" value="{{ post_data.email|default:'' }}" placeholder="owner@example.com" required>
+                        <input type="email" name="email" class="form-control" value="{{ post_data.email|default:'' }}" placeholder="name@example.com" required>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Phone Number <span class="req">*</span></label>
-                        <input type="tel" name="phone" class="form-control" value="{{ post_data.phone|default:'' }}" placeholder="+91 98450 67890" required>
+                        <input type="tel" name="phone" class="form-control" value="{{ post_data.phone|default:'' }}" placeholder="08884980222" required>
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">Property Location <span class="req">*</span></label>
-                    <input type="text" name="property_location" class="form-control" value="{{ post_data.property_location|default:'' }}" placeholder="Locality, Village/Town, District, State & PIN (e.g. Court Road, Udupi - 576101)" required>
+                    <input type="text" name="property_location" class="form-control" value="{{ post_data.property_location|default:'' }}" placeholder="e.g. Byrohalli Road, Ramohalli, Kengeri, Bengaluru" required>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
                         <label class="form-label">Land Type <span class="req">*</span></label>
                         <select name="land_type" class="form-control" required>
-                            <option value="residential_plot" selected>Residential Plot</option>
+                            <option value="residential_plot" selected>Residential Plot / Site</option>
+                            <option value="layout_parcel">Plotted Layout Acreage</option>
+                            <option value="commercial_plot">Commercial Land</option>
                             <option value="agricultural_land">Agricultural Land</option>
-                            <option value="commercial_plot">Commercial Plot</option>
-                            <option value="layout_parcel">Layout Parcel / Acreage</option>
-                            <option value="other">Other</option>
+                            <option value="other">Other Land Parcel</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Plot Area <span class="req">*</span></label>
                         <div style="display: flex; gap: 8px;">
-                            <input type="number" step="0.01" name="area" class="form-control" value="{{ post_data.area|default:'' }}" placeholder="e.g. 5.5" required>
+                            <input type="number" step="0.01" name="area" class="form-control" value="{{ post_data.area|default:'' }}" placeholder="e.g. 1200" required>
                             <select name="area_unit" class="form-control" style="width: 120px;">
-                                <option value="cents" selected>Cents</option>
-                                <option value="sq.ft">Sq.Ft</option>
+                                <option value="sq.ft" selected>Sq.Ft</option>
+                                <option value="guntas">Guntas</option>
+                                <option value="cents">Cents</option>
                                 <option value="acres">Acres</option>
                             </select>
                         </div>
@@ -100,12 +102,12 @@
 
                 <div class="form-group">
                     <label class="form-label">Expected Price (INR)</label>
-                    <input type="text" name="expected_price" class="form-control" value="{{ post_data.expected_price|default:'' }}" placeholder="e.g. 40,00,000 (clarify total price)">
+                    <input type="text" name="expected_price" class="form-control" value="{{ post_data.expected_price|default:'' }}" placeholder="e.g. 45,00,000">
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">Property Details / Description</label>
-                    <textarea name="details" class="form-control" rows="3" placeholder="Road access, current conversion status (converted / agricultural), nearby landmarks...">{{ post_data.details|default:'' }}</textarea>
+                    <textarea name="details" class="form-control" rows="3" placeholder="Road connectivity, current conversion status (DC Converted / BDA / Gramathana), nearby landmarks...">{{ post_data.details|default:'' }}</textarea>
                 </div>
 
                 <div class="form-group">
@@ -117,16 +119,10 @@
                 <!-- Required Ownership Declaration -->
                 <div class="form-group form-checkbox" style="margin-top: 15px;">
                     <input type="checkbox" id="ownershipDecl" name="ownership_declaration" required>
-                    <label for="ownershipDecl"><strong>Ownership / Authority Declaration: <span class="req">*</span></strong> I declare that I am the legal owner or authorized representative with power of attorney for this property.</label>
+                    <label for="ownershipDecl"><strong>Ownership Declaration: <span class="req">*</span></strong> I declare that I am the legal owner or authorized representative with power of attorney for this property.</label>
                 </div>
 
-                <!-- Required Privacy Acknowledgement -->
-                <div class="form-group form-checkbox">
-                    <input type="checkbox" id="privacyAck" name="privacy_acknowledgement" required>
-                    <label for="privacyAck">I agree to 99SquareProperties Privacy Policy and consent to follow-up verification calls regarding this submission. <span class="req">*</span></label>
-                </div>
-
-                <button type="submit" class="btn btn-secondary btn-block btn-lg" style="margin-top: 20px;">Submit Land for Verification &rarr;</button>
+                <button type="submit" class="btn btn-secondary btn-block btn-lg" style="margin-top: 15px;">Submit Land for Review &rarr;</button>
             </form>
         </div>
     </div>

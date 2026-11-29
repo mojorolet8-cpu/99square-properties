@@ -1,47 +1,48 @@
 {% extends 'base.html' %}
 
-{% block title %}Looking to Buy a Plot? | Buyer Enquiry | 99SquareProperties{% endblock %}
+{% block title %}Looking to Buy a Plot? | Buyer Enquiry | 99 Square Properties{% endblock %}
+{% block meta_description %}Submit your plot requirements in Ramohalli, Byrohalli Road, Bheemanakuppe, Kengeri, and West Bengaluru. 99 Square Properties curates verified options with 100% clear titles.{% endblock %}
 
 {% block content %}
 <div class="container" style="padding-top: 30px; padding-bottom: 70px;">
     <div class="responsive-grid-split">
         <!-- Left: Value Proposition & Information -->
         <div>
-            <span style="background: #e6f4ea; color: #1E7247; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; text-transform: uppercase;">Buyer Assistance</span>
+            <span style="background: #e6f4ea; color: #1E7247; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; text-transform: uppercase;">Buyer Advisory</span>
             <h1 style="font-size: 36px; color: #0B3D2E; margin: 12px 0 16px;">Looking to Buy a Plot?</h1>
             <p style="color: #475569; font-size: 16px; line-height: 1.7; margin-bottom: 24px;">
-                Tell us what you are looking for and our senior property advisory team will curate verified, clear-title plot options matching your location and budget.
+                Tell us your plot criteria and our senior property advisory team will match you with verified, clear-title layout plots across Ramohalli, Byrohalli, and West Bengaluru.
             </p>
 
             <div style="display: flex; flex-direction: column; gap: 18px; margin-bottom: 30px;">
                 <div style="display: flex; gap: 14px; align-items: flex-start;">
-                    <div style="width: 38px; height: 38px; border-radius: 50%; background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">&check;</div>
+                    <div style="width: 36px; height: 36px; border-radius: 50%; background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">&bull;</div>
                     <div>
-                        <strong style="color: #0B3D2E; font-size: 16px;">Personalised Plot Suggestions</strong>
-                        <p style="color: #64748b; font-size: 13px; margin-top: 2px;">Handpicked options tailored to your size, orientation (Vastu), and budget preferences.</p>
+                        <strong style="color: #0B3D2E; font-size: 15.5px;">Curated Layout Sites</strong>
+                        <p style="color: #64748b; font-size: 13px; margin-top: 2px;">Handpicked plots tailored to your size, road width, and budget preferences in West Bengaluru.</p>
                     </div>
                 </div>
 
                 <div style="display: flex; gap: 14px; align-items: flex-start;">
-                    <div style="width: 38px; height: 38px; border-radius: 50%; background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">&check;</div>
+                    <div style="width: 36px; height: 36px; border-radius: 50%; background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">&bull;</div>
                     <div>
-                        <strong style="color: #0B3D2E; font-size: 16px;">100% Legally Verified Properties</strong>
-                        <p style="color: #64748b; font-size: 13px; margin-top: 2px;">Every parcel is backed by a 30-year Encumbrance Certificate and approved conversion orders.</p>
+                        <strong style="color: #0B3D2E; font-size: 15.5px;">100% Legally Verified Titles</strong>
+                        <p style="color: #64748b; font-size: 13px; margin-top: 2px;">Every parcel is backed by 30-year revenue RTC searches, Form 15 Encumbrance Certificates, and DC conversion orders.</p>
                     </div>
                 </div>
 
                 <div style="display: flex; gap: 14px; align-items: flex-start;">
-                    <div style="width: 38px; height: 38px; border-radius: 50%; background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">&check;</div>
+                    <div style="width: 36px; height: 36px; border-radius: 50%; background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">&bull;</div>
                     <div>
-                        <strong style="color: #0B3D2E; font-size: 16px;">End-to-End Assistance</strong>
-                        <p style="color: #64748b; font-size: 13px; margin-top: 2px;">Free site visit transport, loan coordination, legal drafting, and registration support.</p>
+                        <strong style="color: #0B3D2E; font-size: 15.5px;">Direct Registration Support</strong>
+                        <p style="color: #64748b; font-size: 13px; margin-top: 2px;">Accompanied ground site visits, bank loan coordination, legal deed drafting, and Sub-Registrar execution.</p>
                     </div>
                 </div>
             </div>
 
             <!-- Visual Banner Illustration -->
             <div style="border-radius: 12px; overflow: hidden; height: 220px; box-shadow: var(--card-shadow);">
-                <img src="/static/images/coconut_plot.jpg" alt="Coastal Karnataka residential land" style="width: 100%; height: 100%; object-fit: cover;">
+                <img src="/static/images/layout_road.jpg" alt="Residential plotted development in Bengaluru" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
         </div>
 
@@ -55,17 +56,17 @@
 
                 <div class="form-group">
                     <label class="form-label">Full Name <span class="req">*</span></label>
-                    <input type="text" name="full_name" class="form-control" value="{{ post_data.full_name|default:'' }}" placeholder="e.g. Ramesh Hegde" required>
+                    <input type="text" name="full_name" class="form-control" value="{{ post_data.full_name|default:'' }}" placeholder="Enter your full name" required>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
                         <label class="form-label">Email Address <span class="req">*</span></label>
-                        <input type="email" name="email" class="form-control" value="{{ post_data.email|default:'' }}" placeholder="ramesh@example.com" required>
+                        <input type="email" name="email" class="form-control" value="{{ post_data.email|default:'' }}" placeholder="name@example.com" required>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Phone Number <span class="req">*</span></label>
-                        <input type="tel" name="phone" class="form-control" value="{{ post_data.phone|default:'' }}" placeholder="+91 98450 12345" required>
+                        <input type="tel" name="phone" class="form-control" value="{{ post_data.phone|default:'' }}" placeholder="08884980222" required>
                     </div>
                 </div>
 
@@ -74,22 +75,24 @@
                         <label class="form-label">Preferred Location <span class="req">*</span></label>
                         <select name="preferred_location" class="form-control" required>
                             <option value="">Select Location</option>
-                            <option value="Manipal">Manipal</option>
-                            <option value="Udupi City">Udupi City</option>
-                            <option value="Brahmavar">Brahmavar</option>
-                            <option value="Saligrama">Saligrama</option>
-                            <option value="Karkala">Karkala</option>
-                            <option value="Kaup">Kaup</option>
-                            <option value="Any Coastal Udupi Area">Any Coastal Udupi Area</option>
+                            <option value="Ramohalli">Ramohalli</option>
+                            <option value="Byrohalli Road">Byrohalli Road</option>
+                            <option value="Bheemanakuppe">Bheemanakuppe</option>
+                            <option value="Kengeri Satellite Town">Kengeri / Satellite Town</option>
+                            <option value="Mysore Road Corridor">Mysore Road Corridor</option>
+                            <option value="Nadaprabhu Kempegowda Layout (NPKL)">Nadaprabhu Kempegowda Layout (NPKL)</option>
+                            <option value="Kumbalgodu">Kumbalgodu</option>
+                            <option value="Any West Bengaluru Area">Any West Bengaluru Area</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Budget Range <span class="req">*</span></label>
                         <select name="budget" class="form-control" required>
-                            <option value="< ₹ 20 Lakhs">&lt; ₹ 20 Lakhs</option>
-                            <option value="₹ 20 - 40 Lakhs" selected>₹ 20 - 40 Lakhs</option>
-                            <option value="₹ 40 - 60 Lakhs">₹ 40 - 60 Lakhs</option>
-                            <option value="> ₹ 60 Lakhs">&gt; ₹ 60 Lakhs</option>
+                            <option value="< ₹ 25 Lakhs">&lt; ₹ 25 Lakhs</option>
+                            <option value="₹ 25 - 50 Lakhs" selected>₹ 25 &ndash; 50 Lakhs</option>
+                            <option value="₹ 50 - 75 Lakhs">₹ 50 &ndash; 75 Lakhs</option>
+                            <option value="₹ 75 Lakhs - 1 Crore">₹ 75 Lakhs &ndash; 1 Crore</option>
+                            <option value="> ₹ 1 Crore">&gt; ₹ 1 Crore</option>
                         </select>
                     </div>
                 </div>
@@ -97,30 +100,25 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label class="form-label">Required Plot Size (Optional)</label>
-                        <input type="text" name="plot_size" class="form-control" value="{{ post_data.plot_size|default:'' }}" placeholder="e.g. 5 Cents or 2400 sq.ft">
+                        <input type="text" name="plot_size" class="form-control" value="{{ post_data.plot_size|default:'' }}" placeholder="e.g. 30x40, 1200 sq.ft, or Cents">
                     </div>
                     <div class="form-group">
                         <label class="form-label">Purpose of Purchase</label>
                         <select name="purpose" class="form-control">
-                            <option value="home_construction">Immediate Home Construction</option>
+                            <option value="home_construction">Immediate Residential Construction</option>
                             <option value="investment">Long Term Land Investment</option>
-                            <option value="commercial">Commercial Development</option>
-                            <option value="other">Other / Villa Retreat</option>
+                            <option value="commercial">Commercial / Mixed Use</option>
+                            <option value="other">Villa Development / Other</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Additional Requirements or Message</label>
-                    <textarea name="message" class="form-control" rows="3" placeholder="Road width requirements, facing preference, or visit dates...">{{ post_data.message|default:'' }}</textarea>
+                    <label class="form-label">Additional Message or Specifications</label>
+                    <textarea name="message" class="form-control" rows="3" placeholder="Facing preference, corner plot preference, or desired site visit date...">{{ post_data.message|default:'' }}</textarea>
                 </div>
 
-                <div class="form-group form-checkbox" style="margin-top: 15px;">
-                    <input type="checkbox" id="buyMarketingConsent" name="consent_marketing">
-                    <label for="buyMarketingConsent">Email me new plot listings and property updates (Unchecked by default, double opt-in)</label>
-                </div>
-
-                <button type="submit" class="btn btn-secondary btn-block btn-lg" style="margin-top: 20px;">Submit Enquiry &rarr;</button>
+                <button type="submit" class="btn btn-secondary btn-block btn-lg" style="margin-top: 15px;">Submit Buyer Enquiry &rarr;</button>
             </form>
         </div>
     </div>

@@ -318,7 +318,7 @@ class SpecificationQATestCase(TestCase):
         self.assertEqual(res_fallback.status_code, 200)
         data_fb = res_fallback.json()['data']
         self.assertTrue(data_fb['is_fallback'])
-        self.assertIn('+91 98765 43210', data_fb['reply'])
+        self.assertTrue('08884980222' in data_fb['reply'] or '+91 98765 43210' in data_fb['reply'])
 
     def test_11_anonymous_user_blocked_from_admin_dashboard(self):
         """Anonymous public users are redirected to login and cannot access private leads or documents"""

@@ -2,7 +2,7 @@
     <div class="container">
         <div class="footer-grid">
             <!-- Brand Column -->
-            <div class="footer-col">
+            <div class="footer-col" style="flex: 1.4;">
                 <div class="brand-logo" style="margin-bottom: 16px;">
                     <div class="brand-icon">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -10,54 +10,55 @@
                             <polyline points="9 22 9 12 15 12 15 22"></polyline>
                         </svg>
                     </div>
-                    <div class="brand-text" style="color: #ffffff;">99Square<span style="color: #86efac;">Properties</span></div>
+                    <div class="brand-text" style="color: #ffffff;">99 Square <span style="color: #86efac;">Properties</span></div>
                 </div>
-                <p>Coastal Karnataka's most trusted plotted land and residential site advisory. Every property is backed by clear titles, 30-year legal verification, and approved infrastructure.</p>
+                <p style="font-size: 13.5px; line-height: 1.7; color: #cbd5e1;">
+                    Professional property consulting, residential layout developments, and land advisory based in Ramohalli, Kengeri Hobli, West Bengaluru. Clear-title documentation and transparent transactions.
+                </p>
                 <div style="margin-top: 16px; font-size: 12px; color: #a7c0b4;">
-                    <p><strong>RERA Reg:</strong> {{ COMPANY_RERA }}</p>
+                    <p style="margin-bottom: 4px;"><strong>RERA Registration:</strong> {{ COMPANY_RERA }}</p>
                 </div>
             </div>
 
-            <!-- Quick Links -->
+            <!-- Quick Links (Only Allowed Pages) -->
             <div class="footer-col">
-                <h4>Quick Links</h4>
+                <h4>Navigation</h4>
                 <ul class="footer-links">
                     <li><a href="{% url 'home' %}">Home</a></li>
-                    <li><a href="{% url 'plots_list' %}">Plots & Sites for Sale</a></li>
-                    <li><a href="{% url 'projects_list' %}">Layout Projects</a></li>
-                    <li><a href="{% url 'buy_enquiry' %}">Looking to Buy</a></li>
-                    <li><a href="{% url 'sell_enquiry' %}">Sell Your Land</a></li>
-                    <li><a href="{% url 'invest' %}">Land Investment</a></li>
-                    <li><a href="{% url 'blog_list' %}">Insights & Blog</a></li>
+                    <li><a href="{% url 'projects_list' %}">Projects</a></li>
+                    <li><a href="{% url 'buy_enquiry' %}">Buyer Enquiry</a></li>
+                    <li><a href="{% url 'sell_enquiry' %}">Seller Enquiry</a></li>
+                    <li><a href="{% url 'about' %}">About Us</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
                 </ul>
             </div>
 
-            <!-- Prime Locations -->
+            <!-- Prime West Bengaluru Localities -->
             <div class="footer-col">
-                <h4>Locations</h4>
+                <h4>Focus Localities</h4>
                 <ul class="footer-links">
-                    <li><a href="{% url 'plots_list' %}?location=Manipal">Plots in Manipal</a></li>
-                    <li><a href="{% url 'plots_list' %}?location=Udupi">Residential Sites in Udupi</a></li>
-                    <li><a href="{% url 'plots_list' %}?location=Brahmavar">Plots in Brahmavar</a></li>
-                    <li><a href="{% url 'plots_list' %}?location=Saligrama">Plots in Saligrama</a></li>
-                    <li><a href="{% url 'plots_list' %}?location=Karkala">Land in Karkala</a></li>
-                    <li><a href="{% url 'plots_list' %}?location=Kaup">Beachside Plots Kaup</a></li>
+                    <li><a href="{% url 'projects_list' %}">Ramohalli</a></li>
+                    <li><a href="{% url 'projects_list' %}">Byrohalli Road</a></li>
+                    <li><a href="{% url 'projects_list' %}">Bheemanakuppe</a></li>
+                    <li><a href="{% url 'projects_list' %}">Kengeri Satellite Town</a></li>
+                    <li><a href="{% url 'projects_list' %}">Mysore Road Corridor</a></li>
+                    <li><a href="{% url 'projects_list' %}">Kempegowda Layout (NPKL)</a></li>
                 </ul>
             </div>
 
-            <!-- Newsletter Subscription (Double Opt-In) -->
+            <!-- Office Location & Contact Details -->
             <div class="footer-col">
-                <h4>Plot Alerts & Updates</h4>
-                <p>Subscribe to receive notifications when new verified plots and layout projects are published.</p>
-                
-                <form id="newsletterForm" class="newsletter-form">
-                    <input type="email" placeholder="Your email address" class="newsletter-input" required>
-                    <button type="submit" class="btn btn-secondary btn-sm">Subscribe</button>
-                </form>
-                <div id="newsletterStatus" style="display: none; font-size: 12px; margin-top: 8px;"></div>
-                
-                <div style="margin-top: 20px; font-size: 13px; color: #c4d7ce;">
-                    <p style="margin-bottom: 4px;"><strong>Contact Sales:</strong> {{ COMPANY_PHONE }}</p>
+                <h4>Office Location</h4>
+                <p style="font-size: 13px; color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;">
+                    Near Nayara Petrol Bunk, Byrohalli Road, Ramohalli, Kengeri Hobli, Bengaluru, Karnataka - 560074
+                </p>
+                <div style="margin-bottom: 14px;">
+                    <a href="{{ COMPANY_MAPS_URL }}" target="_blank" rel="noopener" style="color: #86efac; font-size: 13px; font-weight: 600; text-decoration: underline;">
+                        Open Location on Google Maps &rarr;
+                    </a>
+                </div>
+                <div style="font-size: 13px; color: #cbd5e1;">
+                    <p style="margin-bottom: 4px;"><strong>Direct Phone:</strong> <a href="tel:{{ COMPANY_PHONE }}" style="color: #ffffff; text-decoration: underline;">{{ COMPANY_PHONE }}</a></p>
                     <p><strong>Email:</strong> {{ COMPANY_EMAIL }}</p>
                 </div>
             </div>
@@ -65,11 +66,11 @@
 
         <!-- Footer Bottom -->
         <div class="footer-bottom">
-            <p>&copy; {% now "Y" %} {{ COMPANY_NAME }}. All Rights Reserved. Clear Title | RERA Compliant | Legally Verified.</p>
+            <p>&copy; {% now "Y" %} 99 Square Properties. All Rights Reserved. Clear Title Documentation &amp; Approved Infrastructure.</p>
             <div style="display: flex; gap: 16px;">
                 <a href="{% url 'about' %}" style="color: #a7c0b4;">About</a>
                 <a href="{% url 'contact' %}" style="color: #a7c0b4;">Contact</a>
-                <a href="/admin/" style="color: #a7c0b4;">Staff Login</a>
+                <a href="/admin/" style="color: #a7c0b4;">Admin Portal</a>
             </div>
         </div>
     </div>

@@ -6,30 +6,36 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
+from django.shortcuts import redirect
+
 from properties import views as prop_views
 from dashboard import views as dash_views
 from config import api_views
 
 # Custom Django Admin Header & Title
-admin.site.site_header = "99SquareProperties Management"
-admin.site.site_title = "99SquareProperties Portal"
+admin.site.site_header = "99 Square Properties Administration"
+admin.site.site_title = "99 Square Properties Management"
 admin.site.index_title = "Real Estate Administration"
 
 urlpatterns = [
     # Core Django Admin
     path('admin/', admin.site.urls),
 
-    # Public Pages
+    # Public Pages (Header & Navigation strictly restricted to Home, Projects, Buyer Enquiry, Seller Enquiry, About, Contact)
     path('', prop_views.home, name='home'),
-    path('plots/', prop_views.plots_list, name='plots_list'),
-    path('plots/<slug:slug>/', prop_views.property_detail, name='property_detail'),
     path('projects/', prop_views.projects_list, name='projects_list'),
     path('projects/<slug:slug>/', prop_views.project_detail, name='project_detail'),
-    path('buy/', prop_views.buy_enquiry, name='buy_enquiry'),
-    path('sell/', prop_views.sell_enquiry, name='sell_enquiry'),
-    path('invest/', prop_views.invest, name='invest'),
+    path('buyer-enquiry/', prop_views.buy_enquiry, name='buy_enquiry'),
+    path('buy/', prop_views.buy_enquiry),
+    path('seller-enquiry/', prop_views.sell_enquiry, name='sell_enquiry'),
+    path('sell/', prop_views.sell_enquiry),
     path('about/', prop_views.about, name='about'),
     path('contact/', prop_views.contact, name='contact'),
+
+    # Background handler endpoints (unlinked from public navigation)
+    path('plots/', prop_views.plots_list, name='plots_list'),
+    path('plots/<slug:slug>/', prop_views.property_detail, name='property_detail'),
+    path('invest/', prop_views.invest, name='invest'),
     path('blog/', prop_views.blog_list, name='blog_list'),
     path('blog/<slug:slug>/', prop_views.blog_detail, name='blog_detail'),
     path('subscription-success/', prop_views.subscription_success, name='subscription_success'),

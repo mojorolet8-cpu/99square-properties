@@ -20,16 +20,16 @@ class EmailAutomationService:
 
     @staticmethod
     def send_buyer_acknowledgement(enquiry):
-        subject = "We received your property enquiry – 99SquareProperties"
-        from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', '99SquareProperties <enquiry@99squareproperties.com>')
+        subject = "We received your property enquiry – 99 Square Properties"
+        from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', '99 Square Properties <enquiry@99squareproperties.com>')
         to_email = enquiry.email
 
         context = {
             'enquiry': enquiry,
-            'company_name': getattr(settings, 'COMPANY_NAME', '99SquareProperties'),
-            'company_phone': getattr(settings, 'COMPANY_PHONE', '+91 98765 43210'),
+            'company_name': getattr(settings, 'COMPANY_NAME', '99 Square Properties'),
+            'company_phone': getattr(settings, 'COMPANY_PHONE', '08884980222'),
             'company_email': getattr(settings, 'COMPANY_EMAIL', 'enquiry@99squareproperties.com'),
-            'company_address': getattr(settings, 'COMPANY_ADDRESS', 'Court Road, Udupi, Karnataka'),
+            'company_address': getattr(settings, 'COMPANY_ADDRESS', 'Near Nayara Petrol Bunk, Byrohalli Road, Ramohalli, Kengeri Hobli, Bengaluru, Karnataka - 560074'),
             'site_url': getattr(settings, 'SITE_URL', 'http://127.0.0.1:8000'),
         }
 
@@ -48,16 +48,16 @@ class EmailAutomationService:
 
     @staticmethod
     def send_seller_acknowledgement(enquiry):
-        subject = "We received your land details – 99SquareProperties"
-        from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', '99SquareProperties <enquiry@99squareproperties.com>')
+        subject = "We received your land details – 99 Square Properties"
+        from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', '99 Square Properties <enquiry@99squareproperties.com>')
         to_email = enquiry.email
 
         context = {
             'enquiry': enquiry,
-            'company_name': getattr(settings, 'COMPANY_NAME', '99SquareProperties'),
-            'company_phone': getattr(settings, 'COMPANY_PHONE', '+91 98765 43210'),
+            'company_name': getattr(settings, 'COMPANY_NAME', '99 Square Properties'),
+            'company_phone': getattr(settings, 'COMPANY_PHONE', '08884980222'),
             'company_email': getattr(settings, 'COMPANY_EMAIL', 'enquiry@99squareproperties.com'),
-            'company_address': getattr(settings, 'COMPANY_ADDRESS', 'Court Road, Udupi, Karnataka'),
+            'company_address': getattr(settings, 'COMPANY_ADDRESS', 'Near Nayara Petrol Bunk, Byrohalli Road, Ramohalli, Kengeri Hobli, Bengaluru, Karnataka - 560074'),
             'site_url': getattr(settings, 'SITE_URL', 'http://127.0.0.1:8000'),
         }
 

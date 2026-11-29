@@ -1,9 +1,9 @@
 <!-- Floating FAQ Chatbot Trigger Button -->
-<div id="chatbotTrigger" class="chatbot-trigger" title="Chat with 99Square AI Advisor" aria-label="Open AI Property Assistant">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<div id="chatbotTrigger" class="chatbot-trigger" title="Chat with 99 Square Properties Advisor" aria-label="Open Property Advisor">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
     </svg>
-    <span class="chatbot-pulse-badge" title="AI Advisor Online"></span>
+    <span class="chatbot-pulse-badge" title="Advisor Online"></span>
 </div>
 
 <!-- Chatbot Popup Window -->
@@ -13,10 +13,10 @@
         <div class="chat-title-box">
             <div class="online-dot"></div>
             <div>
-                <strong style="font-size: 14px; display: block; font-weight: 700; letter-spacing: -0.2px;">99Square AI Advisor</strong>
+                <strong style="font-size: 14px; display: block; font-weight: 700; letter-spacing: -0.2px;">99 Square Advisor</strong>
                 <span style="font-size: 11px; color: #86efac; display: flex; align-items: center; gap: 5px;">
                     <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#86efac; box-shadow: 0 0 6px #86efac;"></span>
-                    Online &bull; Live Land Intelligence
+                    Online &bull; Ramohalli &bull; Kengeri &bull; Bengaluru
                 </span>
             </div>
         </div>
@@ -27,21 +27,21 @@
     <div id="chatMessages" class="chatbot-messages">
         <!-- Initial Welcome Message -->
         <div class="chat-bubble bot">
-            <div style="font-weight: 700; color: #0B3D2E; font-size: 13.5px; margin-bottom: 4px;">Welcome to 99SquareProperties! 👋</div>
-            <div style="font-size: 13px; color: #334155; line-height: 1.5;">I am your <strong>AI Land Advisor</strong>. Ask me anything about plot locations in Udupi &amp; Manipal, RERA approvals, pricing trends, or 30-year title verification.</div>
+            <div style="font-weight: 700; color: #0B3D2E; font-size: 13.5px; margin-bottom: 4px;">Welcome to 99 Square Properties</div>
+            <div style="font-size: 13px; color: #334155; line-height: 1.5;">How may we assist you with residential layout projects, plot acquisition, selling land, or legal title verification in Ramohalli, Kengeri, and West Bengaluru?</div>
             <div class="chat-quick-actions" style="margin-top: 10px;">
-                <button type="button" class="quick-action-pill" onclick="triggerAIMessage('Browse Available Plots')">🌿 Browse Plots</button>
-                <button type="button" class="quick-action-pill" onclick="triggerAIMessage('Plots near Manipal Tiger Circle')">📍 Manipal Plots</button>
-                <button type="button" class="quick-action-pill" onclick="triggerAIMessage('How are titles verified?')">⚖️ Title Verification</button>
-                <button type="button" class="quick-action-pill" onclick="triggerAIMessage('I want to sell my land')">🏷️ Sell My Land</button>
-                <button type="button" class="quick-action-pill" onclick="triggerAIMessage('Book a free site visit')">🚗 Book Site Visit</button>
+                <button type="button" class="quick-action-pill" onclick="triggerAIMessage('Explore Ongoing Projects')">Ongoing Projects</button>
+                <button type="button" class="quick-action-pill" onclick="triggerAIMessage('Submit Buyer Enquiry')">Buyer Enquiry</button>
+                <button type="button" class="quick-action-pill" onclick="triggerAIMessage('I want to sell my land')">Sell Land</button>
+                <button type="button" class="quick-action-pill" onclick="triggerAIMessage('Office Location and Contact')">Office Location</button>
+                <button type="button" class="quick-action-pill" onclick="triggerAIMessage('How are titles verified?')">Title Verification</button>
             </div>
         </div>
     </div>
 
     <!-- Input Box -->
     <div class="chatbot-input-area">
-        <input type="text" id="chatInput" class="chat-input" placeholder="Ask about plots, prices, approvals..." autocomplete="off">
+        <input type="text" id="chatInput" class="chat-input" placeholder="Type your query regarding projects, plots..." autocomplete="off">
         <button type="button" id="chatSendBtn" class="chat-send-btn" aria-label="Send">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -52,7 +52,7 @@
 </div>
 
 <style>
-/* Embedded resilient styling for AI Assistant & Deliberation Engine */
+/* Embedded resilient styling for Property Advisor & Deliberation Engine */
 .chatbot-pulse-badge {
     position: absolute;
     top: 4px;
@@ -90,7 +90,7 @@
     transform: scale(1.08);
 }
 
-/* AI Deliberation / Searching Card */
+/* Deliberation / Searching Card */
 .ai-research-card {
     background: linear-gradient(135deg, #f0fdf4 0%, #f7fee7 100%) !important;
     border: 1px solid #bbf7d0 !important;
@@ -195,7 +195,7 @@
 </style>
 
 <script>
-// Self-contained Guaranteed AI Thinking & Deliberation Engine
+// Resilient Deliberation Engine
 (function() {
     function initChatbotAI() {
         const trigger = document.getElementById('chatbotTrigger');
@@ -227,7 +227,7 @@
             appendBubble(userMsg, 'user');
             if (input) input.value = '';
 
-            // 2. Insert Visible Multi-Step AI Reasoning & Deliberation Widget
+            // 2. Insert Visible Multi-Step Deliberation Widget
             const thinkingId = 'ai-research-' + Date.now();
             const thinkingCard = document.createElement('div');
             thinkingCard.className = 'chat-bubble bot ai-research-card';
@@ -235,16 +235,16 @@
             thinkingCard.innerHTML = `
                 <div class="ai-research-header">
                     <span class="ai-pulse-dot"></span>
-                    <span class="ai-research-title">99Square AI Advisor Analyzing...</span>
+                    <span class="ai-research-title">99 Square Advisory Processing...</span>
                 </div>
                 <div class="ai-research-steps">
                     <div class="ai-step active" id="${thinkingId}-step1">
                         <span class="step-ico spinner-ico">&#8635;</span>
-                        <span class="step-txt">Searching verified Udupi &amp; Manipal plot catalog...</span>
+                        <span class="step-txt">Accessing Ramohalli &amp; Kengeri project database...</span>
                     </div>
                     <div class="ai-step pending" id="${thinkingId}-step2">
                         <span class="step-ico">&#9675;</span>
-                        <span class="step-txt">Cross-checking 30-year RTC clear titles &amp; RERA records...</span>
+                        <span class="step-txt">Cross-checking approval parameters and title records...</span>
                     </div>
                     <div class="ai-step pending" id="${thinkingId}-step3">
                         <span class="step-ico">&#9675;</span>
@@ -305,7 +305,7 @@
                 messages.scrollTop = messages.scrollHeight;
             }, 1600);
 
-            // Step 3 Completion & Final Answer Reveal after minimum 2400ms total deliberation
+            // Step 3 Completion & Final Answer Reveal after 2400ms
             const apiCall = fetch('/api/chat/', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -328,7 +328,6 @@
                     }
                 }
 
-                // Short 350ms pause to let user visibly appreciate the completed checks
                 setTimeout(() => {
                     const card = document.getElementById(thinkingId);
                     if (card) card.remove();
@@ -336,13 +335,12 @@
                     if (data && data.ok && data.data) {
                         appendBubble(data.data.reply, 'bot', data.data.links, data.data.quick_options);
                     } else {
-                        appendBubble("I'm connecting with our senior land advisors for your query. You can also reach our Udupi desk directly at +91 98765 43210.", 'bot');
+                        appendBubble("Thank you for reaching out to 99 Square Properties. You can contact our advisors directly at 08884980222 or visit our office near Nayara Petrol Bunk, Byrohalli Road, Ramohalli, Bengaluru.", 'bot');
                     }
                 }, 350);
             });
         };
 
-        // Also assign to global window.sendChatMessage so legacy clicks work
         window.sendChatMessage = window.triggerAIMessage;
 
         function appendBubble(text, sender, links = [], quickOptions = []) {
@@ -354,7 +352,7 @@
             if (links && links.length > 0) {
                 html += `<div style="margin-top: 8px; border-top: 1px dashed #cbd5e1; padding-top: 6px;">`;
                 links.forEach(l => {
-                    html += `<div style="margin-top: 4px;"><a href="${l.url}" style="color: #1E7247; font-weight: 600; text-decoration: underline;" target="_blank">&rarr; ${l.label || l.title}</a></div>`;
+                    html += `<div style="margin-top: 4px;"><a href="${l.url}" style="color: #1E7247; font-weight: 600; text-decoration: underline;">&rarr; ${l.label || l.title}</a></div>`;
                 });
                 html += `</div>`;
             }

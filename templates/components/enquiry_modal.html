@@ -3,7 +3,7 @@
     <div class="modal-card">
         <div class="modal-header">
             <div>
-                <h3 style="margin: 0; font-size: 18px; color: #0B3D2E;">Enquire with 99SquareProperties</h3>
+                <h3 style="margin: 0; font-size: 18px; color: #0B3D2E;">Enquire with 99 Square Properties</h3>
                 <div id="modalPropertyTitle" style="font-size: 12px; color: #1E7247; font-weight: 600; margin-top: 4px; display: none;"></div>
             </div>
             <button type="button" class="modal-close-btn" aria-label="Close modal">&times;</button>
@@ -14,7 +14,7 @@
                 
                 <div class="form-group">
                     <label class="form-label">Full Name <span class="req">*</span></label>
-                    <input type="text" name="full_name" class="form-control" placeholder="e.g. Anand Shenoy" required>
+                    <input type="text" name="full_name" class="form-control" placeholder="Enter your full name" required>
                 </div>
 
                 <div class="form-row">
@@ -24,7 +24,7 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label">Phone Number <span class="req">*</span></label>
-                        <input type="tel" name="phone" class="form-control" placeholder="+91 98765 43210" required>
+                        <input type="tel" name="phone" class="form-control" placeholder="08884980222" required>
                     </div>
                 </div>
 
@@ -33,39 +33,36 @@
                         <label class="form-label">Preferred Location <span class="req">*</span></label>
                         <select name="preferred_location" class="form-control" required>
                             <option value="">Select Location</option>
-                            <option value="Manipal">Manipal</option>
-                            <option value="Udupi">Udupi City</option>
-                            <option value="Brahmavar">Brahmavar</option>
-                            <option value="Saligrama">Saligrama</option>
-                            <option value="Karkala">Karkala</option>
-                            <option value="Kaup">Kaup</option>
-                            <option value="Other">Other Udupi Region</option>
+                            <option value="Ramohalli">Ramohalli</option>
+                            <option value="Byrohalli Road">Byrohalli Road</option>
+                            <option value="Bheemanakuppe">Bheemanakuppe</option>
+                            <option value="Kengeri Satellite Town">Kengeri / Satellite Town</option>
+                            <option value="Mysore Road Corridor">Mysore Road Corridor</option>
+                            <option value="Nadaprabhu Kempegowda Layout">Nadaprabhu Kempegowda Layout (NPKL)</option>
+                            <option value="Kumbalgodu">Kumbalgodu</option>
+                            <option value="Other West Bengaluru">Other West Bengaluru Location</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Budget Range <span class="req">*</span></label>
                         <select name="budget" class="form-control" required>
-                            <option value="< ₹ 20 Lakhs">&lt; ₹ 20 Lakhs</option>
-                            <option value="₹ 20 - 40 Lakhs" selected>₹ 20 - 40 Lakhs</option>
-                            <option value="₹ 40 - 60 Lakhs">₹ 40 - 60 Lakhs</option>
-                            <option value="> ₹ 60 Lakhs">&gt; ₹ 60 Lakhs</option>
+                            <option value="< ₹ 25 Lakhs">&lt; ₹ 25 Lakhs</option>
+                            <option value="₹ 25 - 50 Lakhs" selected>₹ 25 &ndash; 50 Lakhs</option>
+                            <option value="₹ 50 - 75 Lakhs">₹ 50 &ndash; 75 Lakhs</option>
+                            <option value="₹ 75 Lakhs - 1 Crore">₹ 75 Lakhs &ndash; 1 Crore</option>
+                            <option value="> ₹ 1 Crore">&gt; ₹ 1 Crore</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">Message / Requirements</label>
-                    <textarea name="message" class="form-control" rows="3" placeholder="Tell us about plot dimensions, preferred orientation, or schedule a site visit..."></textarea>
-                </div>
-
-                <div class="form-group form-checkbox">
-                    <input type="checkbox" id="modalMarketingConsent" name="consent_marketing">
-                    <label for="modalMarketingConsent">Email me new plot listings and property updates (optional)</label>
+                    <textarea name="message" class="form-control" rows="3" placeholder="Tell us about your requirements or preferred site visit date..."></textarea>
                 </div>
 
                 <div id="modalFormError" style="display: none; padding: 10px; border-radius: 4px; background: #fee2e2; color: #dc2626; font-size: 13px; margin-bottom: 15px;"></div>
 
-                <button type="submit" id="modalSubmitBtn" class="btn btn-secondary btn-block">Submit Enquiry & Schedule Call</button>
+                <button type="submit" id="modalSubmitBtn" class="btn btn-secondary btn-block">Submit Enquiry &amp; Schedule Call</button>
             </form>
         </div>
     </div>
@@ -87,7 +84,6 @@ document.addEventListener('DOMContentLoaded', function() {
             const formData = new FormData(modalForm);
             const payload = {};
             formData.forEach((val, key) => payload[key] = val);
-            payload['consent_marketing'] = document.getElementById('modalMarketingConsent').checked;
 
             fetch('/api/enquiries/buyer/', {
                 method: 'POST',
@@ -100,19 +96,20 @@ document.addEventListener('DOMContentLoaded', function() {
             .then(data => {
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Submit Enquiry & Schedule Call';
+
                 if (data.ok) {
-                    window.closeEnquiryModal();
-                    window.showToast("Thank you! Your enquiry has been received. Our advisor will call you shortly.");
+                    alert('Thank you! Your enquiry has been registered. An advisor from 99 Square Properties will contact you shortly.');
+                    document.getElementById('enquiryModal').classList.remove('active');
                     modalForm.reset();
                 } else {
-                    modalError.textContent = data.error || 'Submission error. Please check your inputs.';
+                    modalError.textContent = data.message || 'Please check the required fields.';
                     modalError.style.display = 'block';
                 }
             })
-            .catch(err => {
+            .catch(() => {
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Submit Enquiry & Schedule Call';
-                modalError.textContent = 'Network error. Please call us at +91 98765 43210.';
+                modalError.textContent = 'A network error occurred. Please try again.';
                 modalError.style.display = 'block';
             });
         });

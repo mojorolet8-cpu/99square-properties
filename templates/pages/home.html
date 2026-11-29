@@ -1,375 +1,77 @@
 {% extends 'base.html' %}
 {% load humanize %}
 
-{% block title %}99SquareProperties | Premium Residential Plots & Land Investment | Udupi & Manipal{% endblock %}
-{% block meta_description %}Discover verified residential plots, gated villa layouts, and investment land across Udupi, Manipal, Kaup, and Brahmavar with 100% 30-year RTC verification, DTCP/RERA approvals, and zero brokerage.{% endblock %}
+{% block title %}99 Square Properties | Premier Residential Layouts & Plotted Developments | Bengaluru{% endblock %}
+{% block meta_description %}Verified residential layout plots and land consultancy in Ramohalli, Byrohalli Road, Bheemanakuppe, Kengeri, and West Bengaluru. 100% clear titles, approved layouts, and direct advisory.{% endblock %}
 
 {% block content %}
 <!-- 1. LUXURY HERO SECTION -->
 <section class="luxury-hero">
     <div class="hero-bg-overlay"></div>
     <div class="container hero-content-box">
-        <!-- Live Status Pill -->
+        <!-- Live Status Pill (Zero Emojis) -->
         <div class="hero-status-pill">
             <span class="status-pulse-dot"></span>
-            <span>Coastal Karnataka's #1 Verified Land Portal &bull; 100% Clear Titles</span>
+            <span>West Bengaluru Plotted Developments &bull; Clear Title Land Advisory</span>
         </div>
 
         <h1 class="hero-headline">
-            Where Future Homes<br>
-            <span class="headline-gold-gradient">Begin on Firm Ground.</span>
+            Where Prime Land Meets<br>
+            <span class="headline-gold-gradient">Uncompromised Trust.</span>
         </h1>
         
         <p class="hero-lead-text">
-            Explore handpicked residential plots and RERA-sanctioned gated layouts across <strong>Manipal</strong>, <strong>Udupi City</strong>, <strong>Kaup Coast</strong>, and <strong>Brahmavar</strong>. Every parcel backed by 30-year legal RTC search and zero brokerage.
+            Specialized in verified residential plots, layout developments, and strategic land acquisition across <strong>Ramohalli</strong>, <strong>Byrohalli Road</strong>, <strong>Bheemanakuppe</strong>, and <strong>Kengeri</strong>. Every parcel backed by 30-year revenue search, approved infrastructure, and transparent registration.
         </p>
 
-        <!-- Integrated Search Suite -->
-        <div class="luxury-search-card">
-            <form action="{% url 'plots_list' %}" method="GET" class="luxury-search-form" id="heroSearchForm">
-                <div class="search-field-group">
-                    <label for="heroLocation" class="search-label">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                            <circle cx="12" cy="10" r="3"></circle>
-                        </svg>
-                        Location
-                    </label>
-                    <select name="location" id="heroLocation" class="search-input-field">
-                        <option value="">All Locations (Udupi Region)</option>
-                        <option value="Manipal">Manipal &amp; Tiger Circle</option>
-                        <option value="Udupi">Udupi City &amp; Santhekatte</option>
-                        <option value="Brahmavar">Brahmavar &amp; NH-66</option>
-                        <option value="Kaup">Kaup Coastal Belt</option>
-                        <option value="Saligrama">Saligrama</option>
-                        <option value="Karkala">Karkala</option>
-                    </select>
-                </div>
-
-                <div class="search-field-group">
-                    <label for="heroSize" class="search-label">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                        </svg>
-                        Plot Size
-                    </label>
-                    <select name="size" id="heroSize" class="search-input-field">
-                        <option value="">Any Size</option>
-                        <option value="under_3">&lt; 3 Cents (Compact Villa)</option>
-                        <option value="3_to_6">3 &ndash; 6 Cents (Family Residence)</option>
-                        <option value="6_to_10">6 &ndash; 10 Cents (Spacious Estate)</option>
-                        <option value="above_10">&gt; 10 Cents (Commercial / Layout)</option>
-                    </select>
-                </div>
-
-                <div class="search-field-group">
-                    <label for="heroBudget" class="search-label">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="12" y1="1" x2="12" y2="23"></line>
-                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                        </svg>
-                        Budget
-                    </label>
-                    <select name="budget" id="heroBudget" class="search-input-field">
-                        <option value="">Any Budget</option>
-                        <option value="under_20">&lt; ₹ 20 Lakhs</option>
-                        <option value="20_to_40">₹ 20 &ndash; 40 Lakhs</option>
-                        <option value="40_to_60">₹ 40 &ndash; 60 Lakhs</option>
-                        <option value="above_60">&gt; ₹ 60 Lakhs</option>
-                    </select>
-                </div>
-
-                <button type="submit" class="btn btn-search-submit">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-                    <span>Search Plots</span>
-                </button>
-            </form>
-
-            <!-- Quick Filter Chips -->
-            <div class="quick-filter-row">
-                <span class="quick-filter-label">Quick Search:</span>
-                <div class="quick-filter-chips">
-                    <button type="button" class="hero-chip" onclick="applyHeroQuickFilter('Manipal', '', '')">📍 Manipal (Tiger Circle)</button>
-                    <button type="button" class="hero-chip" onclick="applyHeroQuickFilter('Kaup', '', '')">🏖️ Kaup Beach Corridor</button>
-                    <button type="button" class="hero-chip" onclick="applyHeroQuickFilter('Brahmavar', '', '')">🛣️ Brahmavar NH-66</button>
-                    <button type="button" class="hero-chip" onclick="applyHeroQuickFilter('', '3_to_6', '')">🏡 3-6 Cents Residential</button>
-                    <button type="button" class="hero-chip" onclick="applyHeroQuickFilter('', '', '20_to_40')">💰 ₹20-40 Lakhs</button>
-                </div>
-            </div>
+        <!-- Primary Action Suite -->
+        <div class="hero-action-buttons" style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px;">
+            <a href="{% url 'projects_list' %}" class="btn btn-secondary btn-lg" style="min-width: 190px;">
+                Explore Projects &rarr;
+            </a>
+            <a href="{% url 'buy_enquiry' %}" class="btn btn-primary btn-lg" style="min-width: 190px;">
+                Buyer Enquiry
+            </a>
+            <a href="{% url 'sell_enquiry' %}" class="btn btn-outline-white btn-lg" style="min-width: 190px;">
+                Sell Your Land
+            </a>
         </div>
 
         <!-- Hero Key Trust Metrics -->
         <div class="hero-trust-metrics">
             <div class="metric-card">
                 <div class="metric-number">30+ Yrs</div>
-                <div class="metric-desc">RTC Legal Search</div>
+                <div class="metric-desc">RTC Title Scrutiny</div>
             </div>
             <div class="metric-divider"></div>
             <div class="metric-card">
-                <div class="metric-number">100%</div>
-                <div class="metric-desc">Nil-Encumbrance Form 15</div>
-            </div>
-            <div class="metric-divider"></div>
-            <div class="metric-card">
-                <div class="metric-number">₹0</div>
-                <div class="metric-desc">Direct Developer Pricing</div>
+                <div class="metric-number">BDA / DTCP</div>
+                <div class="metric-desc">Sanctioned Layouts</div>
             </div>
             <div class="metric-divider"></div>
             <div class="metric-card">
                 <div class="metric-number">DGPS</div>
-                <div class="metric-desc">11E Survey Demarcated</div>
+                <div class="metric-desc">Survey Demarcation</div>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-card">
+                <div class="metric-number">Direct</div>
+                <div class="metric-desc">Transparent Pricing</div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- 2. FOUR PILLARS OF ASSURANCE -->
-<section class="section-padding assurance-section">
-    <div class="container">
-        <div class="section-heading-centered">
-            <span class="subheading-badge">Uncompromising Due Diligence</span>
-            <h2 class="section-title">The 99Square 4-Pillar Assurance</h2>
-            <p class="section-subtitle">We eliminate every legal ambiguity, boundary confusion, and broker markup before any plot reaches our catalogue.</p>
-        </div>
-
-        <div class="assurance-grid">
-            <!-- Pillar 1 -->
-            <div class="assurance-card">
-                <div class="assurance-top">
-                    <span class="pillar-num">01</span>
-                    <div class="pillar-icon-box">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                            <path d="m9 12 2 2 4-4"></path>
-                        </svg>
-                    </div>
-                </div>
-                <h3 class="pillar-title">30-Year RTC Legal Scrutiny</h3>
-                <p class="pillar-desc">
-                    Every survey number is verified by empanelled High Court advocates. We supply Nil-Encumbrance Form 15, mutation registers, and clear lineage documents before you pay token advance.
-                </p>
-                <div class="pillar-tag">✓ Zero Litigation Guarantee</div>
-            </div>
-
-            <!-- Pillar 2 -->
-            <div class="assurance-card">
-                <div class="assurance-top">
-                    <span class="pillar-num">02</span>
-                    <div class="pillar-icon-box">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                            <line x1="3" y1="9" x2="21" y2="9"></line>
-                            <line x1="9" y1="21" x2="9" y2="9"></line>
-                        </svg>
-                    </div>
-                </div>
-                <h3 class="pillar-title">DGPS Electronic Demarcation</h3>
-                <p class="pillar-desc">
-                    Boundaries are marked on the ground with reinforced concrete survey corner stones based on government 11E survey sketches. What you inspect is exactly what you register.
-                </p>
-                <div class="pillar-tag">✓ Zero Encroachment Risk</div>
-            </div>
-
-            <!-- Pillar 3 -->
-            <div class="assurance-card">
-                <div class="assurance-top">
-                    <span class="pillar-num">03</span>
-                    <div class="pillar-icon-box">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                        </svg>
-                    </div>
-                </div>
-                <h3 class="pillar-title">Ready Civil Infrastructure</h3>
-                <p class="pillar-desc">
-                    All layouts feature sanctioned 30ft asphalt roads, dedicated MESCOM electrical transformers, concrete roadside drains, and municipal drinking water pipeline connectivity.
-                </p>
-                <div class="pillar-tag">✓ Ready For Immediate Construction</div>
-            </div>
-
-            <!-- Pillar 4 -->
-            <div class="assurance-card">
-                <div class="assurance-top">
-                    <span class="pillar-num">04</span>
-                    <div class="pillar-icon-box">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                            <line x1="16" y1="13" x2="8" y2="13"></line>
-                            <line x1="16" y1="17" x2="8" y2="17"></line>
-                        </svg>
-                    </div>
-                </div>
-                <h3 class="pillar-title">Sub-Registrar Concierge</h3>
-                <p class="pillar-desc">
-                    From agreement drafting, leading nationalized bank mortgage coordination, to deed execution at the Udupi Sub-Registrar office and e-Khata transfer &mdash; our team handles it all.
-                </p>
-                <div class="pillar-tag">✓ End-to-End Registration Support</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- 3. INTERACTIVE LAND APPRECIATION & WEALTH CALCULATOR -->
-<section class="section-padding land-calc-section">
-    <div class="container">
-        <div class="calc-wrapper-card">
-            <div class="calc-intro">
-                <span class="subheading-badge">Smart Investment Engine</span>
-                <h2 class="calc-title">Land Appreciation &amp; Wealth Calculator</h2>
-                <p class="calc-subtitle">
-                    Plotted land in the Udupi-Manipal educational &amp; coastal economic corridor has historically delivered 12% to 18% annual capital appreciation &mdash; consistently outpacing Fixed Deposits and gold.
-                </p>
-                <div class="calc-bullet-points">
-                    <div class="calc-bullet">
-                        <span class="calc-bullet-check">✓</span>
-                        <span>Direct ownership of physical, inflation-hedged freehold land</span>
-                    </div>
-                    <div class="calc-bullet">
-                        <span class="calc-bullet-check">✓</span>
-                        <span>Zero recurring maintenance or depreciation vs built apartments</span>
-                    </div>
-                    <div class="calc-bullet">
-                        <span class="calc-bullet-check">✓</span>
-                        <span>Accelerating demand around Manipal University &amp; NH-66 corridor</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Interactive Calculator Control & Live Dashboard -->
-            <div class="calc-interactive-box">
-                <!-- Controls -->
-                <div class="calc-controls">
-                    <!-- Investment Slider -->
-                    <div class="slider-group">
-                        <div class="slider-header">
-                            <span class="slider-label">Plot Investment Amount:</span>
-                            <span class="slider-value-display" id="invDisplay">₹ 35 Lakhs</span>
-                        </div>
-                        <input type="range" id="invSlider" min="1500000" max="15000000" step="500000" value="3500000" class="calc-range-slider">
-                        <div class="slider-bounds">
-                            <span>₹15 L</span>
-                            <span>₹75 L</span>
-                            <span>₹1.5 Cr</span>
-                        </div>
-                    </div>
-
-                    <!-- Horizon Slider -->
-                    <div class="slider-group">
-                        <div class="slider-header">
-                            <span class="slider-label">Holding Horizon:</span>
-                            <span class="slider-value-display" id="yearsDisplay">5 Years</span>
-                        </div>
-                        <input type="range" id="yearsSlider" min="1" max="10" step="1" value="5" class="calc-range-slider">
-                        <div class="slider-bounds">
-                            <span>1 Year</span>
-                            <span>5 Years</span>
-                            <span>10 Years</span>
-                        </div>
-                    </div>
-
-                    <!-- Growth Rate Toggle -->
-                    <div class="growth-rate-selector">
-                        <label class="slider-label" style="display:block; margin-bottom:8px;">Growth Corridor Scenario:</label>
-                        <div class="growth-btn-group">
-                            <button type="button" class="growth-toggle-btn active" data-rate="0.14" onclick="selectGrowthRate(this, 0.14)">
-                                <strong>Manipal Prime</strong>
-                                <span>14% p.a.</span>
-                            </button>
-                            <button type="button" class="growth-toggle-btn" data-rate="0.11" onclick="selectGrowthRate(this, 0.11)">
-                                <strong>Steady Residential</strong>
-                                <span>11% p.a.</span>
-                            </button>
-                            <button type="button" class="growth-toggle-btn" data-rate="0.18" onclick="selectGrowthRate(this, 0.18)">
-                                <strong>Highway Expansion</strong>
-                                <span>18% p.a.</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Dynamic Output Display Card -->
-                <div class="calc-results-card">
-                    <div class="result-headline-group">
-                        <span class="result-label">Projected Land Valuation</span>
-                        <div class="result-highlight-val" id="futureValDisplay">₹ 67,39,000</div>
-                        <span class="result-gain-badge" id="gainBadge">+₹ 32.39 L Estimated Capital Gain</span>
-                    </div>
-
-                    <!-- Visual Comparison Bar -->
-                    <div class="asset-comparison-grid">
-                        <div class="asset-bar-item land-bar">
-                            <div class="asset-name">Land Plot (At <span id="currentRateTxt">14%</span>)</div>
-                            <div class="asset-val" id="landValTxt">₹ 67.4 L</div>
-                        </div>
-                        <div class="asset-bar-item gold-bar">
-                            <div class="asset-name">Gold (At 9.0%)</div>
-                            <div class="asset-val" id="goldValTxt">₹ 53.9 L</div>
-                        </div>
-                        <div class="asset-bar-item fd-bar">
-                            <div class="asset-name">Bank FD (At 6.5%)</div>
-                            <div class="asset-val" id="fdValTxt">₹ 47.9 L</div>
-                        </div>
-                    </div>
-
-                    <div class="calc-cta-row">
-                        <a href="{% url 'plots_list' %}" class="btn btn-secondary btn-block" id="calcPlotsLink">
-                            Browse Verified Plots in This Range &rarr;
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- 4. FEATURED VERIFIED PLOTS WITH LOCATION TABS -->
-<section class="section-padding featured-plots-section">
-    <div class="container">
-        <div class="section-header-modern">
-            <div>
-                <span class="subheading-badge">Handpicked Listings</span>
-                <h2 class="section-title">Featured Land Plots</h2>
-                <p class="section-subtitle">Legally vetted residential and commercial sites ready for registration in prime growth hubs.</p>
-            </div>
-            <a href="{% url 'plots_list' %}" class="btn btn-outline">Explore All Plots &rarr;</a>
-        </div>
-
-        <!-- Interactive Location Tabs for Instant Client Filtering -->
-        <div class="location-tabs-bar">
-            <button type="button" class="loc-tab-btn active" onclick="filterHomePlots('all', this)">All Regions</button>
-            <button type="button" class="loc-tab-btn" onclick="filterHomePlots('Manipal', this)">Manipal</button>
-            <button type="button" class="loc-tab-btn" onclick="filterHomePlots('Udupi', this)">Udupi City</button>
-            <button type="button" class="loc-tab-btn" onclick="filterHomePlots('Brahmavar', this)">Brahmavar</button>
-            <button type="button" class="loc-tab-btn" onclick="filterHomePlots('Kaup', this)">Kaup Coast</button>
-        </div>
-
-        <div class="property-grid" id="homePlotsGrid">
-            {% for property in featured_plots %}
-                <div class="home-plot-item" data-location="{{ property.locality|default:property.location }}">
-                    {% include 'components/property_card.html' with property=property %}
-                </div>
-            {% empty %}
-                <p class="no-results-msg">No featured plots found at this time.</p>
-            {% endfor %}
-        </div>
-    </div>
-</section>
-
-<!-- 5. MASTER-PLANNED PROJECTS SHOWCASE -->
+<!-- 2. PROJECTS ADDED BY ADMIN -->
 <section class="section-padding bg-cream">
     <div class="container">
         <div class="section-header-modern">
             <div>
-                <span class="subheading-badge">Sanctioned Gated Layouts</span>
-                <h2 class="section-title">Signature Community Layouts</h2>
-                <p class="section-subtitle">Fully developed plotted townships with asphalt roads, street lighting, and dedicated civic amenities.</p>
+                <span class="subheading-badge">Featured Developments</span>
+                <h2 class="section-title">Our Layout Projects</h2>
+                <p class="section-subtitle">Thoughtfully planned residential layouts in fast-growing corridors across Ramohalli, Byrohalli, and West Bengaluru.</p>
             </div>
-            <a href="{% url 'projects_list' %}" class="btn btn-primary">All Projects &rarr;</a>
+            <a href="{% url 'projects_list' %}" class="btn btn-outline">View All Projects &rarr;</a>
         </div>
 
         <div class="projects-master-grid">
@@ -397,8 +99,8 @@
                     <!-- Plot Availability Progress Bar -->
                     <div class="project-inventory-bar">
                         <div class="inventory-labels">
-                            <span class="avail-text"><strong>{{ project.available_plots }}</strong> Plots Available</span>
-                            <span class="total-text">{{ project.total_plots }} Total Sites</span>
+                            <span class="avail-text"><strong>{{ project.available_plots }}</strong> Available Sites</span>
+                            <span class="total-text">{{ project.total_plots }} Total Layout Sites</span>
                         </div>
                         <div class="progress-track">
                             <div class="progress-fill" style="width: {% widthratio project.available_plots project.total_plots 100 %}%;"></div>
@@ -407,77 +109,201 @@
 
                     <!-- Amenities Tags -->
                     <div class="project-amenity-tags">
-                        {% for feat in project.features|slice:":3" %}
-                        <span class="amenity-chip">✓ {{ feat }}</span>
+                        {% for feat in project.features|slice:":4" %}
+                        <span class="amenity-chip">&bull; {{ feat }}</span>
+                        {% empty %}
+                        <span class="amenity-chip">&bull; 30ft Asphalt Roads</span>
+                        <span class="amenity-chip">&bull; Electricity Supply</span>
+                        <span class="amenity-chip">&bull; Water Pipeline</span>
                         {% endfor %}
                     </div>
 
                     <div class="project-actions-row">
-                        <a href="{% url 'project_detail' project.slug %}" class="btn btn-secondary btn-sm">View Layout Sites &rarr;</a>
-                        <button type="button" class="btn btn-outline btn-sm" data-open-enquiry data-prop-title="{{ project.name }}">Layout Brochure</button>
+                        <a href="{% url 'project_detail' project.slug %}" class="btn btn-secondary btn-sm">View Project Details &rarr;</a>
+                        <button type="button" class="btn btn-outline btn-sm" data-open-enquiry data-prop-title="{{ project.name }}">Request Brochure</button>
                     </div>
                 </div>
+            </div>
+            {% empty %}
+            <div style="grid-column: 1 / -1; text-align: center; padding: 50px 20px; background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0;">
+                <h3 style="color: #0B3D2E; font-size: 20px; margin-bottom: 8px;">Projects Being Updated</h3>
+                <p style="color: #64748b; font-size: 14px; max-width: 500px; margin: 0 auto 20px;">The administration team is currently onboarding new residential layouts. Connect with our advisory desk for upcoming pre-launch opportunities.</p>
+                <a href="{% url 'buy_enquiry' %}" class="btn btn-primary">Submit Buyer Enquiry &rarr;</a>
             </div>
             {% endfor %}
         </div>
     </div>
 </section>
 
-<!-- 6. AUTHENTIC PHYSICAL GROUND PRESENCE (Udupi Local Footprint) -->
+<!-- 3. THE 99 SQUARE FOUR-PILLAR ASSURANCE -->
+<section class="section-padding assurance-section">
+    <div class="container">
+        <div class="section-heading-centered">
+            <span class="subheading-badge">Uncompromising Due Diligence</span>
+            <h2 class="section-title">The 99 Square Assurance</h2>
+            <p class="section-subtitle">Every property undergoes systematic legal scrutiny, physical ground validation, and revenue documentation before onboarding.</p>
+        </div>
+
+        <div class="assurance-grid">
+            <!-- Pillar 1 -->
+            <div class="assurance-card">
+                <div class="assurance-top">
+                    <span class="pillar-num">01</span>
+                    <div class="pillar-icon-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="pillar-title">30-Year RTC Legal Scrutiny</h3>
+                <p class="pillar-desc">
+                    Comprehensive title search reports from legal counsel verifying Bhoomi revenue records, Form 15 Nil-Encumbrance Certificates, and clean succession pedigree.
+                </p>
+                <div class="pillar-tag">Clear Marketable Titles</div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="assurance-card">
+                <div class="assurance-top">
+                    <span class="pillar-num">02</span>
+                    <div class="pillar-icon-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="3" y1="9" x2="21" y2="9"></line>
+                            <line x1="9" y1="21" x2="9" y2="9"></line>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="pillar-title">DGPS Electronic Demarcation</h3>
+                <p class="pillar-desc">
+                    Boundaries are identified on ground through licensed survey sketches and concrete boundary stones, preventing border overlaps and encroachment risks.
+                </p>
+                <div class="pillar-tag">Accurate Ground Survey</div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="assurance-card">
+                <div class="assurance-top">
+                    <span class="pillar-num">03</span>
+                    <div class="pillar-icon-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="pillar-title">Sanctioned Infrastructure</h3>
+                <p class="pillar-desc">
+                    Plotted layouts feature sanctioned 30ft asphalt/concrete road connectivity, stormwater drains, dedicated BESCOM electrical lines, and water connections.
+                </p>
+                <div class="pillar-tag">Ready For Construction</div>
+            </div>
+
+            <!-- Pillar 4 -->
+            <div class="assurance-card">
+                <div class="assurance-top">
+                    <span class="pillar-num">04</span>
+                    <div class="pillar-icon-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="pillar-title">Sub-Registrar Conveyance</h3>
+                <p class="pillar-desc">
+                    Complete guidance through agreement drafting, stamp duty assessment, nationalized bank loan approvals, Sub-Registrar execution, and e-Khata transfer.
+                </p>
+                <div class="pillar-tag">End-to-End Registration</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. REAL OFFICE LOCATION & FIELD SUPPORT (Ramohalli / Kengeri / Bengaluru) -->
 <section class="section-padding ground-presence-section">
     <div class="container">
         <div class="ground-presence-split">
             <div class="ground-info-col">
-                <span class="subheading-badge">Real Ground Presence</span>
-                <h2 class="section-title">Meet Our Local Ground Team in Udupi</h2>
+                <span class="subheading-badge">Physical Office &amp; Ground Presence</span>
+                <h2 class="section-title">Visit Our Ramohalli Office</h2>
                 <p class="ground-lead">
-                    Unlike faceless national portals and lead brokers, 99SquareProperties is an authentic ground enterprise located directly on Court Road, Udupi &mdash; minutes from the Sub-Registrar and Taluk revenue offices.
+                    99 Square Properties operates directly out of West Bengaluru on Byrohalli Road, Ramohalli. Our team provides in-person title scrutiny, layout blueprints, and accompanied ground visits.
                 </p>
 
                 <div class="presence-points-grid">
                     <div class="presence-card">
-                        <div class="presence-icon">🏢</div>
+                        <div class="presence-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E7247" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
                         <div>
-                            <h4>Walk-In Advisory Office</h4>
-                            <p>Court Road, Udupi &mdash; Walk in for title file review, coffee, and layout survey consultations.</p>
+                            <h4>Prime Location</h4>
+                            <p>Near Nayara Petrol Bunk, Byrohalli Road, Ramohalli, Kengeri Hobli, Bengaluru - 560074.</p>
                         </div>
                     </div>
                     <div class="presence-card">
-                        <div class="presence-icon">🚗</div>
+                        <div class="presence-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E7247" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </div>
                         <div>
-                            <h4>Complimentary Site Visits</h4>
-                            <p>Direct accompanied vehicle pickup from Manipal Tiger Circle or Udupi Railway Station.</p>
+                            <h4>Direct Phone Advisory</h4>
+                            <p>Call our senior consultants directly at 08884980222 for appointment scheduling.</p>
                         </div>
                     </div>
                     <div class="presence-card">
-                        <div class="presence-icon">📐</div>
+                        <div class="presence-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E7247" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="9" y1="3" x2="9" y2="21"></line>
+                            </svg>
+                        </div>
                         <div>
-                            <h4>Licensed 11E Surveyors</h4>
-                            <p>DGPS boundary verification carried out on-site before executing sale agreements.</p>
+                            <h4>High-Growth Corridor</h4>
+                            <p>Serving Ramohalli, Byrohalli, Bheemanakuppe, Kengeri, and Kempegowda Layout (NPKL).</p>
                         </div>
                     </div>
                     <div class="presence-card">
-                        <div class="presence-icon">📜</div>
+                        <div class="presence-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E7247" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                        </div>
                         <div>
-                            <h4>High Court Legal Council</h4>
-                            <p>Independent title search reports provided with registered Nil-Encumbrance Form 15.</p>
+                            <h4>Title Documentation Desk</h4>
+                            <p>In-person review of revenue RTC sketches, mutation registers, and approved layout sanctions.</p>
                         </div>
                     </div>
                 </div>
 
-                <div class="ground-actions">
-                    <a href="{% url 'contact' %}" class="btn btn-primary">Visit Our Udupi Office &rarr;</a>
-                    <a href="tel:{{ COMPANY_PHONE }}" class="btn btn-outline">Call Advisor: {{ COMPANY_PHONE }}</a>
+                <div class="ground-actions" style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <a href="{{ COMPANY_MAPS_URL }}" target="_blank" rel="noopener" class="btn btn-primary">
+                        Get Google Maps Directions &rarr;
+                    </a>
+                    <a href="tel:{{ COMPANY_PHONE }}" class="btn btn-outline">
+                        Call: {{ COMPANY_PHONE }}
+                    </a>
+                    <a href="{% url 'contact' %}" class="btn btn-secondary">
+                        Contact Page
+                    </a>
                 </div>
             </div>
 
             <div class="ground-visual-col">
                 <div class="ground-image-card">
-                    <img src="/static/images/layout_road.jpg" alt="Ground verified plotted development in Udupi" class="ground-img">
+                    <img src="/static/images/layout_road.jpg" alt="Plotted layout development in Ramohalli Bengaluru" class="ground-img">
                     <div class="ground-floating-card">
                         <div class="badge-label">Ground Verified</div>
-                        <div class="badge-title">Sy. No. &amp; Boundary Demarcated on Site</div>
-                        <div class="badge-sub">Ready for Immediate Sub-Registrar Conveyance</div>
+                        <div class="badge-title">99 Square Properties</div>
+                        <div class="badge-sub">Near Nayara Petrol Bunk, Byrohalli Road, Ramohalli, Bengaluru - 560074</div>
                     </div>
                 </div>
             </div>
@@ -485,185 +311,75 @@
     </div>
 </section>
 
-<!-- 7. REAL CLIENT EXPERIENCES & STORIES -->
-<section class="section-padding bg-cream">
-    <div class="container">
-        <div class="section-heading-centered">
-            <span class="subheading-badge">Verified Testimonials</span>
-            <h2 class="section-title">Trusted by Doctors, NRI Investors &amp; Local Families</h2>
-            <p class="section-subtitle">Genuine experiences from clients who bought or listed verified land through 99SquareProperties.</p>
-        </div>
-
-        <div class="testimonials-grid">
-            <!-- Review 1 -->
-            <div class="testimonial-card">
-                <div class="stars-row">★★★★★</div>
-                <blockquote class="testimonial-quote">
-                    &ldquo;Finding clear-title residential land in Manipal without partition entanglements was our primary concern. 99Square gave us a 30-year RTC search report within 48 hours and handled the Sub-Registrar registration seamlessly. We have already commenced foundation work.&rdquo;
-                </blockquote>
-                <div class="client-info">
-                    <div class="client-avatar">AA</div>
-                    <div>
-                        <strong class="client-name">Dr. Ashok Adiga</strong>
-                        <span class="client-role">Professor, KMC Manipal &bull; Buyer, 6 Cents Villa Plot</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Review 2 -->
-            <div class="testimonial-card">
-                <div class="stars-row">★★★★★</div>
-                <blockquote class="testimonial-quote">
-                    &ldquo;We owned 10 cents of converted land in Brahmavar that we wanted to sell without dealing with unverified brokers. 99Square verified our documents, photographed the site, and connected us with an authentic family buyer in 3 weeks. Complete transparency on price and zero commission cuts.&rdquo;
-                </blockquote>
-                <div class="client-info">
-                    <div class="client-avatar">SN</div>
-                    <div>
-                        <strong class="client-name">Sujata Nayak</strong>
-                        <span class="client-role">Resident of Brahmavar &bull; Verified Landowner</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Review 3 -->
-            <div class="testimonial-card">
-                <div class="stars-row">★★★★★</div>
-                <blockquote class="testimonial-quote">
-                    &ldquo;Being based in Dubai, purchasing land in India usually requires multiple trips. 99Square provided GPS coordinates, video inspection of the asphalt road, and coordinated with our bank for loan approval. The deed was registered with zero friction.&rdquo;
-                </blockquote>
-                <div class="client-info">
-                    <div class="client-avatar">GB</div>
-                    <div>
-                        <strong class="client-name">Gururaj Bhat</strong>
-                        <span class="client-role">Civil Engineer, Dubai &bull; Investor, Coastal Palms</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- 8. HIGH-CONVERTING BUY / SELL CTA STRIP -->
+<!-- 5. BUY / SELL CTA STRIP -->
 <section class="container" style="margin-bottom: 70px;">
     <div class="luxury-cta-banner">
         <div class="cta-banner-content">
             <span class="cta-badge">Have Land To Buy or Sell?</span>
-            <h2 class="cta-title">Connect with Our Udupi Land Desk Today</h2>
-            <p class="cta-desc">Whether you are searching for an ideal residential plot or looking to list land for genuine buyers, our senior advisors are ready to assist.</p>
+            <h2 class="cta-title">Connect with Our Property Advisory Desk</h2>
+            <p class="cta-desc">Whether you are seeking a residential layout plot for construction or wishing to list land with genuine buyers, our experienced team provides verified guidance.</p>
         </div>
         <div class="cta-banner-actions">
-            <a href="{% url 'buy_enquiry' %}" class="btn btn-accent btn-lg">Looking to Buy &rarr;</a>
+            <a href="{% url 'buy_enquiry' %}" class="btn btn-accent btn-lg">Buyer Enquiry &rarr;</a>
             <a href="{% url 'sell_enquiry' %}" class="btn btn-outline-white btn-lg">Sell Your Land</a>
         </div>
     </div>
 </section>
 
-<!-- 9. FREQUENTLY ASKED QUESTIONS -->
+<!-- 6. FREQUENTLY ASKED QUESTIONS -->
 <section class="section-padding bg-light" style="border-top: 1px solid #e2e8f0;">
     <div class="container">
         <div class="section-heading-centered" style="margin-bottom: 35px;">
             <span class="subheading-badge">Instant Clarity</span>
             <h2 class="section-title">Frequently Asked Questions</h2>
-            <p class="section-subtitle">Need instant answers? Click any topic below or ask our 24/7 AI Land Advisor at the bottom right.</p>
+            <p class="section-subtitle">Common queries regarding land purchasing, title documentation, and selling property in West Bengaluru.</p>
         </div>
 
         <div class="faq-accordion-container">
-            {% for faq in faqs %}
             <div class="faq-item">
                 <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
-                    <span>{{ faq.question }}</span>
+                    <span>What areas do 99 Square Properties operate in?</span>
                     <span class="faq-toggle-ico">+</span>
                 </button>
                 <div class="faq-answer-panel">
-                    <p>{{ faq.answer }}</p>
+                    <p>We primarily operate across the West Bengaluru corridor, including Ramohalli, Byrohalli Road, Bheemanakuppe, Kengeri Hobli, Kumbalgodu, and the Nadaprabhu Kempegowda Layout (NPKL) belt.</p>
                 </div>
             </div>
-            {% endfor %}
+
+            <div class="faq-item">
+                <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
+                    <span>How are titles verified before layout onboarding?</span>
+                    <span class="faq-toggle-ico">+</span>
+                </button>
+                <div class="faq-answer-panel">
+                    <p>Every parcel undergoes systematic legal scrutiny by independent counsel. We inspect 30-year RTC records on Bhoomi, Nil-Encumbrance Certificates (Form 15), converted land orders, and certified survey sketches before onboarding.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
+                    <span>Can I visit the physical office and schedule a site visit?</span>
+                    <span class="faq-toggle-ico">+</span>
+                </button>
+                <div class="faq-answer-panel">
+                    <p>Yes. Our office is located near Nayara Petrol Bunk on Byrohalli Road, Ramohalli, Bengaluru. You can walk in during office hours or call 08884980222 to schedule an accompanied site visit to any of our layout projects.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
+                    <span>How can landowners list property for sale?</span>
+                    <span class="faq-toggle-ico">+</span>
+                </button>
+                <div class="faq-answer-panel">
+                    <p>Landowners can submit their property details via our Seller Enquiry page or visit our office. Our verification desk will review documentation and connect you with qualified buyers with complete transparency.</p>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- Embedded Interactive Scripts for Home Page Features -->
 <script>
-// 1. Quick Search Filter Pill Handler
-function applyHeroQuickFilter(loc, size, budget) {
-    if (loc) document.getElementById('heroLocation').value = loc;
-    if (size) document.getElementById('heroSize').value = size;
-    if (budget) document.getElementById('heroBudget').value = budget;
-    document.getElementById('heroSearchForm').submit();
-}
-
-// 2. Client-side Instant Filter for Featured Plots
-function filterHomePlots(locationKey, btnEl) {
-    // Update active tab button
-    document.querySelectorAll('.loc-tab-btn').forEach(b => b.classList.remove('active'));
-    if (btnEl) btnEl.classList.add('active');
-
-    const items = document.querySelectorAll('.home-plot-item');
-    items.forEach(item => {
-        const itemLoc = (item.getAttribute('data-location') || '').toLowerCase();
-        if (locationKey === 'all') {
-            item.style.display = 'block';
-        } else {
-            if (itemLoc.includes(locationKey.toLowerCase())) {
-                item.style.display = 'block';
-            } else {
-                item.style.display = 'none';
-            }
-        }
-    });
-}
-
-// 3. Interactive Land Appreciation Calculator Logic
-let currentGrowthRate = 0.14;
-
-function selectGrowthRate(btn, rate) {
-    document.querySelectorAll('.growth-toggle-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentGrowthRate = rate;
-    document.getElementById('currentRateTxt').innerText = (rate * 100) + '%';
-    recalculateLandAppreciation();
-}
-
-function recalculateLandAppreciation() {
-    const invInput = document.getElementById('invSlider');
-    const yearsInput = document.getElementById('yearsSlider');
-    if (!invInput || !yearsInput) return;
-
-    const principal = parseFloat(invInput.value) || 3500000;
-    const years = parseInt(yearsInput.value) || 5;
-
-    // Display formatted inputs
-    const invLakhs = (principal / 100000).toFixed(1).replace('.0', '');
-    document.getElementById('invDisplay').innerText = `₹ ${invLakhs} Lakhs`;
-    document.getElementById('yearsDisplay').innerText = `${years} Year${years > 1 ? 's' : ''}`;
-
-    // Compound Calculations: FV = P * (1 + r)^t
-    const landFV = principal * Math.pow((1 + currentGrowthRate), years);
-    const goldFV = principal * Math.pow((1 + 0.09), years);
-    const fdFV = principal * Math.pow((1 + 0.065), years);
-
-    const gain = landFV - principal;
-
-    // Format Values
-    document.getElementById('futureValDisplay').innerText = '₹ ' + Math.round(landFV).toLocaleString('en-IN');
-    document.getElementById('gainBadge').innerText = `+₹ ${(gain / 100000).toFixed(2)} Lakhs Capital Gain`;
-    document.getElementById('landValTxt').innerText = `₹ ${(landFV / 100000).toFixed(1)} L`;
-    document.getElementById('goldValTxt').innerText = `₹ ${(goldFV / 100000).toFixed(1)} L`;
-    document.getElementById('fdValTxt').innerText = `₹ ${(fdFV / 100000).toFixed(1)} L`;
-
-    // Update CTA link
-    const link = document.getElementById('calcPlotsLink');
-    if (link) {
-        let budgetParam = 'under_20';
-        if (principal >= 6000000) budgetParam = 'above_60';
-        else if (principal >= 4000000) budgetParam = '40_to_60';
-        else if (principal >= 2000000) budgetParam = '20_to_40';
-        link.href = `/plots/?budget=${budgetParam}`;
-    }
-}
-
-// 4. FAQ Accordion Toggle
 function toggleFaq(btn) {
     const item = btn.parentElement;
     const isOpen = item.classList.contains('active');
@@ -672,14 +388,5 @@ function toggleFaq(btn) {
         item.classList.add('active');
     }
 }
-
-// Initialise on load
-document.addEventListener('DOMContentLoaded', function() {
-    const invSlider = document.getElementById('invSlider');
-    const yearsSlider = document.getElementById('yearsSlider');
-    if (invSlider) invSlider.addEventListener('input', recalculateLandAppreciation);
-    if (yearsSlider) yearsSlider.addEventListener('input', recalculateLandAppreciation);
-    recalculateLandAppreciation();
-});
 </script>
 {% endblock %}

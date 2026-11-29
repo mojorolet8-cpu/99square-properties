@@ -1,13 +1,15 @@
 {% extends 'base.html' %}
 
-{% block title %}Our Layout Projects | 99SquareProperties{% endblock %}
+{% block title %}Our Layout Projects | 99 Square Properties | Bengaluru{% endblock %}
+{% block meta_description %}Explore verified residential plotted layout projects managed by 99 Square Properties in Ramohalli, Byrohalli, and West Bengaluru.{% endblock %}
 
 {% block content %}
 <div class="container" style="padding-top: 40px; padding-bottom: 70px;">
     <!-- Page Header -->
     <div style="text-align: center; max-width: 750px; margin: 0 auto 50px;">
-        <h1 style="font-size: 36px; color: #0B3D2E; margin-bottom: 12px;">Our Projects</h1>
-        <p style="color: #64748b; font-size: 16px;">Thoughtfully planned plotted layouts in prime locations across Udupi, Manipal, Brahmavar and Saligrama.</p>
+        <span style="background: #e6f4ea; color: #1E7247; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase;">Plotted Communities</span>
+        <h1 style="font-size: 36px; color: #0B3D2E; margin: 12px 0 14px;">Our Layout Projects</h1>
+        <p style="color: #64748b; font-size: 16px;">Thoughtfully planned residential layouts with wide asphalt roads, electricity transformers, and clear title documentation across Ramohalli, Byrohalli, and West Bengaluru.</p>
     </div>
 
     <!-- Project Cards Grid -->
@@ -26,20 +28,30 @@
                     <span>{{ project.location }} &bull; <strong>{{ project.available_plots }}</strong> plots available out of {{ project.total_plots }} total</span>
                 </div>
                 
-                <p style="color: #475569; font-size: 14px; margin: 12px 0;">{{ project.description }}</p>
+                <p style="color: #475569; font-size: 14px; margin: 12px 0; line-height: 1.6;">{{ project.description }}</p>
 
-                <h4 style="font-size: 13px; text-transform: uppercase; color: #64748b; margin-top: 8px;">Key Amenities & Utilities</h4>
+                <h4 style="font-size: 12.5px; text-transform: uppercase; color: #64748b; margin-top: 10px; font-weight: 700; letter-spacing: 0.5px;">Key Amenities &amp; Sanctions</h4>
                 <ul class="project-features-list">
                     {% for feat in project.features %}
-                    <li><span style="color: #1E7247; font-weight: bold;">&check;</span> {{ feat }}</li>
+                    <li><span style="color: #1E7247; font-weight: bold;">&bull;</span> {{ feat }}</li>
+                    {% empty %}
+                    <li><span style="color: #1E7247; font-weight: bold;">&bull;</span> 30ft Asphalt Connectivity</li>
+                    <li><span style="color: #1E7247; font-weight: bold;">&bull;</span> Electricity Lines</li>
+                    <li><span style="color: #1E7247; font-weight: bold;">&bull;</span> Stormwater Drainage</li>
                     {% endfor %}
                 </ul>
 
-                <div style="display: flex; gap: 12px; margin-top: 16px;">
-                    <a href="{% url 'project_detail' project.slug %}" class="btn btn-secondary">View Project & Plots &rarr;</a>
-                    <button type="button" class="btn btn-outline" data-open-enquiry data-prop-title="{{ project.name }}">Enquire Project</button>
+                <div style="display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap;">
+                    <a href="{% url 'project_detail' project.slug %}" class="btn btn-secondary">View Project Details &rarr;</a>
+                    <button type="button" class="btn btn-outline" data-open-enquiry data-prop-title="{{ project.name }}">Request Brochure</button>
                 </div>
             </div>
+        </div>
+        {% empty %}
+        <div style="text-align: center; padding: 60px 20px; background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0;">
+            <h3 style="color: #0B3D2E; font-size: 20px; margin-bottom: 8px;">Projects Being Added</h3>
+            <p style="color: #64748b; font-size: 14px; max-width: 500px; margin: 0 auto 20px;">The administration is currently preparing documentation for upcoming residential layout projects in Ramohalli and Kengeri.</p>
+            <a href="{% url 'buy_enquiry' %}" class="btn btn-primary">Submit Buyer Enquiry &rarr;</a>
         </div>
         {% endfor %}
     </div>
