@@ -6,6 +6,26 @@
     <span class="chatbot-pulse-badge" title="Advisor Online"></span>
 </div>
 
+<!-- Proactive Greeting Teaser Bubble (Attracts visitors to click) -->
+<div id="chatbotTeaser" class="chatbot-teaser" onclick="window.openChatbot(event)" title="Click to chat with 99 Square Advisor">
+    <button type="button" class="teaser-close-btn" onclick="window.dismissChatbotTeaser(event)" aria-label="Dismiss message">&times;</button>
+    <div class="teaser-inner">
+        <div class="teaser-avatar-col">
+            <div class="teaser-avatar">
+                <span class="teaser-online-dot"></span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7247" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+            </div>
+        </div>
+        <div class="teaser-body-col">
+            <div class="teaser-sender">Property Advisory Desk</div>
+            <div class="teaser-message">Looking for verified layout plots in West Bengaluru? Tap here &mdash; I&rsquo;m here to assist you!</div>
+            <div class="teaser-tap-action">Start conversation &rarr;</div>
+        </div>
+    </div>
+</div>
+
 <!-- Chatbot Popup Window -->
 <div id="chatbotWindow" class="chatbot-window">
     <!-- Chat Header -->
@@ -236,7 +256,148 @@
     color: #0F172A !important;
 }
 
+/* Proactive Chatbot Teaser Bubble */
+.chatbot-teaser {
+    position: fixed;
+    bottom: 24px;
+    right: 92px;
+    width: 290px;
+    max-width: calc(100vw - 110px);
+    background: #FDFBF7;
+    border: 1px solid #E6E1D5;
+    border-left: 4px solid #1E7247;
+    border-radius: 14px;
+    box-shadow: 0 12px 36px rgba(11, 61, 46, 0.2), 0 2px 8px rgba(0, 0, 0, 0.04);
+    padding: 12px 14px 12px 12px;
+    cursor: pointer;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px) scale(0.96);
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s;
+}
+
+.chatbot-teaser.teaser-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.chatbot-teaser.teaser-hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(10px) scale(0.96) !important;
+    pointer-events: none;
+}
+
+.chatbot-teaser:hover {
+    box-shadow: 0 16px 42px rgba(11, 61, 46, 0.26);
+    transform: translateY(-2px);
+}
+
+.teaser-inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.teaser-avatar-col {
+    flex-shrink: 0;
+}
+
+.teaser-avatar {
+    width: 36px;
+    height: 36px;
+    background: #edf7f1;
+    border: 1px solid #ccebd9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.teaser-online-dot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border: 2px solid #FDFBF7;
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(34, 197, 94, 0.8);
+}
+
+.teaser-body-col {
+    flex: 1;
+    min-width: 0;
+}
+
+.teaser-sender {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #1E7247;
+    margin-bottom: 2px;
+}
+
+.teaser-message {
+    font-size: 12.5px;
+    color: #1e293b;
+    line-height: 1.45;
+    font-family: var(--font-heading, 'EB Garamond', serif);
+    font-weight: 500;
+}
+
+.teaser-tap-action {
+    font-size: 11px;
+    font-weight: 700;
+    color: #C5A059;
+    margin-top: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.teaser-close-btn {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    background: transparent;
+    border: none;
+    font-size: 16px;
+    line-height: 1;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition: color 0.15s;
+}
+
+.teaser-close-btn:hover {
+    color: #0B3D2E;
+}
+
 @media (max-width: 768px) {
+    .chatbot-teaser {
+        bottom: 74px !important;
+        right: 16px !important;
+        left: auto !important;
+        width: 275px !important;
+        max-width: calc(100vw - 32px) !important;
+        padding: 10px 12px 10px 10px !important;
+        border-radius: 12px !important;
+    }
+    .teaser-avatar {
+        width: 32px !important;
+        height: 32px !important;
+    }
+    .teaser-message {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+    }
     .chatbot-trigger {
         bottom: max(16px, env(safe-area-inset-bottom)) !important;
         right: 16px !important;
@@ -265,11 +426,27 @@ window.openChatbot = function(e) {
     if (e && e.stopPropagation) e.stopPropagation();
     const win = document.getElementById('chatbotWindow');
     const inp = document.getElementById('chatInput');
+    const teaser = document.getElementById('chatbotTeaser');
+    if (teaser) {
+        teaser.classList.add('teaser-hidden');
+    }
     if (win) {
         win.classList.add('is-open');
         win.style.display = 'flex';
         if (inp) setTimeout(() => inp.focus(), 150);
     }
+};
+
+window.dismissChatbotTeaser = function(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (e && e.stopPropagation) e.stopPropagation();
+    const teaser = document.getElementById('chatbotTeaser');
+    if (teaser) {
+        teaser.classList.add('teaser-hidden');
+    }
+    try {
+        sessionStorage.setItem('99sq_teaser_dismissed', '1');
+    } catch(err){}
 };
 
 window.closeChatbot = function(e) {
@@ -462,6 +639,19 @@ window.toggleChatbot = function(e) {
                 }
             };
         }
+
+        // Proactive Greeting Teaser (Shows politely after 2.2s to attract visitors)
+        setTimeout(function() {
+            try {
+                if (sessionStorage.getItem('99sq_teaser_dismissed') === '1') return;
+            } catch(e){}
+            const win = document.getElementById('chatbotWindow');
+            if (win && (win.classList.contains('is-open') || win.style.display === 'flex')) return;
+            const teaser = document.getElementById('chatbotTeaser');
+            if (teaser) {
+                teaser.classList.add('teaser-visible');
+            }
+        }, 2200);
     }
 
     if (document.readyState === 'loading') {
